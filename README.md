@@ -1,6 +1,6 @@
 # evals-project
 
-[![eval-ci](https://github.com/your-org/evals-project/actions/workflows/eval.yml/badge.svg)](https://github.com/your-org/evals-project/actions/workflows/eval.yml)
+[![eval-ci](https://github.com/charles0w/evals-project/actions/workflows/eval.yml/badge.svg)](https://github.com/charles0w/evals-project/actions/workflows/eval.yml)
 
 A practical, opinionated knowledge base and toolkit for **evaluating LLMs and AI agents** — built depth-first, around one question that matters more than any benchmark leaderboard:
 
@@ -18,7 +18,10 @@ Evals are the durable, under-practiced skill in AI engineering. Models change; t
 |---|---|
 | [`knowledge-base/`](knowledge-base/) | Atomic concept notes — one idea per file (LLM-as-judge, trajectory eval, pass^k reliability, judge biases, benchmark contamination, the canonical papers/benchmarks, and more). Start at [`knowledge-base/README.md`](knowledge-base/README.md). |
 | [`toolkit/`](toolkit/) | Reusable code. `ceo_report.py` — a provider-aware **LLM-as-judge** (Anthropic or any OpenAI-compatible endpoint), a **pass^k-style reliability tracker**, and a status reporter. Plus runnable [`examples/`](toolkit/examples/). |
-| [`harness/`](harness/) | The **Week-4 PROOF harness** — a runnable end-to-end eval on one real behavior (ai-trading-bot signal rationales): a hand-labeled golden set, a validated LLM judge, and pass^k reliability with confidence intervals. Start at [`harness/README.md`](harness/README.md). |
+| [`harness/`](harness/) | An end-to-end eval of one real behavior: the rationales ai-trading-bot's LLM writes. A real cross-family judge, paired rubric comparison, a no-LLM number checker, and 41 real rationales **waiting for human labels**. Start at [`harness/README.md`](harness/README.md). |
+| [`research/`](research/) | 27 trading signals tested under rules fixed in advance. **None passed.** Includes an audit of the bot's shipped model and live record. Start at [`research/README.md`](research/README.md). |
+| [`notebooks/`](notebooks/) | One offline walk through the whole pipeline, with real recorded judge scores. |
+| [`writeups/`](writeups/) | Longer pieces for readers outside the project. |
 | [`criteria/`](criteria/) | Per-task judging **rubrics** — versioned definitions of "good," kept out of code so they have one home. |
 | [`sources.md`](sources.md) | A curated, deliberately short source list — the few people, papers, tools, and benchmarks actually worth following. |
 | [`learning-path.md`](learning-path.md) | A 6-week deep dive that ends in a real eval harness on a real system. |
@@ -39,7 +42,8 @@ print(f"score={ev['score']}  reliability={rel['rate']:.0%} [{lo:.0%}, {hi:.0%}] 
 - **Local cross-family judge with [Ollama](https://ollama.com) (free, offline).** Ollama speaks the OpenAI chat API, so a local open model is a zero-cost *different family* from a Claude/GPT/Gemini generator — the cheapest fix for self-preference bias. `ollama pull qwen2.5:7b`, then set `EVAL_JUDGE_URL=http://localhost:11434/v1/chat/completions`. See [`.env.example`](.env.example) for the full config.
 - `track_reliability()` records pass/fail and returns `{rate, ci_low, ci_high, n}` — a rolling pass-rate with a 95% Wilson CI. Pass `rel["rate"]` to `report()`.
 - `wilson_ci(k, n)` is also available standalone for any proportion (e.g. backtest hit rates).
-- No heavy deps: standard library only. Bring your own model key.
+- `validate_judge()`, `judge_trajectory()`, `rolling_eval_window()` and `diff_versions()` cover judge calibration, grading an agent's steps, monitoring with a silence alarm, and prompt regressions.
+- No heavy deps: standard library only. Bring your own model key. Install with `pip install git+https://github.com/charles0w/evals-project`, or copy the single file.
 
 ## Tests / CI gate
 
@@ -49,7 +53,7 @@ The toolkit ships with an offline test suite (standard-library `unittest`, no ne
 python -m unittest discover -s toolkit/tests -v
 ```
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the same suite on every push/PR across Python 3.9–3.12, plus a byte-compile syntax gate over `toolkit/`. [`.github/workflows/eval.yml`](.github/workflows/eval.yml) adds a live liveness check when `ANTHROPIC_API_KEY` is set as a secret.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs the same suite on every push/PR across Python 3.9 to 3.12, compiles everything, and gates on recorded judge scores. [`.github/workflows/eval.yml`](.github/workflows/eval.yml) adds a live liveness check when `ANTHROPIC_API_KEY` is set as a secret.
 
 ## Core principles (baked into every note)
 
