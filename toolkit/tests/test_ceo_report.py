@@ -391,9 +391,15 @@ class ValidateJudgeTests(unittest.TestCase):
         self.assertIs(res["trust"], True)
 
     def test_interval_shows_how_little_one_failing_example_proves(self):
+        # Kappa 1.00 and no false passes, yet catching bad output was tested exactly once.
         res = ceo_report.validate_judge([1] * 29 + [0], [0.9] * 29 + [0.1], label_source="human")
-        self.assertIs(res["trust"], True)
         self.assertAlmostEqual(res["false_pass_ci"][1], 0.79, places=2)
+        self.assertIs(res["trust"], False)
+        self.assertIn("only 1 labeled fail, need 10", res["trust_blockers"][0])
+
+    def test_ten_failing_examples_are_enough(self):
+        res = ceo_report.validate_judge([1] * 20 + [0] * 10, [0.9] * 20 + [0.1] * 10, label_source="human")
+        self.assertIs(res["trust"], True)
 
     def test_all_passing_labels_prove_nothing(self):
         # 100% agreement and zero false passes, but there was never a bad output to catch.

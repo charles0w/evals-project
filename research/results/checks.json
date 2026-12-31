@@ -7,36 +7,32 @@
     "share_abs_t_over_2.8": 0.01
   },
   "planted_0.50pct_recovered": 0.49,
-  "surprise_vs_return_20d_after_entry": [
+  "20_sessions_ending_2_before_print": [
+    1.35,
+    6.07
+  ],
+  "announcement_reaction": [
+    2.25,
+    15.29
+  ],
+  "5_sessions_after_entry": [
+    0.06,
+    0.72
+  ],
+  "20_sessions_after_entry": [
     0.29,
     0.82
   ],
-  "placebo_random_dates_same_stock": {
-    "mean_pct": 0.43,
-    "mean_t": 2.89,
-    "range_pct": [
-      0.23,
-      0.6
-    ]
-  },
-  "placebo_25_to_55_sessions_after_print": {
-    "mean_pct": 0.09,
-    "mean_t": 0.4,
+  "60_sessions_after_entry": [
+    0.56,
+    1.12
+  ],
+  "placebo_random_later_dates": {
+    "mean_pct": 0.12,
+    "mean_t": 0.69,
     "range_pct": [
       0.04,
       0.19
     ]
-  },
-  "not_tradeable_20d_before_print": {
-    "mean_pct": 0.99,
-    "mean_t": 5.1,
-    "range_pct": [
-      0.94,
-      1.05
-    ]
-  },
-  "positive_control_announcement_reaction": [
-    2.25,
-    15.29
-  ]
+  }
 }

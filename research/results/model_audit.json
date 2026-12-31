@@ -7,6 +7,7 @@
     "realized_vol_20d": -0.4733622450984196
   },
   "bias": 0.34263008105178133,
+  "default_training_names": 42,
   "top1000 2008-2022": {
     "events": 48332,
     "share_up_calls": 0.827,
@@ -62,5 +63,61 @@
     "t_20d": -2.01,
     "top_minus_bottom_60d_pct": -1.19,
     "t_60d": -0.92
+  },
+  "on training list 2008-2022": {
+    "events": 2003,
+    "share_up_calls": 0.885,
+    "hit_rate_on_calls": 0.531,
+    "always_up_rate": 0.532,
+    "top_minus_bottom_5d_pct": -0.35,
+    "t_5d": -1.13,
+    "top_minus_bottom_10d_pct": -0.61,
+    "t_10d": -1.19,
+    "top_minus_bottom_20d_pct": -0.26,
+    "t_20d": -0.37,
+    "top_minus_bottom_60d_pct": -1.03,
+    "t_60d": -0.68
+  },
+  "on training list 2023-2026": {
+    "events": 657,
+    "share_up_calls": 0.854,
+    "hit_rate_on_calls": 0.54,
+    "always_up_rate": 0.544,
+    "top_minus_bottom_5d_pct": 0.25,
+    "t_5d": 0.59,
+    "top_minus_bottom_10d_pct": 0.35,
+    "t_10d": 0.36,
+    "top_minus_bottom_20d_pct": -1.21,
+    "t_20d": -0.88,
+    "top_minus_bottom_60d_pct": -2.79,
+    "t_60d": -1.08
+  },
+  "not on training list 2008-2022": {
+    "events": 46329,
+    "share_up_calls": 0.824,
+    "hit_rate_on_calls": 0.522,
+    "always_up_rate": 0.525,
+    "top_minus_bottom_5d_pct": -0.3,
+    "t_5d": -1.56,
+    "top_minus_bottom_10d_pct": 0.02,
+    "t_10d": 0.05,
+    "top_minus_bottom_20d_pct": 0.15,
+    "t_20d": 0.21,
+    "top_minus_bottom_60d_pct": 0.72,
+    "t_60d": 0.56
+  },
+  "not on training list 2023-2026": {
+    "events": 14417,
+    "share_up_calls": 0.801,
+    "hit_rate_on_calls": 0.521,
+    "always_up_rate": 0.523,
+    "top_minus_bottom_5d_pct": 0.8,
+    "t_5d": 4.22,
+    "top_minus_bottom_10d_pct": 0.98,
+    "t_10d": 2.45,
+    "top_minus_bottom_20d_pct": 0.33,
+    "t_20d": 0.43,
+    "top_minus_bottom_60d_pct": 2.22,
+    "t_60d": 1.61
   }
 }

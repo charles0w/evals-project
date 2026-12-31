@@ -6,6 +6,11 @@
   "weeks": 17,
   "median_iv_over_usual_post_print_vol": 1.4,
   "share_priced_above_own_history": 0.94,
+  "stricter_yardstick_rms": {
+    "median_ratio": 1.19,
+    "share_above": 0.77
+  },
+  "share_that_cleared_break_even": 0.5,
   "spearman_richness_vs_hedged_return": -0.28,
   "spearman_95ci": [
     -0.56,

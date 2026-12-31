@@ -7,6 +7,7 @@ incumbent, and it sets the bar a replacement must clear.
 Run: SIGNAL_OUT_DIR=<panel dir> python model_audit.py <path to ai-trading-bot> [out.json]
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -40,12 +41,17 @@ def main(repo, out=None):
     e = add_model_score(P, k.event_frame(P, ev), m).dropna(subset=["p_up", "y5"])
     t, n = e.t.to_numpy(), e.n.to_numpy()
     e["raw5"] = k.fwd(P, t, n, 5, beta=np.zeros(len(e)))
-    res = {"weights": m["weights"], "bias": m["bias"]}
-    for uni, g in (("top1000", e), ("bot72", e[e.bot72])):
+    # The 42 names in ai-trading-bot/scripts/train_model.py. If the model merely recited its
+    # training rows, it would do best on these.
+    src = (Path(repo) / "scripts/train_model.py").read_text()
+    train = set(re.findall(r'"([A-Z]+)"', src[src.index("DEFAULT_UNIVERSE"):src.index("]", src.index("DEFAULT_UNIVERSE"))]))
+    seen = e.symbol.isin(train)
+    res = {"weights": m["weights"], "bias": m["bias"], "default_training_names": len(train)}
+    for uni, g in (("top1000", e), ("bot72", e[e.bot72]), ("on training list", e[seen]), ("not on training list", e[~seen])):
         for nm, span in (("2008-2022", k.PRIMARY), ("2023-2026", k.CONFIRM)):
             d = k.between(g, span).copy()
             d["r"] = k.xrank(d, "p_up", "q")
-            mn = 100 if uni == "top1000" else 30
+            mn = 100 if uni in ("top1000", "not on training list") else 20
             row = {"events": len(d), "share_up_calls": round(float((d.p_up > .52).mean()), 3),
                    "hit_rate_on_calls": round(float(np.where(d.p_up > .52, d.raw5 > 0, d.raw5 < 0)[(d.p_up - .5).abs() >= .02].mean()), 3),
                    "always_up_rate": round(float((d.raw5 > 0)[(d.p_up - .5).abs() >= .02].mean()), 3)}

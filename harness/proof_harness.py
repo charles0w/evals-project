@@ -50,6 +50,7 @@ DEFAULT_RUBRIC = _HERE / "rubrics" / "signal-rationale-v1.txt"
 DEFAULT_THRESHOLD = 0.7  # from criteria/finance-eod-recap.md
 MAX_FAILS_IN_A_ROW = 3   # then assume the judge is down, not the item odd
 MIN_LABELS = 30          # same bar as validate_judge() in toolkit/ceo_report.py
+MIN_FAILS = 10          # of which labeled fail; zero misses in 1 or 2 fails proves nothing
 CLOSE_KAPPA = 0.1        # a kappa gap smaller than this is not worth choosing over
 
 # The default rubric's text. Adapted from criteria/finance-eod-recap.md, plus the
@@ -125,11 +126,20 @@ def _label_text(item):
     return f"{item['human_score']:.2f}"
 
 
+def _drop_repeats(items):
+    """A row marked duplicate_of repeats another row's text; counting it twice inflates n."""
+    kept = [it for it in items if not it.get("duplicate_of")]
+    if len(kept) < len(items):
+        print(f"Leaving out {len(items) - len(kept)} repeated row(s).")
+    return kept
+
+
 def _labeled_items(args):
     """Golden rows that carry a label; says how many were left out."""
     items = load_golden(args.golden)
     if args.limit:
         items = items[: args.limit]
+    items = _drop_repeats(items)
     labeled = [it for it in items if _is_labeled(it)]
     if len(labeled) < len(items):
         print(f"Skipping {len(items) - len(labeled)} unlabeled row(s): nothing to compare against.")
@@ -429,6 +439,9 @@ def _verdict(kappa, conf, mock, human, missing=0):
     if n < MIN_LABELS:
         return (f"Too few items to decide — {n} labeled, and {MIN_LABELS} are needed. "
                 "A judge can look perfect on a handful by luck.")
+    if conf["tn"] < MIN_FAILS:
+        return (f"Too few failing items to decide — {conf['tn']} labeled fail, and {MIN_FAILS} are "
+                "needed. Catching bad output is the whole job, so it has to be tested on some.")
     if kappa >= 0.6:
         return (f"Judge is trustworthy for gating (kappa {kappa:.2f}, no false-passes in "
                 f"{conf['tn']} failing items) on rationales like these.")
@@ -441,12 +454,18 @@ def _verdict(kappa, conf, mock, human, missing=0):
 def cmd_passk(args):
     if args.k < 2:
         raise SystemExit("--k must be at least 2: one run cannot disagree with itself.")
+    if args.scores and (args.mock or args.out or args.rubric):
+        raise SystemExit("--scores replays recorded runs, so it cannot be combined with --mock, --out or --rubric.")
     items = load_golden(args.golden)
     if args.limit:
         items = items[: args.limit]
+    items = _drop_repeats(items)
     thr, k = args.threshold, args.k
 
-    rows, failures = collect_scores(items, k, args)
+    if args.scores:
+        rows, failures = load_scores(args.scores, items), []
+    else:
+        rows, failures = collect_scores(items, k, args)
     _report_failures(failures)
     # An item with a failed run has no complete k-run record, so leave it out.
     done = [it for it in items if all((it["id"], r) in rows for r in range(k))]
@@ -581,6 +600,7 @@ def main(argv=None):
     pk = sub.add_parser("passk", help="run the judge k times per item, report how often it repeats itself")
     _add_common(pk)
     pk.add_argument("--k", type=int, default=5)
+    pk.add_argument("--scores", help="use the repeat runs recorded in this JSONL instead of calling a judge")
     pk.set_defaults(func=cmd_passk)
 
     pc = sub.add_parser("compare", help="paired comparison of two score files on the same items")

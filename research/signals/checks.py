@@ -16,33 +16,37 @@ def slope(d, y, x="x"):
     return round(100 * m, 2), round(t, 2)
 
 
-def moved_events(P, ev, d, rng, lo=None, hi=None):
-    """Give each event a new date for the same stock, then recompute its 20-day label.
+def moved_events(P, ev, d, rng=None, shift=None, H=20, after=None):
+    """Same stocks and scores, different dates.
 
-    lo/hi: a random session that many sessions from the print. Neither: any session in
-    2008-2022 at least 15 sessions from every print, which is the placebo PROTOCOL.md asks for.
-    The first version drew from 60 sessions either side of the print and "found" +0.98% (t 4.7).
-    That was real: stocks rise BEFORE good news. It needs tomorrow's surprise, so it is no signal.
+    shift: a fixed number of sessions from the print (negative = before it).
+    after: a random session 15 to `after` sessions AFTER the print and 15+ from any other print.
+
+    PROTOCOL.md asked for "a random non-earnings date for the same stock". Drawing from anywhere
+    in the sample is look-ahead half the time: it pairs a surprise with prices from before it was
+    announced, and it "found" +0.4% (t 2.9). Only later dates are a fair placebo.
     """
-    prints = {n: np.sort(g.to_numpy()) for n, g in ev.groupby("n").t}
-    a, z = np.searchsorted(P["dates"], np.array(k.PRIMARY, "datetime64[D]"))
-    t = np.full(len(d), -1)
-    for i, (n, t0) in enumerate(zip(d.n, d.t)):
-        c = rng.integers(a, z - 25, 25) if lo is None else rng.integers(t0 + lo, t0 + hi, 25)
-        c = c[(c > 260) & (c < len(P["dates"]) - 25)]
-        far = np.min(np.abs(c[:, None] - prints[n][None, :]), axis=1) >= (15 if lo is None else 0)
-        c = c[far & P["member"][c, n]]
-        t[i] = c[0] if len(c) else -1
-    m, t = d[t >= 0].copy(), t[t >= 0]
-    m["y20"] = k.fwd(P, t, m.n.to_numpy(), 20, beta=k.event_beta(P, t, m.n.to_numpy()))
+    t0, T = d.t.to_numpy(), len(P["dates"])
+    if shift is not None:
+        t = t0 + shift
+    else:
+        prints = {n: np.sort(g.to_numpy()) for n, g in ev.groupby("n").t}
+        t = np.full(len(d), -1)
+        for i, (n, x) in enumerate(zip(d.n, t0)):
+            c = rng.integers(x + 15, x + after, 25)
+            c = c[c < T - 25]
+            c = c[np.min(np.abs(c[:, None] - prints[n][None, :]), axis=1) >= 15] if len(c) else c
+            t[i] = c[0] if len(c) else -1
+    ok = (t > 260) & (t + 1 + H < T)
+    m, t = d[ok].copy(), t[ok]
+    m["y"] = k.fwd(P, t, m.n.to_numpy(), H, beta=k.event_beta(P, t, m.n.to_numpy()))
     m["q"] = pd.to_datetime(P["dates"][t]).to_period("Q")
     return m
 
 
-def draws(P, ev, d, rng, lo=None, hi=None, k_draws=5):
-    r = np.array([slope(moved_events(P, ev, d, rng, lo, hi), "y20", "sue_r") for _ in range(k_draws)])
-    return {"mean_pct": round(r[:, 0].mean(), 2), "mean_t": round(r[:, 1].mean(), 2),
-            "range_pct": [r[:, 0].min(), r[:, 0].max()]}
+def placebo(P, ev, d, rng, n_draws=5):
+    r = np.array([slope(moved_events(P, ev, d, rng, after=250), "y", "sue_r") for _ in range(n_draws)])
+    return {"mean_pct": round(r[:, 0].mean(), 2), "mean_t": round(r[:, 1].mean(), 2), "range_pct": [r[:, 0].min(), r[:, 0].max()]}
 
 
 if __name__ == "__main__":
@@ -59,11 +63,12 @@ if __name__ == "__main__":
     out = {"events": len(d), "quarters": int(d.q.nunique()),
            "shuffled_labels": {"t_mean": round(ts.mean(), 2), "t_sd": round(ts.std(), 2), "share_abs_t_over_2.8": round(float((abs(ts) > 2.8).mean()), 3)},
            "planted_0.50pct_recovered": round(slope(d, "planted")[0] - base, 2),
-           "surprise_vs_return_20d_after_entry": slope(d, "y20", "sue_r"),
-           # One random draw is noisy, so each of these averages five.
-           "placebo_random_dates_same_stock": draws(P, ev, d, rng),
-           "placebo_25_to_55_sessions_after_print": draws(P, ev, d, rng, 25, 55),
-           "not_tradeable_20d_before_print": draws(P, ev, d, rng, -60, -25),
-           "positive_control_announcement_reaction": slope(d, "ear", "sue_r")}
+           # Surprise rank against the return in each window. fwd() enters at the open of t+2.
+           "20_sessions_ending_2_before_print": slope(moved_events(P, ev, d, shift=-23), "y", "sue_r"),
+           "announcement_reaction": slope(d, "ear", "sue_r"),
+           "5_sessions_after_entry": slope(d, "y5", "sue_r"),
+           "20_sessions_after_entry": slope(d, "y20", "sue_r"),
+           "60_sessions_after_entry": slope(d, "y60", "sue_r"),
+           "placebo_random_later_dates": placebo(P, ev, d, rng)}
     print(json.dumps(out, indent=1, default=float))
     (Path(__file__).resolve().parents[1] / "results" / "checks.json").write_text(json.dumps(out, indent=2, default=float) + "\n")

@@ -125,6 +125,20 @@ class VerdictTests(HarnessCase):
         self.assertIn("NOT yet trustworthy", out)
         self.assertIn("[FALSE-PASS] x-15", out)
 
+    def test_too_few_failing_items_is_not_blessed(self):
+        out = self.validate(passing=29)
+        self.assertIn("Too few failing items to decide", out)
+        self.assertNotIn("Judge is trustworthy", out)
+
+    def test_a_repeated_row_is_counted_once(self):
+        rows = [golden_row(i, i < 15, "human") for i in range(31)]
+        rows[30]["duplicate_of"] = "x-29"
+        golden = self.write("g.jsonl", rows)
+        cached = self.write("s.jsonl", [score_row(i, 0.9 if i < 15 else 0.1) for i in range(31)])
+        out = run("validate", "--golden", golden, "--scores", cached)[1]
+        self.assertIn("Leaving out 1 repeated row(s).", out)
+        self.assertIn("in 15 failing", out)
+
     def test_incomplete_run_is_not_blessed(self):
         out = self.validate(n=31, scores={30: None})
         self.assertIn("Incomplete", out)
@@ -341,6 +355,14 @@ class PassKTests(HarnessCase):
         self.assertIn("verdict consistency : 100.0%", out)
         self.assertIn("judge pass@1        : 0.0%", out)
         self.assertIn("measures the JUDGE only", out)
+
+    def test_replays_recorded_runs_without_calling_a_judge(self):
+        stub = self.judge(0.9)
+        scores = HARNESS / "results" / "qwen2.5-7b_synthetic_v1_t0.7_k3.jsonl"
+        code, out = run("passk", "--k", 3, "--scores", scores)
+        self.assertEqual(code, 0)
+        self.assertIn("verdict consistency : 90.0%", out)
+        stub.assert_not_called()
 
     def test_items_without_all_runs_are_counted_out_loud(self):
         golden = self.write("g.jsonl", [golden_row(i, True) for i in range(3)])

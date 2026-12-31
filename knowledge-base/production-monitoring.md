@@ -28,20 +28,21 @@ Three alarms, cheapest first:
 
 ## Why it matters / when to use
 
-This one is from life. ai-trading-bot's LLM key ran out of credit in mid-September 2026. The pipeline called the LLM before it logged anything, so the ML layer, which was healthy, stopped logging as well. For 105 days the weekly report printed the same line: 190 predictions, 44.7% hit rate. It missed an entire earnings season.
+This one is from life. ai-trading-bot's LLM key ran out of credit in mid-September 2026. The pipeline called the LLM before it logged anything, so the ML layer, which was healthy, stopped logging as well. For 105 days the weekly report printed the same line: 190 predictions, 44.7% hit rate (38 of the 190 from an older method). It missed an entire earnings season.
 
 Three separate safeguards failed:
 
 - **The alarm was already ringing.** Daily runs had been red since August 14 over an unrelated dashboard login. A permanently red light carries no information.
-- **The watcher died with the patient.** The only stall check was in a narrative written by the same LLM whose key had expired.
-- **The number looked alive.** "44.7%" on a fresh date reads as this week's result. It was September's.
+- **The watcher died with the patient.** The report did show "days since newest entry", climbing to 105, but as one row in a table with no limit attached. Turning it into a warning was left to a narrative written by the same LLM, whose account had run out of credit.
+- **The number looked alive.** "44.7%" under a fresh date reads as this week's result. It was September's.
 
 ## Gotchas
 
 - **Compute alarms, never narrate them.** An LLM may explain a problem. It must not be the thing that detects it.
 - **Fail layers independently.** One dead component should cost you that component's data and nothing else.
 - **Fix or silence a known failure the same day.** Otherwise it hides the next one.
-- **Show the age of the data beside every metric.**
+- **Give the age of the data a limit.** Showing it is not enough: this report showed it for 15 weeks.
+- **A partial fix can hide the outage better.** Once the ML layer logged on its own again, an LLM-only failure would have looked healthy. The run now fails on it, after the data is saved.
 
 ## Source & related
 

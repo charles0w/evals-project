@@ -1,6 +1,6 @@
 # evals-project
 
-[![eval-ci](https://github.com/charles0w/evals-project/actions/workflows/eval.yml/badge.svg)](https://github.com/charles0w/evals-project/actions/workflows/eval.yml)
+[![CI](https://github.com/charles0w/evals-project/actions/workflows/ci.yml/badge.svg)](https://github.com/charles0w/evals-project/actions/workflows/ci.yml)
 
 A practical, opinionated knowledge base and toolkit for **evaluating LLMs and AI agents** — built depth-first, around one question that matters more than any benchmark leaderboard:
 
@@ -18,7 +18,7 @@ Evals are the durable, under-practiced skill in AI engineering. Models change; t
 |---|---|
 | [`knowledge-base/`](knowledge-base/) | Atomic concept notes — one idea per file (LLM-as-judge, trajectory eval, pass^k reliability, judge biases, benchmark contamination, the canonical papers/benchmarks, and more). Start at [`knowledge-base/README.md`](knowledge-base/README.md). |
 | [`toolkit/`](toolkit/) | Reusable code. `ceo_report.py` — a provider-aware **LLM-as-judge** (Anthropic or any OpenAI-compatible endpoint), a **pass^k-style reliability tracker**, and a status reporter. Plus runnable [`examples/`](toolkit/examples/). |
-| [`harness/`](harness/) | An end-to-end eval of one real behavior: the rationales ai-trading-bot's LLM writes. A real cross-family judge, paired rubric comparison, a no-LLM number checker, and 41 real rationales **waiting for human labels**. Start at [`harness/README.md`](harness/README.md). |
+| [`harness/`](harness/) | An end-to-end eval of one real behavior: the rationales ai-trading-bot's LLM writes. A real cross-family judge, paired rubric comparison, a no-LLM number checker, and 40 real rationales **waiting for human labels**. Start at [`harness/README.md`](harness/README.md). |
 | [`research/`](research/) | 27 trading signals tested under rules fixed in advance. **None passed.** Includes an audit of the bot's shipped model and live record. Start at [`research/README.md`](research/README.md). |
 | [`notebooks/`](notebooks/) | One offline walk through the whole pipeline, with real recorded judge scores. |
 | [`writeups/`](writeups/) | Longer pieces for readers outside the project. |

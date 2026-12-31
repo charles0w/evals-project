@@ -52,7 +52,9 @@ def main(repo):
         T = (np.datetime64(entry.expiry) - dates[entry.t]).astype(int) / 365
         mid, delta = bs_call(entry.spot, entry.strike, T, entry.atm_iv)
         row = {"symbol": e.symbol, "week": str(pd.Timestamp(dates[entry.t]).to_period("W")), "iv": entry.atm_iv,
-               "rich": math.log(entry.atm_iv / np.median(hv)), "spread": (entry.spread_pct or np.nan) / 100,
+               "rich": math.log(entry.atm_iv / np.median(hv)),
+               # Medians of 5-day volatilities run low, so also compare with their root mean square.
+               "rich_rms": math.log(entry.atm_iv / np.sqrt(np.mean(np.square(hv)))), "spread": (entry.spread_pct or np.nan) / 100,
                "break_even": np.nan}
         rows.append(row)
         if x is None:
@@ -72,6 +74,8 @@ def main(repo):
     res = {"id": "O01", "sign": "negative", "events_with_entry": len(d), "events_with_exit": len(f), "weeks": int(g.nunique()),
            "median_iv_over_usual_post_print_vol": round(float(np.exp(d.rich.median())), 2),
            "share_priced_above_own_history": round(float((d.rich > 0).mean()), 2),
+           "stricter_yardstick_rms": {"median_ratio": round(float(np.exp(d.rich_rms.median())), 2), "share_above": round(float((d.rich_rms > 0).mean()), 2)},
+           "share_that_cleared_break_even": round(float((f.stock > f.break_even).mean()), 2),
            "spearman_richness_vs_hedged_return": round(r, 2), "spearman_95ci": [round(float(v), 2) for v in np.nanpercentile(bs, [2.5, 97.5])],
            "median_quoted_spread_pct": round(100 * float(d.spread.median()), 1),
            "stock_5d_pct_and_ci": boot(f.stock, g), "call_5d_at_mid_pct_and_ci": boot(f.opt, g),

@@ -21,7 +21,7 @@ Atomic notes — one concept per file. Each has a dense one-line summary, what i
 - [golden-datasets.md](golden-datasets.md) — the curated, reusable test set; the asset that compounds
 - [eval-statistics.md](eval-statistics.md) — sample size & confidence intervals; stop trusting single numbers
 - [benchmark-contamination.md](benchmark-contamination.md) — why leaderboard scores inflate; keep your sets private
-- [backtest-overfitting.md](backtest-overfitting.md) — a model that remembers its exam; fix the rules before you look
+- [backtest-overfitting.md](backtest-overfitting.md) — fix the rules before you look, and test on years the model has never seen
 - [two-tool-stack.md](two-tool-stack.md) — a CI gate + a platform; don't make one tool do both
 - [ragas-rag-eval.md](ragas-rag-eval.md) — splitting RAG failures into retrieval vs generation
 

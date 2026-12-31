@@ -330,15 +330,14 @@ def validate_judge(labels, scores, threshold=0.7, label_source="unknown"):
     by a model (harness/golden_signals.jsonl was written and labeled by Claude) show that two
     models agree, not that either is right.
 
-    trust is True only when labels are human, n >= 30, kappa >= 0.6, there are no false passes,
-    and every labeled output got a score. trust_blockers lists what is missing. Outputs the
-    judge failed to score (None) are left out of the numbers and counted in `unscored`.
+    trust is True only when labels are human, n >= 30 with at least 10 labeled fail, kappa >= 0.6,
+    there are no false passes, and every labeled output got a score. trust_blockers lists what is
+    missing. Outputs the judge failed to score (None) are left out of the numbers and counted in `unscored`.
 
     kappa is None when labels and judge all fall on one side: a judge that never saw a failing
     example has not been tested. false_pass_ci is the interval on the share of failing outputs
-    the judge passed; zero false passes out of 10 still allows a true rate up to 28%. trust has
-    no minimum for failing examples: it can be True with a single one, where that interval
-    reaches 79%. Read the interval before relying on trust.
+    the judge passed; zero false passes out of 10 still allows a true rate up to 28%, so read the
+    interval before relying on trust.
     """
     labels, scores = list(labels), list(scores)
     if len(labels) != len(scores):
@@ -383,6 +382,8 @@ def validate_judge(labels, scores, threshold=0.7, label_source="unknown"):
         blockers.append("kappa is undefined, need both passing and failing examples")
     elif kappa < 0.6:
         blockers.append(f"kappa {kappa:.2f} is below 0.6")
+    if n - n_pass < 10:
+        blockers.append(f"only {n - n_pass} labeled fail, need 10: zero misses in 1 or 2 proves nothing")
     if false_passes:
         blockers.append(f"{false_passes} false pass(es)")
     if unscored:

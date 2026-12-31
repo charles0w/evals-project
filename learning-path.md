@@ -41,11 +41,11 @@ A sequenced run through 01-sources that ends with a real eval harness on **ai-tr
 The depth → **proof** step. This is where the edge becomes real. **Implemented in [`harness/`](harness/)** — run `python harness/proof_harness.py validate` (or `--mock` for an offline demo).
 
 - ✅ Define the success metric for one bot behavior — "signal rationale is sound and correctly cites the data" (rubric in `harness/proof_harness.py`, adapted from `criteria/finance-eod-recap.md`).
-- ◻️ Build a golden set from past signals. **Half done.** `harness/real_rationales.jsonl` holds 41 real rationales with their source data, but nobody has labeled them. The earlier 30 cases in `golden_signals.jsonl` were written and labeled by a model, not by hand as this page once said.
-- ◻️ Implement an LLM judge and **validate it**. The judge runs and agrees with the model-written labels (κ 0.86). It is not validated until a person has labeled the real set: open `harness/label_sheet.html`.
+- ◻️ Build a golden set from past signals. **Half done.** `harness/real_rationales.jsonl` holds 40 real rationales with their source data, but nobody has labeled them. The earlier 30 cases in `golden_signals.jsonl` were written and labeled by a model, not by hand as this page once said.
+- ◻️ Implement an LLM judge and **validate it**. The judge runs and agrees with the model-written labels (κ 0.86). It is not validated until a person has labeled the real set: download `harness/label_sheet.html` and open it in a browser.
 - ✅ Measure consistency — `passk` shows the judge repeats its verdict on 27 of 30 cases.
 - ✅ **Capture:** project note in [`harness/notes.md`](harness/notes.md); gotchas logged there (faithfulness-needs-ground-truth, κ-over-raw-agreement, pass^k-needs-nondeterminism).
-- **Remaining:** label the 41 real rationales, then run `validate` on them.
+- **Remaining:** label the 40 real rationales, then run `validate` on them.
 
 ## Week 5 — Rigor + distribution
 
