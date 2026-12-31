@@ -7,7 +7,7 @@ What changed, what needs you, and what I would delete but did not. **Nothing was
 1. **Add credit to the Anthropic account, then replace the key** (ai-trading-bot repo secret `ANTHROPIC_API_KEY`). The account ran out of credit in mid-September, and by late October the key itself was rejected. A new key alone will not help if the balance is still empty. The bot has logged nothing since September 15.
 2. **Review [ai-trading-bot PR #1](https://github.com/charles0w/ai-trading-bot/pull/1)**, which stops one dead key from silencing the whole bot. Draft, 133 tests pass.
 3. **Fix the dashboard secret** (`CEOS_REPORT_SECRET`), also 401. It has turned every daily run red since August 14, so a new failure looked the same as the old one.
-4. **Label about 40 rationales** with `harness/label_sheet.html`. It works on a phone, but GitHub only shows its source code, so download the file and open it in a browser. Without human labels the judge cannot be validated.
+4. **Label about 40 rationales** with `harness/label_sheet.html`. It works on a phone, but GitHub only shows its source code, so download the file and open it in a browser. Without human labels the judge cannot be validated. Expect this judge to do badly: it gave 35 of the 40 the same score, so a stronger model is probably needed.
 5. **Edit [`writeups/what-broke.md`](writeups/what-broke.md)** before you share it anywhere. It is written in your voice but not by you.
 
 ## Corrections to things I told you earlier

@@ -10,6 +10,7 @@ Takes one real output (the short rationale the bot's LLM analyst writes for each
 |---|---|
 | Does an independent judge agree with the synthetic labels? | Yes. Qwen2.5-7B: 28 of 30, kappa 0.86, no false passes |
 | Does that validate the judge? | **No.** Both sides are models. They could share the same mistakes |
+| Does it tell good from bad on **real** rationales? | Barely. It gave 35 of 40 the same score, 0.6. The synthetic cases were too easy, so the kappa above flatters it |
 | Is the judge consistent with itself? | Same verdict in all 3 runs on 27 of 30 cases (temperature 0.7) |
 | Are the bot's real rationales numerically faithful? | As far as can be checked. Of 212 numbers, 171 match the rebuilt data, 41 cannot be checked, 0 contradict it |
 | Does being faithful make the calls right? | No. See [error-analysis](../knowledge-base/error-analysis.md) |

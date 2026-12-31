@@ -33,6 +33,10 @@ waiting for a person. The judge is **not validated** until those are labeled.
 - **The dangerous error is asymmetric.** A false-fail wastes a good signal; a
   **false-pass** wages capital on a bad one. The harness surfaces false-passes
   separately and the verdict refuses to bless a judge that produced any.
+- **An easy golden set flatters the judge.** Qwen spread its scores from 0.0 to 0.8 on
+  the synthetic cases and matched 28 of 30 labels. On the real rationales it gave 35
+  of 40 exactly 0.6. Invented failures are obvious; real ones are not. Expect to need
+  a stronger judge than a 7B model.
 - **You cannot guess which cases are borderline.** The rows written to be
   borderline (`sig-011`, `sig-023`, `sig-030`) were stable. The real judge flipped
   on `sig-001`, `sig-009` and `sig-010`, and disagreed with the labels on `sig-010`
