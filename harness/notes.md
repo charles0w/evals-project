@@ -11,14 +11,13 @@ Stands in for the `repos/ai-trading-bot/notes.md` capture step in
 evals repo, because it's a reusable methodology — point it at real
 ai-trading-bot signals by swapping `golden_signals.jsonl`.
 
-## What this proves
+## What this proves (corrected 2026-12-31)
 
-The depth → **proof** step is done: one bot behavior (signal rationale) now has
-an end-to-end eval that (1) judges against a hand-labeled golden set with the
-**source data supplied** for faithfulness, (2) **validates the judge** against
-the human labels before trusting it, and (3) reports **pass^k** reliability with
-a confidence interval — not a single average. That's the whole thesis in a
-runnable artifact.
+This note used to say the harness judged against a "hand-labeled golden set" and
+"validated the judge against the human labels". Neither was true: a model wrote
+the 30 cases and their labels. What exists is a working harness, a real judge that
+agrees with model-written labels (kappa 0.86), and 41 real rationales waiting for
+a person. The judge is **not validated** until those are labeled.
 
 ## Gotchas hit (the capture the learning-path asks for)
 
@@ -39,17 +38,20 @@ runnable artifact.
   across runs and drive most disagreements — re-grading exactly those is how the
   rubric sharpens. Keep a handful of borderline items in any golden set on
   purpose.
-- **pass^k needs real nondeterminism.** An OpenAI-compatible judge at
-  `temperature=0` is near-deterministic, so pass^k ≈ pass@1 and the metric looks
-  trivially green. To actually probe reliability, run the judge at a non-zero
-  temperature (or accept that you're measuring the *generator's* variance, not
-  the judge's). The `--mock` mode injects seeded per-run noise so the pass^k
-  machinery is observable offline.
+- **pass^k on a judge measures the judge.** Repeating the judge on a fixed
+  rationale says how consistent the *judge* is, not the trading pipeline. It also
+  needs a temperature above 0, or every repeat is identical. At 0.7, Qwen gave the
+  same verdict in all 3 runs on 27 of 30 cases.
+- **The judge can catch the labeler.** On `sig-001` Qwen objected to a "1180
+  resistance" that is not in the source data. It was right: the same fault had
+  failed `sig-030`. The rubric demanded a level and then penalized it.
+- **Use code for what code can check.** `numeric_check.py` verified 212 numbers
+  exactly and for free. Keep the LLM judge for reasoning and calibration.
+- **Faithful is not the same as right.** The real analyst contradicted its data 0
+  times in 212 and still did worse than a coin flip on direction.
 
 ## Next
 
-- Run `validate` with a **real** cross-family judge and record the κ here;
-  promote `who-validates-the-validators` and `pass-k-reliability` toward
-  `mastered` in the KB.
-- Week 5: add the paired-significance comparison (two rubrics / two judge models
-  on the same golden set) and write the public war-story — the distribution step.
+- Label the 41 real rationales with `label_sheet.html`, then run `validate` on them.
+  That is the first number here that would mean something.
+- After that, promote `who-validates-the-validators` in the KB.

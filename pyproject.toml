@@ -1,0 +1,33 @@
+# Makes the two toolkit modules installable:
+#   pip install git+https://github.com/charles0w/evals-project
+#   python -c "import ceo_report"
+# The install has no dependencies. The knowledge base, harness and research code are
+# not packaged; clone the repo for those.
+
+[build-system]
+requires = ["setuptools>=77"]    # first version that accepts license = "MIT"
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evals-project"
+version = "0.1.0"
+description = "Dependency-free LLM-as-judge, reliability tracking and Wilson intervals"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+# For deepeval_metric.CrossFamilyJudge. DeepEval's last release for Python 3.9 (4.3.3)
+# fails to import there, so this extra starts at 3.10.
+deepeval = ["deepeval; python_version >= '3.10'"]
+# For running research/ from a clone.
+research = ["numpy", "pandas", "duckdb", "pyarrow", "scikit-learn"]
+
+[project.urls]
+Repository = "https://github.com/charles0w/evals-project"
+
+[tool.setuptools]
+package-dir = {"" = "toolkit"}
+py-modules = ["ceo_report", "deepeval_metric"]

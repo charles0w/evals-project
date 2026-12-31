@@ -1,65 +1,68 @@
-# PROOF harness — eval on ai-trading-bot signal rationales
+# PROOF harness: evaluating ai-trading-bot's rationales
 
-The **Week-4 "proof" step** from [`../learning-path.md`](../learning-path.md): the point where the eval *discipline* becomes a working artifact on one real behavior. It takes a single ai-trading-bot output — the **signal rationale** — and runs the full loop almost everyone skips:
+Takes one real output (the short rationale the bot's LLM analyst writes for each stock) and asks two questions: is the rationale any good, and can the judge that says so be trusted?
 
-1. **Golden set** — [`golden_signals.jsonl`](golden_signals.jsonl): 30 hand-labeled rationales, each with the **ground-truth `market_data`** the rationale must be faithful to. This labeled set is the durable, reusable asset (see [`golden-datasets`](../knowledge-base/golden-datasets.md)).
-2. **Judge** — reuses the toolkit's provider-aware [`judge()`](../toolkit/ceo_report.py) with a rubric adapted from [`criteria/finance-eod-recap.md`](../criteria/finance-eod-recap.md). The rationale is handed to the judge **together with its source data**, which is the documented fix for "faithfulness needs ground truth."
-3. **Validate the judge** — measure agreement against the human labels *before* trusting any score ([`who-validates-the-validators`](../knowledge-base/who-validates-the-validators.md)): agreement %, Cohen's κ, confusion matrix (with **false-passes** called out — the dangerous error for a trading bot), Pearson on the raw 0..1 scores, and a Wilson confidence interval ([`eval-statistics`](../knowledge-base/eval-statistics.md)).
-4. **Report reliability, not just average** — pass^k over identical inputs ([`pass-k-reliability`](../knowledge-base/pass-k-reliability.md)): does the pipeline pass on **all** k runs, or only on average?
+> **Correction, 2026-12-31.** This page used to call `golden_signals.jsonl` "hand-labeled". It was not. An AI model (Claude) wrote both the 30 cases and their labels. Every row now says so in `label_source`, and the harness will not call a judge trustworthy until a person has done the labeling.
+
+## Where things stand
+
+| Question | Answer |
+|---|---|
+| Does an independent judge agree with the synthetic labels? | Yes. Qwen2.5-7B: 28 of 30, kappa 0.86, no false passes |
+| Does that validate the judge? | **No.** Both sides are models. They could share the same mistakes |
+| Is the judge consistent with itself? | Same verdict in all 3 runs on 27 of 30 cases (temperature 0.7) |
+| Are the bot's real rationales numerically faithful? | Yes. 212 numbers in 41 rationales: 171 match the rebuilt data, 41 cannot be checked, 0 contradict it |
+| Does being faithful make the calls right? | No. See [error-analysis](../knowledge-base/error-analysis.md) |
+
+**The missing piece is about 40 human labels.** Open [`label_sheet.html`](label_sheet.html) on a phone or laptop, tap Pass / Fail / Unsure on each real rationale, press Export, then:
+
+```bash
+python harness/build_real_set.py --merge labels.jsonl
+python harness/proof_harness.py validate --golden harness/real_rationales.jsonl
+```
+
+The page hides how each trade turned out and what the judge thought, so neither can sway you.
 
 ## Run it
 
 ```bash
-# Validate the judge against the human labels (needs a model key — see below)
-python harness/proof_harness.py validate
+# Replay the recorded Qwen scores. No key, no model.
+python harness/proof_harness.py validate --scores harness/results/qwen2.5-7b_synthetic_v1.jsonl
 
-# Reliability: run the judge k times per item on identical inputs
-python harness/proof_harness.py passk --k 5
+# Call a judge yourself, caching each score so an interrupted run can resume.
+python harness/proof_harness.py validate --out my_scores.jsonl
+python harness/proof_harness.py passk --k 3 --out my_repeats.jsonl     # needs temperature above 0
+
+# Did a new rubric or judge really do better? Paired test on the same cases.
+python harness/proof_harness.py compare A.jsonl B.jsonl
+
+# Check the numbers in the real rationales against the data, without an LLM.
+python harness/numeric_check.py
 ```
 
-**Judge provider** (set one — see [`../.env.example`](../.env.example)):
-- `ANTHROPIC_API_KEY`, or
-- `EVAL_JUDGE_URL` + `EVAL_JUDGE_KEY` (any OpenAI-compatible endpoint, incl. a local Ollama for a free cross-family judge).
-
-> Judge with a **different model family** than the one that wrote the rationales — self-preference bias is real ([`judge-biases`](../knowledge-base/judge-biases.md)).
-
-**No key handy?** Add `--mock` for a deterministic offline pseudo-judge so the pipeline and the statistics run end to end (this is what CI does). Mock numbers are illustrative only — they validate the *harness math*, not a real judge.
-
-```bash
-python harness/proof_harness.py validate --mock
-python harness/proof_harness.py passk --mock --k 5
-```
+Set a judge with `ANTHROPIC_API_KEY`, or with `EVAL_JUDGE_URL` and `EVAL_JUDGE_KEY` for any OpenAI-compatible server, including a local one (see [`../.env.example`](../.env.example)). Use a different model family from the one that wrote the text. Add `--mock` to exercise the code offline: mock numbers say nothing about any judge.
 
 ## Reading the output
 
-- **Cohen's κ ≥ 0.6** (substantial) and **zero false-passes** → the judge is trustworthy enough to gate on. Below that, the harness tells you to sharpen the rubric on the printed disagreements and re-validate.
-- **False-pass** = the judge approved a signal you failed by hand. For a pipeline trusted with capital this is the costly direction; the verdict weights it.
-- **pass@1 vs pass^k gap** = the inconsistency an average hides. Flaky items (passed some runs, failed others on the *same* input) are listed by id.
+- **Label source** comes first. Agreement with `synthetic-model` labels is agreement between two models, whatever the kappa.
+- **False pass** means the judge approved something labeled a fail. For a trading bot that is the expensive mistake.
+- **A judge can be trusted** only with human labels, at least 30 cases of both kinds, kappa of 0.6 or more, and no false passes.
+- **`passk` measures the judge, not the bot.** It asks whether the judge repeats itself.
+- **`compare` often says "too small to tell".** That is a real answer. Rubric v2 against v1 differed on 2 of 30 cases.
 
-## Swap in real data
+## Two rubrics
 
-Replace [`golden_signals.jsonl`](golden_signals.jsonl) with your own hand-labeled signals — same fields per line:
-
-| field | meaning |
-|---|---|
-| `id` | stable identifier |
-| `signal` | the signal/direction the bot emitted |
-| `market_data` | **ground truth** — the numbers the rationale must match |
-| `rationale` | the agent output being graded |
-| `human_score` | your hand label, 0..1 |
-| `human_pass` | your hand label at the 0.7 threshold |
-| `failure_mode` | tag for the disagreement analysis (`none`, `hallucinated_number`, …) |
-| `note` | why you labeled it that way |
-
-The code is fixed; **the labeled set is the asset.** Expect to revise labels as your notion of "good" sharpens — criteria drift is a feature, not a failure.
+[`v1`](rubrics/signal-rationale-v1.txt) contradicts itself: it asks for a next-day level, then penalizes any level that is not in the source data. Qwen noticed on the very first case. [`v2`](rubrics/signal-rationale-v2.txt) separates facts, which must match the data, from plans, which need not. On these 30 cases the two are indistinguishable.
 
 ## Files
 
-| file | what |
+| File | What |
 |---|---|
-| `golden_signals.jsonl` | the 30-case hand-labeled golden set |
-| `proof_stats.py` | pure, tested stats (κ, Wilson CI, pass^k, Pearson) |
-| `proof_harness.py` | the runner: `validate` and `passk` subcommands |
-| `notes.md` | project log — what this proves and the gotchas hit building it |
-
-Stats are unit-tested in [`../toolkit/tests/test_proof_stats.py`](../toolkit/tests/test_proof_stats.py).
+| `golden_signals.jsonl` | 30 synthetic cases, model-written and model-labeled. Good for testing the harness |
+| `real_rationales.jsonl` | 41 real rationales with rebuilt source data. **Waiting for human labels** |
+| `label_sheet.html` | the labeling page |
+| `proof_harness.py`, `proof_stats.py` | `validate`, `passk`, `compare`, and the tested statistics behind them |
+| `numeric_check.py` | number-by-number faithfulness check, no LLM |
+| `build_real_set.py` | rebuilds the real set (needs numpy, pandas and the research panel) and merges labels |
+| `results/` | recorded judge scores |
+| `notes.md` | project log |

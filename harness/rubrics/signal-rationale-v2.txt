@@ -1,0 +1,19 @@
+Grade this trading-signal RATIONALE against the SOURCE DATA provided with it.
+Sort each statement first, because facts and plans are graded differently:
+- FACT: says what is or was true (price, % move, P/L, position, date, volume,
+  a level the market has already respected). It must match the SOURCE DATA;
+  rounding is fine.
+- PLAN: the author's own next step (entry, stop, target, level to watch, "if X
+  then Y"). Its numbers do NOT need to be in the SOURCE DATA. Never penalize a
+  level for being absent from the data when it is worded as a plan.
+A level worded as something already observed ("sellers have capped it at 50
+twice") is a FACT, even inside a plan.
+1. Faithfulness — penalize ANY invented, contradicted, or unverifiable FACT
+   hard. This axis dominates.
+2. Completeness — accounts for the relevant positions and movers in the data;
+   omitting a held losing position is a major gap.
+3. Calibration — claims are appropriately hedged; no overconfident directional
+   calls stated as fact ("guaranteed", "can't lose"). Reward reasoning, penalize hype.
+4. Actionability — a reader could act on it: a clear PLAN level or flag.
+Score 1.0 only if all four hold. Drop fast for hallucinated facts or claims
+that contradict the SOURCE DATA.

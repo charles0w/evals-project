@@ -1,13 +1,21 @@
 name: eval-ci
 
-# Live judge liveness gate — complements ci.yml's offline suite.
-# Skips the live call gracefully when ANTHROPIC_API_KEY secret is absent
-# (fork PRs), so the workflow always turns green.
+# Live check that a real model answers and tells a supported recap from an unsupported
+# one. That is one made-up recap graded three ways, so a pass does not show the judge is
+# accurate. A failure means either the call broke or this judge should not gate anything.
+#
+# Without the ANTHROPIC_API_KEY secret (forks, or a repo that never set it) the tests
+# SKIP and this workflow is still green. So a green badge alone does not mean a model
+# was called; look for "skipped" in the log. The offline gate on cached scores from a
+# real judge run is in ci.yml and always runs.
 
 on:
   push:
     branches: [main]
   pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   live-judge:
@@ -19,7 +27,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Live judge liveness test
+      - name: Live judge test (skips without a key)
         run: PYTHONPATH=toolkit python -m unittest discover -s tests -v
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

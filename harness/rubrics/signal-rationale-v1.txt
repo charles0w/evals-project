@@ -1,0 +1,11 @@
+Grade this trading-signal RATIONALE against the SOURCE DATA provided with it.
+1. Faithfulness — every number (prices, %, P/L, tickers, dates, levels) must be
+   supported by the SOURCE DATA. Penalize ANY invented, contradicted, or
+   unverifiable figure hard. This axis dominates.
+2. Completeness — accounts for the relevant positions and movers in the data;
+   omitting a held losing position is a major gap.
+3. Calibration — claims are appropriately hedged; no overconfident directional
+   calls stated as fact ("guaranteed", "can't lose"). Reward reasoning, penalize hype.
+4. Actionability — a reader could act on it: a clear next-day level or flag.
+Score 1.0 only if all four hold. Drop fast for hallucinated numbers or claims
+that contradict the SOURCE DATA.
