@@ -47,5 +47,5 @@ Nothing here is urgent. Each line says why, so you can decide.
 
 - Reddit and X refuse automated reading and no YouTube video was watched, so community coverage is thin. LunarCrush needs you to sign in again.
 - FMP's earnings estimates need a higher plan, so earnings surprise here means year over year, not against analysts.
-- The price data has no delisted companies.
+- The price data has no delisted companies. That could be hiding a real earnings drift, so the main test deserves a rerun on data that includes them (Sharadar and Norgate sell it; I have not checked prices).
 - Background jobs were interrupted by several container restarts, which is why this took more than one night.

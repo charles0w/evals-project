@@ -1,6 +1,6 @@
 # Signal research, December 2026
 
-We looked for trading signals that could improve [ai-trading-bot](https://github.com/charles0w/ai-trading-bot), wrote down how we would judge them, and then tested 27. **None passed.** One reached "weak".
+We looked for trading signals that could improve [ai-trading-bot](https://github.com/charles0w/ai-trading-bot), wrote down how we would judge them, and then tested 27. **None passed.** One reached "weak", and it does not survive a stricter t-statistic.
 
 The bot trades a known idea: stocks keep drifting after an earnings surprise. In 63,000 earnings events at large US companies since 2008, we did not find that drift in a form this bot could trade.
 
@@ -15,55 +15,57 @@ The bot trades a known idea: stocks keep drifting after an earnings surprise. In
 | **5 sessions starting two days after: the bot's horizon** | **+0.1%** | **0.7** |
 | 20 sessions starting two days after | +0.3% | 0.8 |
 | 60 sessions starting two days after | +0.6% | 1.1 |
-| check: same scores, random later dates, 20 sessions | +0.1% | 0.7 |
+| check: same scores, random later dates, 20 sessions | +0.1% | 0.9 |
 
 Nobody can trade the first row, because it needs the surprise before it is announced.
 
-**2. The shipped model's edge does not hold outside 2023-2026.** Its favorite stocks beat its least favorite by 0.78% over five days (t = 3.9) in 2023-2026, the period it was trained on, and lost by 0.30% (t = -1.6) in 2008-2022. It is not simply reciting its training rows: 96% of the recent events are companies outside the default training list, and it did better on those (+0.80%) than on the listed ones (+0.25%, t = 0.6). It learned a tilt that paid in those years. We cannot tell overfitting from a change in the market.
+**2. The shipped model's edge does not hold outside 2023-2026.** Its favorite stocks beat its least favorite by 0.78% over five days (t = 3.9, or 2.9 without the correction described below) in 2023-2026, the period it was trained on, and lost by 0.30% (t = -1.6) in 2008-2022. It is not simply reciting its training rows: 96% of the recent events are companies outside the default training list, and it did better on those (+0.80%) than on the listed ones (+0.25%, t = 0.6). It learned a tilt that paid in those years. We cannot tell overfitting from a change in the market.
 
 **3. On live calls the model ties "always say up".** 53.2% each, on the same 111 rows.
 
-**4. The options look expensive, but the pilot does not prove it.** After a print, implied volatility was above the stock's own usual post-print level in 94% of 127 cases, or 77% on a stricter yardstick. With a 12% median quoted spread, the median trade needs the stock to move about 1.7% in five days to break even. In the 52 cases we could follow, half cleared that, and calls gained 11% on average after the full spread, with a range of -8% to +28%. That is too few to call either way.
+**4. The options are not unusually expensive after earnings, just expensive to trade.** Implied volatility was above the stock's own usual post-print level in 94% of 127 cases. That sounds damning until you check ordinary days, when the same yardstick gives 89%. It is the normal premium in option prices. The spread is the real problem: a 12% median quote. In the 52 cases we could follow, the stock had to move about 1.7% in five days to break even, 28 made money after the full spread, and the average gain was 11% with a range of -8% to +28%. That is too few to call either way.
 
 ## Results
 
 "Expected" is the sign written down before testing. PASS needed t of 2.8 (first 18) or 2.9 (the rest) in the first period, and the same sign in the second. WEAK needed 2.0.
 
-| | Signal | Expected | 2008-2022 | t | 2023-2026 | t | Verdict |
-|---|---|---|---|---|---|---|---|
-| E01 | Earnings surprise (the bot's core idea) | + | +0.29% | +0.82 | +0.14% | +0.30 | FAIL |
-| E02 | Surprise and price reaction agree† | + | -0.15% | -0.75 | -0.24% | -0.80 | FAIL |
-| E04 | Big misses keep falling† | - | +0.02% | +0.37 | +0.04% | +0.82 | FAIL |
-| E07 | Sector-ranked surprise pays more in five named sectors* | + | +0.16% | +0.87 | -0.38% | -0.98 | FAIL |
-| E03 | Lottery-like stocks fade after the print | - | -0.40% | -2.12 | -0.06% | -0.20 | WEAK |
-| E08 | Unexplained announcement volume | + | +0.30% | +1.45 | +0.56% | +1.48 | FAIL |
-| N01 | Gap holds + heavy volume + momentum† | + | +0.03% | +0.63 | +0.04% | +1.08 | FAIL |
-| N02 | Good news, skipping lottery stocks† | + | +0.04% | +0.48 | -0.11% | -0.92 | FAIL |
-| E05 | Twelve quarters of surprise history | + | -2.12 IC x100 | -1.79 | -1.03 IC x100 | -0.54 | FAIL |
-| E06 | Later-reporting peers confirm | + | +0.07% | +0.35 | -0.13% | -0.55 | FAIL |
-| N03 | Surprise pays more when a firm's surprises persist* | + | -0.09% | -0.66 | +0.21% | +1.74 | FAIL |
-| N04 | Reaction matches the last three | + | -0.28% | -0.98 | -0.12% | -0.44 | FAIL |
-| D01 | 12 months of announcement reactions | + | +0.16% | +0.79 | +0.48% | +2.06 | FAIL |
-| D02 | One-month return x turnover† | + | -0.05% | -1.01 | -0.14% | -1.98 | FAIL |
-| D03 | Residual momentum | + | +0.63 IC x100 | +0.92 | +1.71 IC x100 | +0.97 | FAIL |
-| D04 | Four-part short-term composite | + | -0.09% | -0.18 | +0.06% | +0.09 | FAIL |
-| M01 | Volatility-scaled exposure | + | +0.14 Sharpe | +1.16 | -0.24 Sharpe | -2.12 | FAIL |
-| S1 | Surprise pays after day 5 | + | +0.25% | +0.95 | +0.22% | +0.56 | FAIL |
-| S2 | Past winners fade after the print | - | -0.58% | -2.62 | +0.29% | +1.07 | FAIL |
-| S3 | Surprise pays more near the 52-week high* | + | -0.09% | -0.13 | -0.49% | -0.61 | FAIL |
-| S4 | Last quarter's reaction reverses | - | +0.14% | +0.91 | +0.11% | +0.80 | FAIL |
-| S5 | Surprise pays more on crowded days* | + | +0.13% | +0.17 | +1.31% | +1.77 | FAIL |
-| S6 | Drift arrives overnight | + | +0.03% | +0.35 | +0.29% | +1.86 | FAIL |
-| C1 | Average of ten signals, equal weight | + | +0.65% | +1.63 | +1.03% | +1.33 | FAIL |
-| C2 | Ridge model, walk-forward | + | +0.36% | +0.69 | +1.21% | +1.25 | FAIL |
-| C3 | Boosted trees, walk-forward | + | +0.20% | +0.36 | +0.89% | +1.23 | FAIL |
-| O01 | Rich options after the print do worse (pilot, 52 events) | - | n/a | | rank corr. -0.28 | | FAIL |
+**The t-statistics run high.** The registered method (Newey-West, 4 lags) is too generous with this few quarters: on pure noise it clears 2.8 about three times as often as it should. A fair pass mark would have been about 3.3 to 3.5. The plain t in brackets has no such problem. On it, the one WEAK result (E03) is -1.66, so treat it as a fail too.
 
-Unmarked rows are top-ranked minus bottom-ranked, after removing market moves. Rows marked * measure how much one signal *strengthens* another. Rows marked † have their own units. IC is a rank correlation, and M01 is a change in Sharpe ratio. Full definitions are in [`results/`](results/).
+| | Signal | Expected | 2008-2022 | t (plain t) | 2023-2026 | t (plain t) | Verdict |
+|---|---|---|---|---|---|---|---|
+| E01 | Earnings surprise (the bot's core idea) | + | +0.29% | +0.82 (+1.02) | +0.14% | +0.30 (+0.36) | FAIL |
+| E02 | Surprise and price reaction agree† | + | -0.15% | -0.75 (-0.65) | -0.24% | -0.80 (-0.75) | FAIL |
+| E04 | Big misses keep falling† | - | +0.02% | +0.37 (+0.37) | +0.04% | +0.82 (+0.44) | FAIL |
+| E07 | Sector-ranked surprise pays more in five named sectors* | + | +0.16% | +0.87 (+0.91) | -0.38% | -0.98 (-0.83) | FAIL |
+| E03 | Lottery-like stocks fade after the print | - | -0.40% | -2.12 (-1.66) | -0.06% | -0.20 (-0.17) | WEAK |
+| E08 | Unexplained announcement volume | + | +0.30% | +1.45 (+1.42) | +0.56% | +1.48 (+1.26) | FAIL |
+| N01 | Gap holds + heavy volume + momentum† | + | +0.03% | +0.63 (+0.65) | +0.04% | +1.08 (+0.53) | FAIL |
+| N02 | Good news, skipping lottery stocks† | + | +0.04% | +0.48 (+0.45) | -0.11% | -0.92 (-0.62) | FAIL |
+| E05 | Twelve quarters of surprise history‡ | + | -2.12 IC x100 | -1.79 (-2.19) | -1.03 IC x100 | -0.54 (-0.62) | FAIL |
+| E06 | Later-reporting peers confirm | + | +0.07% | +0.35 (+0.41) | -0.13% | -0.55 (-0.32) | FAIL |
+| N03 | Surprise pays more when a firm's surprises persist* | + | -0.09% | -0.66 (-0.56) | +0.21% | +1.74 (+0.92) | FAIL |
+| N04 | Reaction matches the last three | + | -0.28% | -0.98 (-1.32) | -0.12% | -0.44 (-0.38) | FAIL |
+| D01 | 12 months of announcement reactions | + | +0.16% | +0.79 (+0.84) | +0.48% | +2.06 (+1.49) | FAIL |
+| D02 | One-month return x turnover† | + | -0.05% | -1.01 (-0.76) | -0.14% | -1.98 (-1.52) | FAIL |
+| D03 | Residual momentum | + | +0.63 IC x100 | +0.92 (+0.83) | +1.71 IC x100 | +0.97 (+0.89) | FAIL |
+| D04 | Four-part short-term composite | + | -0.09% | -0.18 (-0.17) | +0.06% | +0.09 (+0.09) | FAIL |
+| M01 | Volatility-scaled exposure | + | +0.14 Sharpe | +1.16 (+1.16) | -0.24 Sharpe | -2.12 (-2.12) | FAIL |
+| S1 | Surprise pays after day 5 | + | +0.25% | +0.95 (+1.12) | +0.22% | +0.56 (+0.59) | FAIL |
+| S2 | Past winners fade after the print | - | -0.58% | -2.62 (-2.55) | +0.29% | +1.07 (+0.90) | FAIL |
+| S3 | Surprise pays more near the 52-week high* | + | -0.09% | -0.13 (-0.14) | -0.49% | -0.61 (-0.53) | FAIL |
+| S4 | Last quarter's reaction reverses | - | +0.14% | +0.91 (+1.06) | +0.11% | +0.80 (+0.63) | FAIL |
+| S5 | Surprise pays more on crowded days* | + | +0.13% | +0.17 (+0.20) | +1.31% | +1.77 (+1.00) | FAIL |
+| S6 | Drift arrives overnight | + | +0.03% | +0.35 (+0.25) | +0.29% | +1.86 (+1.49) | FAIL |
+| C1 | Average of ten signals, equal weight | + | +0.65% | +1.63 (+1.95) | +1.03% | +1.33 (+1.69) | FAIL |
+| C2 | Ridge model, walk-forward | + | +0.36% | +0.69 (+0.75) | +1.21% | +1.25 (+1.41) | FAIL |
+| C3 | Boosted trees, walk-forward | + | +0.20% | +0.36 (+0.45) | +0.89% | +1.23 (+1.25) | FAIL |
+| O01 | Rich options after the print do worse (pilot, 52 events) | - | n/a |  | rank corr. -0.28 |  | FAIL |
+
+Unmarked rows are top-ranked minus bottom-ranked, after removing market moves. Rows marked * measure how much one signal *strengthens* another. Rows marked † have their own units. IC is a rank correlation, and M01 is a change in Sharpe ratio. ‡ The E05 model found nothing to use and predicted a constant every year, so its number is just minus the rank correlation of the latest surprise alone. Full definitions are in [`results/`](results/).
 
 D02 (2019 to 2026) and D04 (2022 to 2026) start later because their source papers' data ends there, so their two columns overlap. C2 and C3 start in 2010 because they need training history.
 
-**On the bot's own 72 names** (about 57 events a quarter, descriptive only, and chosen in 2026, so their history flatters them): the surprise signal E01 gives +0.89%, then -1.10%. Big misses (E04) give -0.30% (t = -4.0), then -0.12%. The lottery fade (E03) has the wrong sign in both periods.
+**On the bot's own 72 names** (about 57 events a quarter, descriptive only, and chosen in 2026, so their history flatters them): the surprise signal E01 gives +0.89%, then -1.10%. Big misses (E04) give -0.30% (plain t = -2.2), then -0.12% (-0.3). The lottery fade (E03) has the wrong sign in both periods.
 
 **Is "none passed" just a weak test?** Partly. A true effect over 20 days had to be about 0.4% to 2.2%, depending on the signal, to have even a coin-flip chance of passing. For the earnings surprise the figure is about 1.0%. Its 95% range is -0.4% to +1.0%, so we cannot rule out the +0.8% one study reports. We can rule out much more than 1%.
 
@@ -80,7 +82,7 @@ Sources, and how carefully each was checked, are in [`EVIDENCE.md`](EVIDENCE.md)
 
 ## What to do with the bot
 
-1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan.
+1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan. If you want a second opinion on the core idea, rerun E01 on data that includes delisted companies.
 2. **Merge the outage fix** ([PR #1](https://github.com/charles0w/ai-trading-bot/pull/1)) and restore the LLM account so it collects data again.
 3. **Grade against the market, not against zero.** Score each call on the stock's return minus SPY's, beside an "always up" line.
 4. **Score in shares first.** Buy an option only when the predicted move beats that contract's break-even.
@@ -93,18 +95,18 @@ We have now looked at everything up to 2026, so only calls logged from 2027 on c
 
 | Lead | Why it is still interesting | Why it is not a signal |
 |---|---|---|
-| Hold the surprise signal 60 days | +1.49%, t = 2.0 since 2023, in line with one published study | +0.56%, t = 1.1 before that. Not our registered horizon |
-| Ten-signal average (C1) | Right sign in both periods | t = 1.6. An early version showed 2.2, and that was a bug. Costs would take most of it |
+| Hold the surprise signal 60 days | +1.49% since 2023, in line with one published study | Only 15 quarters, where a t of 2.0 turns up by luck about 15% of the time. +0.56%, t = 1.1 before that. Not our registered horizon |
+| Ten-signal average (C1) | Right sign in both periods | t = 1.6. An early version showed 2.2, and that was a bug. Share trading costs would take little of it, and option spreads all of it |
 | Rich options do worse (O01) | Rank correlation -0.28 on the bot's own quotes | 52 events, and the interval includes zero |
 | Past winners fade after the print (S2) | t = -2.6 before 2023 | The sign flipped after 2023 |
-| Lottery-like stocks fade (E03) | t = -2.1 before 2023, with a published mechanism | Only appears after controlling for volatility, wrong sign on the bot's names, and the direct test of using it as a filter (N02) failed |
+| Lottery-like stocks fade (E03) | t = -2.1 before 2023 (plain t -1.7), with a published mechanism | Only appears after controlling for volatility, wrong sign on the bot's names, and the direct test of using it as a filter (N02) failed |
 
 ## How far to trust this
 
-- **Survivorship bias.** The data leaves out delisted companies. That usually flatters results, so it does not explain the failures, but any future pass needs a better source.
+- **"We did not find drift" is not "there is no drift".** The data leaves out delisted companies. That flatters buy-and-hold results, but it can *hide* a best-minus-worst effect, because the worst companies are the ones missing. A reviewer added four failed low-surprise stocks per quarter to the main test, and it rose from +0.3% to between +0.7% and +0.9%. This should be rerun on data that includes delisted companies before anyone calls the idea dead.
 - **Dates before 2023 are inferred** from SEC filings and are off by more than a day about 9% of the time. That adds noise and hides small effects.
 - **The surprise measure is year over year**, not against analyst forecasts. About 18% of the newest quarter's earnings are recorded as exactly 0.00, which looks like a placeholder. Dropping them does not change E01.
-- **Every test except the O01 pilot was rebuilt blind** by a second agent. That led to about 20 corrections, listed under `interpretation_choices` in the results files with the first-run numbers beside them. Two changed a verdict: a price filter that peeked at future splits (E03, FAIL to WEAK) and a sign error that briefly made the composite look like a lead (C1, WEAK to FAIL).
+- **Every test except the O01 pilot was rebuilt blind** by a second agent. That led to about 20 corrections, listed in the results files. First-run numbers are kept there for E01 to E08 and N01 to N04. A final reviewer then rebuilt E01 and the model audit from scratch and matched them exactly. Two changed a verdict: a price filter that peeked at future splits (E03, FAIL to WEAK) and a sign error that briefly made the composite look like a lead (C1, WEAK to FAIL).
 - **One check in the protocol was badly designed.** It asked for random dates for the same stock. Drawn from the whole sample, those dates often fall *before* the print, which leaks the future and produced a false +0.4%. The table above uses only later dates.
 - **One number from the ledger audit looks good and should not be trusted.** Reconstructing the calls lost in the outage gives +1.5% versus SPY. It is one season, 69 events and 95% "up" calls. Together with the live calls it is +0.8%, with a range of -0.2% to +1.8%.
 - **Reddit, X and YouTube are thinly covered.** Reddit and X refuse automated reading, and no video was watched.

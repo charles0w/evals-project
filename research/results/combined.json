@@ -4,12 +4,14 @@
     "primary": {
       "coef_pct": 0.651,
       "t": 1.63,
+      "plain_t": 1.95,
       "periods": 60,
       "n": 48356
     },
     "confirm": {
       "coef_pct": 1.026,
       "t": 1.33,
+      "plain_t": 1.69,
       "periods": 16,
       "n": 15072
     },
@@ -20,12 +22,14 @@
         "primary": {
           "coef_pct": 0.136,
           "t": 1.28,
+          "plain_t": 0.93,
           "periods": 60,
           "n": 48356
         },
         "confirm": {
           "coef_pct": 0.341,
           "t": 1.22,
+          "plain_t": 1.21,
           "periods": 16,
           "n": 15077
         }
@@ -34,12 +38,14 @@
         "primary": {
           "coef_pct": 0.482,
           "t": 2.49,
+          "plain_t": 2.25,
           "periods": 60,
           "n": 48356
         },
         "confirm": {
           "coef_pct": 0.72,
           "t": 1.6,
+          "plain_t": 1.6,
           "periods": 16,
           "n": 15077
         }
@@ -48,12 +54,14 @@
         "primary": {
           "coef_pct": 0.651,
           "t": 1.63,
+          "plain_t": 1.95,
           "periods": 60,
           "n": 48356
         },
         "confirm": {
           "coef_pct": 1.026,
           "t": 1.33,
+          "plain_t": 1.69,
           "periods": 16,
           "n": 15072
         }
@@ -62,12 +70,14 @@
         "primary": {
           "coef_pct": 1.338,
           "t": 1.97,
+          "plain_t": 2.02,
           "periods": 60,
           "n": 48356
         },
         "confirm": {
           "coef_pct": 2.008,
           "t": 1.36,
+          "plain_t": 1.61,
           "periods": 15,
           "n": 14211
         }
@@ -76,12 +86,14 @@
     "ex_technology": {
       "coef_pct": 0.619,
       "t": 1.52,
+      "plain_t": 1.89,
       "periods": 60,
       "n": 42078
     },
     "bot72": {
       "coef_pct": 0.927,
       "t": 1.93,
+      "plain_t": 1.69,
       "periods": 60,
       "n": 3444
     }
@@ -91,12 +103,14 @@
     "primary": {
       "coef_pct": 0.357,
       "t": 0.69,
+      "plain_t": 0.75,
       "periods": 52,
       "n": 42327
     },
     "confirm": {
       "coef_pct": 1.211,
       "t": 1.25,
+      "plain_t": 1.41,
       "periods": 16,
       "n": 15072
     },
@@ -107,12 +121,14 @@
         "primary": {
           "coef_pct": 0.258,
           "t": 2.01,
+          "plain_t": 1.7,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.71,
           "t": 2.25,
+          "plain_t": 2.03,
           "periods": 16,
           "n": 15077
         }
@@ -121,12 +137,14 @@
         "primary": {
           "coef_pct": 0.5,
           "t": 2.22,
+          "plain_t": 2.0,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 1.071,
           "t": 2.0,
+          "plain_t": 1.75,
           "periods": 16,
           "n": 15077
         }
@@ -135,12 +153,14 @@
         "primary": {
           "coef_pct": 0.357,
           "t": 0.69,
+          "plain_t": 0.75,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 1.211,
           "t": 1.25,
+          "plain_t": 1.41,
           "periods": 16,
           "n": 15072
         }
@@ -149,12 +169,14 @@
         "primary": {
           "coef_pct": 2.04,
           "t": 2.17,
+          "plain_t": 2.15,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 3.023,
           "t": 1.68,
+          "plain_t": 1.78,
           "periods": 15,
           "n": 14211
         }
@@ -163,12 +185,14 @@
     "ex_technology": {
       "coef_pct": 0.331,
       "t": 0.62,
+      "plain_t": 0.7,
       "periods": 52,
       "n": 36774
     },
     "bot72": {
       "coef_pct": 0.573,
       "t": 1.22,
+      "plain_t": 1.2,
       "periods": 52,
       "n": 3051
     }
@@ -178,12 +202,14 @@
     "primary": {
       "coef_pct": 0.199,
       "t": 0.36,
+      "plain_t": 0.45,
       "periods": 52,
       "n": 42327
     },
     "confirm": {
       "coef_pct": 0.892,
       "t": 1.23,
+      "plain_t": 1.25,
       "periods": 16,
       "n": 15072
     },
@@ -194,12 +220,14 @@
         "primary": {
           "coef_pct": 0.198,
           "t": 1.5,
+          "plain_t": 1.33,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.534,
           "t": 2.18,
+          "plain_t": 1.83,
           "periods": 16,
           "n": 15077
         }
@@ -208,12 +236,14 @@
         "primary": {
           "coef_pct": 0.447,
           "t": 1.88,
+          "plain_t": 1.84,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.725,
           "t": 1.62,
+          "plain_t": 1.29,
           "periods": 16,
           "n": 15077
         }
@@ -222,12 +252,14 @@
         "primary": {
           "coef_pct": 0.199,
           "t": 0.36,
+          "plain_t": 0.45,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.892,
           "t": 1.23,
+          "plain_t": 1.25,
           "periods": 16,
           "n": 15072
         }
@@ -236,12 +268,14 @@
         "primary": {
           "coef_pct": 1.39,
           "t": 1.6,
+          "plain_t": 1.75,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 2.563,
           "t": 1.84,
+          "plain_t": 1.87,
           "periods": 15,
           "n": 14211
         }
@@ -250,12 +284,14 @@
     "ex_technology": {
       "coef_pct": 0.141,
       "t": 0.24,
+      "plain_t": 0.31,
       "periods": 52,
       "n": 36774
     },
     "bot72": {
       "coef_pct": 0.691,
       "t": 1.61,
+      "plain_t": 1.4,
       "periods": 52,
       "n": 3051
     }
@@ -265,12 +301,14 @@
     "primary": {
       "coef_pct": 0.38,
       "t": 0.49,
+      "plain_t": 0.64,
       "periods": 52,
       "n": 42327
     },
     "confirm": {
       "coef_pct": 0.274,
       "t": 0.34,
+      "plain_t": 0.36,
       "periods": 16,
       "n": 15072
     },
@@ -281,12 +319,14 @@
         "primary": {
           "coef_pct": -0.22,
           "t": -1.09,
+          "plain_t": -1.05,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.78,
           "t": 4.06,
+          "plain_t": 2.94,
           "periods": 16,
           "n": 15077
         }
@@ -295,12 +335,14 @@
         "primary": {
           "coef_pct": 0.164,
           "t": 0.4,
+          "plain_t": 0.42,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.961,
           "t": 2.36,
+          "plain_t": 2.09,
           "periods": 16,
           "n": 15077
         }
@@ -309,12 +351,14 @@
         "primary": {
           "coef_pct": 0.38,
           "t": 0.49,
+          "plain_t": 0.64,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 0.274,
           "t": 0.34,
+          "plain_t": 0.36,
           "periods": 16,
           "n": 15072
         }
@@ -323,12 +367,14 @@
         "primary": {
           "coef_pct": 1.572,
           "t": 1.38,
+          "plain_t": 1.43,
           "periods": 52,
           "n": 42327
         },
         "confirm": {
           "coef_pct": 2.102,
           "t": 1.53,
+          "plain_t": 1.42,
           "periods": 15,
           "n": 14211
         }
@@ -337,12 +383,14 @@
     "ex_technology": {
       "coef_pct": 0.484,
       "t": 0.57,
+      "plain_t": 0.77,
       "periods": 52,
       "n": 36774
     },
     "bot72": {
       "coef_pct": 0.629,
       "t": 0.93,
+      "plain_t": 0.86,
       "periods": 52,
       "n": 3051
     }

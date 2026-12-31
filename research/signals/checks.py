@@ -20,7 +20,8 @@ def moved_events(P, ev, d, rng=None, shift=None, H=20, after=None):
     """Same stocks and scores, different dates.
 
     shift: a fixed number of sessions from the print (negative = before it).
-    after: a random session 15 to `after` sessions AFTER the print and 15+ from any other print.
+    after: a random session up to `after` sessions AFTER the print, with no print by the stock in the
+    whole window.
 
     PROTOCOL.md asked for "a random non-earnings date for the same stock". Drawing from anywhere
     in the sample is look-ahead half the time: it pairs a surprise with prices from before it was
@@ -33,9 +34,9 @@ def moved_events(P, ev, d, rng=None, shift=None, H=20, after=None):
         prints = {n: np.sort(g.to_numpy()) for n, g in ev.groupby("n").t}
         t = np.full(len(d), -1)
         for i, (n, x) in enumerate(zip(d.n, t0)):
-            c = rng.integers(x + 15, x + after, 25)
-            c = c[c < T - 25]
-            c = c[np.min(np.abs(c[:, None] - prints[n][None, :]), axis=1) >= 15] if len(c) else c
+            c = rng.integers(x + 43, x + after, 40)          # past this print's own drift window
+            c = c[c < T - H - 5]
+            c = c[np.searchsorted(prints[n], c - 1) == np.searchsorted(prints[n], c + H + 2, "right")]
             t[i] = c[0] if len(c) else -1
     ok = (t > 260) & (t + 1 + H < T)
     m, t = d[ok].copy(), t[ok]
@@ -53,16 +54,15 @@ if __name__ == "__main__":
     P, ev = k.load()
     e, rng = k.event_frame(P, ev), np.random.default_rng(0)
     d = k.between(e, k.PRIMARY).dropna(subset=["y20", "sue_r"]).copy()
-    d["x"] = rng.uniform(-0.5, 0.5, len(d))
-    base, s, ts = slope(d, "y20")[0], d[["q", "y20", "x"]].copy(), []
-    for _ in range(100):
-        s["x"] = rng.permutation(s["x"].to_numpy())
-        ts.append(k.nw_t(k.fama_macbeth(s, "y20", ["x"], "q").x)[1])
+    ts, sh = [], d[["q", "y20", "sue_r"]].copy()
+    for _ in range(200):                                       # labels shuffled within each quarter
+        sh["y20"] = d.groupby("q").y20.transform(lambda v: rng.permutation(v.to_numpy()))
+        ts.append(k.nw_t(k.fama_macbeth(sh, "y20", ["sue_r"], "q").sue_r)[1])
     ts = np.array(ts)
-    d["planted"] = d.y20 + 0.005 * d.x
+    d["planted"] = d.y20 + 0.005 * d.sue_r
     out = {"events": len(d), "quarters": int(d.q.nunique()),
            "shuffled_labels": {"t_mean": round(ts.mean(), 2), "t_sd": round(ts.std(), 2), "share_abs_t_over_2.8": round(float((abs(ts) > 2.8).mean()), 3)},
-           "planted_0.50pct_recovered": round(slope(d, "planted")[0] - base, 2),
+           "planted_0.50pct_recovered": round(slope(d, "planted", "sue_r")[0] - slope(d, "y20", "sue_r")[0], 2),
            # Surprise rank against the return in each window. fwd() enters at the open of t+2.
            "20_sessions_ending_2_before_print": slope(moved_events(P, ev, d, shift=-23), "y", "sue_r"),
            "announcement_reaction": slope(d, "ear", "sue_r"),

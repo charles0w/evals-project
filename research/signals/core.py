@@ -73,7 +73,17 @@ def xrank(df, col, by):
     return (g.rank() - 0.5) / g.transform("count") - 0.5
 
 
+def plain_t(b):
+    """Ordinary t-statistic of the mean. See the note in nw_t."""
+    b = np.asarray(b, float)
+    b = b[np.isfinite(b)]
+    return b.mean() / (b.std(ddof=1) / np.sqrt(len(b))) if len(b) > 2 else np.nan
+
+
 def nw_t(b, lags=4):
+    """Newey-West t. The registered estimator, but it runs high on this few periods: with 60
+    quarters of pure noise, t > 2.8 turns up about 0.7% of the time, not the 0.26% the hurdle
+    assumes. A fair hurdle would be about 3.3 to 3.5. Read it beside plain_t."""
     b = np.asarray(b, float)
     b = b[np.isfinite(b)]
     T = len(b)
@@ -229,12 +239,12 @@ def event_frame(P, ev, start="2005-01-01", first_run=False):
 
 def report(df, y, xs, primary, sign, period="q", min_n=100, spans=(PRIMARY, CONFIRM)):
     """Run the primary regression in both samples; return a result dict with the verdict."""
-    r = {}
+    r, raw = {}, []
     for name, span in zip(("primary", "confirm"), spans):
         b = fama_macbeth(between(df, span), y, xs, period, min_n)
-        m, t, T = nw_t(b[primary]) if len(b) else (np.nan, np.nan, 0)
-        r[name] = {"coef_pct": round(100 * m, 3), "t": round(t, 2), "periods": T,
-                   "n": int(between(df, span)[[y, *xs]].dropna().shape[0])}
-    r["sign"] = sign
-    r["verdict"] = verdict(sign, *[(r[k]["coef_pct"] / 100, r[k]["t"], r[k]["periods"]) for k in ("primary", "confirm")])
+        raw.append(nw_t(b[primary]) if len(b) else (np.nan, np.nan, 0))
+        m, t, T = raw[-1]
+        r[name] = {"coef_pct": round(100 * m, 3), "t": round(t, 2), "plain_t": round(plain_t(b[primary]), 2) if len(b) else np.nan,
+                   "periods": T, "n": int(between(df, span)[[y, *xs]].dropna().shape[0])}
+    r["sign"], r["verdict"] = sign, verdict(sign, *raw)          # judged on unrounded values
     return r

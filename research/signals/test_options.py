@@ -33,6 +33,26 @@ def boot(x, g, f=np.mean, B=4000):
     return [round(100 * float(v), 2) for v in (f(df.x.to_numpy()), *np.percentile(b, [2.5, 97.5]))]
 
 
+def ordinary_days(P, ev, snap, lr):
+    """The same comparison away from earnings: IV against 5-session volatility in print-free windows."""
+    rng, out = np.random.default_rng(3), []
+    ix = {s: i for i, s in enumerate(P["symbols"])}
+    prints = {s: np.sort(g.t.to_numpy()) for s, g in ev.groupby("symbol")}
+    for r in snap.itertuples():
+        p = prints.get(r.symbol)
+        if p is None or r.symbol not in ix:
+            continue
+        since = r.t - p[p <= r.t].max() if (p <= r.t).any() else 99
+        if since <= 5:
+            continue
+        c = rng.integers(max(r.t - 760, 1), r.t - 6, 60)
+        c = c[np.searchsorted(p, c - 1) == np.searchsorted(p, c + 6, "right")][:12]
+        hv = [np.nanstd(lr[a:a + 5, ix[r.symbol]], ddof=1) * 252 ** .5 for a in c]
+        if len(hv) >= 8 and np.median(hv) > 0:
+            out.append(r.atm_iv / np.median(hv))
+    return {"snapshots": len(out), "median_ratio": round(float(np.median(out)), 2), "share_above": round(float(np.mean(np.array(out) > 1)), 2)}
+
+
 def main(repo):
     P, ev = k.load()
     dates, ix = P["dates"], {s: i for i, s in enumerate(P["symbols"])}
@@ -75,7 +95,9 @@ def main(repo):
            "median_iv_over_usual_post_print_vol": round(float(np.exp(d.rich.median())), 2),
            "share_priced_above_own_history": round(float((d.rich > 0).mean()), 2),
            "stricter_yardstick_rms": {"median_ratio": round(float(np.exp(d.rich_rms.median())), 2), "share_above": round(float((d.rich_rms > 0).mean()), 2)},
-           "share_that_cleared_break_even": round(float((f.stock > f.break_even).mean()), 2),
+           "ordinary_days_same_yardstick": ordinary_days(P, ev, snap, lr),
+           "median_spread_pct_of_trades_followed": round(100 * float(f.spread.median()), 1),
+           "share_profitable_after_full_spread": round(float((f.opt > f.spread.fillna(f.spread.median())).mean()), 2),
            "spearman_richness_vs_hedged_return": round(r, 2), "spearman_95ci": [round(float(v), 2) for v in np.nanpercentile(bs, [2.5, 97.5])],
            "median_quoted_spread_pct": round(100 * float(d.spread.median()), 1),
            "stock_5d_pct_and_ci": boot(f.stock, g), "call_5d_at_mid_pct_and_ci": boot(f.opt, g),

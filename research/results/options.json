@@ -10,7 +10,13 @@
     "median_ratio": 1.19,
     "share_above": 0.77
   },
-  "share_that_cleared_break_even": 0.5,
+  "ordinary_days_same_yardstick": {
+    "snapshots": 692,
+    "median_ratio": 1.47,
+    "share_above": 0.89
+  },
+  "median_spread_pct_of_trades_followed": 9.0,
+  "share_profitable_after_full_spread": 0.54,
   "spearman_richness_vs_hedged_return": -0.28,
   "spearman_95ci": [
     -0.56,

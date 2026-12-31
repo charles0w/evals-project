@@ -44,7 +44,7 @@ Its calls were right 13 times out of 40. Reading all forty showed how little tha
 
 AI agents collected ideas from papers, open code and forums. Before each batch of tests the rules were written down: which years count, which direction each idea should go, and how strong a result had to be. (The last three ideas combined earlier ones, so those rules were written after the first 24 had failed.) With 27 ideas, pure luck would usually hand me at least one "winner", so the bar had to be high.
 
-None cleared it. The most useful table was this one, comparing stocks with the best and worst earnings surprises from 2008 to 2022:
+None cleared it. (One scraped past a lower bar, and fell back under it on a stricter test.) The most useful table was this one, comparing stocks with the best and worst earnings surprises from 2008 to 2022:
 
 | When | Best minus worst |
 |---|---|
@@ -67,4 +67,4 @@ The bot goes back to collecting data, graded against the market instead of again
 
 ---
 
-*Everything here can be checked: [protocols and results](../research/), [the harness](../harness/), [the outage fix](https://github.com/charles0w/ai-trading-bot/pull/1). Two caveats. The price data leaves out delisted companies. And the judge I use to grade write-ups has not been checked against human labels yet, so I have not leaned on it here. None of this is investment advice.*
+*Everything here can be checked: [protocols and results](../research/), [the harness](../harness/), [the outage fix](https://github.com/charles0w/ai-trading-bot/pull/1). Two caveats. The price data leaves out delisted companies, which could be hiding some of the effect I failed to find. And the judge I use to grade write-ups has not been checked against human labels yet, so I have not leaned on it here. None of this is investment advice.*
