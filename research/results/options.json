@@ -1,0 +1,43 @@
+{
+  "id": "O01",
+  "sign": "negative",
+  "events_with_entry": 127,
+  "events_with_exit": 52,
+  "weeks": 17,
+  "median_iv_over_usual_post_print_vol": 1.4,
+  "share_priced_above_own_history": 0.94,
+  "spearman_richness_vs_hedged_return": -0.28,
+  "spearman_95ci": [
+    -0.56,
+    0.02
+  ],
+  "median_quoted_spread_pct": 12.3,
+  "stock_5d_pct_and_ci": [
+    1.71,
+    0.26,
+    3.02
+  ],
+  "call_5d_at_mid_pct_and_ci": [
+    21.32,
+    3.29,
+    37.65
+  ],
+  "call_5d_half_spread_pct_and_ci": [
+    16.17,
+    -2.38,
+    32.73
+  ],
+  "call_5d_full_spread_pct_and_ci": [
+    11.02,
+    -8.1,
+    27.97
+  ],
+  "delta_hedged_5d_pct_and_ci": [
+    1.48,
+    -4.21,
+    6.61
+  ],
+  "mean_iv_change_points": 0.02,
+  "median_stock_move_needed_to_break_even_pct": 1.69,
+  "verdict": "FAIL"
+}

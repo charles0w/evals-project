@@ -1,0 +1,668 @@
+[
+ {
+  "id": "D01",
+  "sign": "positive",
+  "primary": {
+   "coef_pct": 0.159,
+   "t": 0.79,
+   "periods": 180,
+   "n": 143678
+  },
+  "confirm": {
+   "coef_pct": 0.479,
+   "t": 2.06,
+   "periods": 47,
+   "n": 43799
+  },
+  "verdict": "FAIL",
+  "top_minus_bottom_pct": 0.159,
+  "horizons_primary": {
+   "5": {
+    "coef_pct": 0.048,
+    "t": 0.54,
+    "periods": 180,
+    "n": 143678
+   },
+   "10": {
+    "coef_pct": 0.15,
+    "t": 1.12,
+    "periods": 180,
+    "n": 143678
+   },
+   "21": {
+    "coef_pct": 0.159,
+    "t": 0.79,
+    "periods": 180,
+    "n": 143678
+   },
+   "60": {
+    "coef_pct": 0.528,
+    "t": 1.05,
+    "periods": 180,
+    "n": 143678
+   }
+  },
+  "bot72_primary": {
+   "coef_pct": -0.054,
+   "t": -0.15,
+   "periods": 180,
+   "n": 10291
+  },
+  "ex_technology_primary": {
+   "coef_pct": 0.147,
+   "t": 0.7,
+   "periods": 180,
+   "n": 124950
+  },
+  "horizons_confirm": {
+   "5": {
+    "coef_pct": 0.161,
+    "t": 1.44,
+    "periods": 47,
+    "n": 43826
+   },
+   "10": {
+    "coef_pct": 0.183,
+    "t": 1.21,
+    "periods": 47,
+    "n": 43820
+   },
+   "21": {
+    "coef_pct": 0.479,
+    "t": 2.06,
+    "periods": 47,
+    "n": 43799
+   },
+   "60": {
+    "coef_pct": 1.029,
+    "t": 1.84,
+    "periods": 45,
+    "n": 41901
+   }
+  },
+  "bot72_confirm": {
+   "coef_pct": -0.049,
+   "t": -0.06,
+   "periods": 47,
+   "n": 3306
+  },
+  "ex_technology_confirm": {
+   "coef_pct": 0.624,
+   "t": 3.27,
+   "periods": 47,
+   "n": 35940
+  },
+  "other_samples": {},
+  "name": "12-month announcement-return momentum",
+  "unit": "percent, top to bottom of the ranked score",
+  "choices": [
+   "Score uses data up to the close of session t; entry is the open of t+1 and exit the close of t+H.",
+   "Sector-relative label = stock return minus the mean return of the other eligible stocks in its sector over the same window (at least 5 peers). CORRECTED: peer returns are no longer clipped first; the spec has no such step.",
+   "Universe = member flag (top 1,000 by prior-calendar-year dollar volume), a known sector, and an entry price of at least $5 as traded, with later splits undone. CORRECTED: the price is the entry open, as the protocol says; it was the close before.",
+   "CORRECTED: sectors come from the profile file. Taking them from the events file dropped 31 member stocks that have no announcement on file, such as CCEP, UL, SNY and RIO.",
+   "CORRECTED: a one-day total return above +300% joins two different securities, and any window crossing it is missing. Among member stocks that is PARA (2021-02-12, another company), CHRD (2020-11-20) and WOLF (2025-09-29, both new shares after bankruptcy). The largest genuine member day is +177%.",
+   "Daily and calendar-month sector returns use core.sector_ex_self (daily, equal weight, excluding the stock).",
+   "Evaluated every 21 sessions from the first session of 2008; each evaluation date is one period.",
+   "EAR12 sums daily (stock - sector) returns over windows lying fully inside sessions t-251..t; needs 3+ windows.",
+   "MOM_ex compounds the stock's daily total returns over t-251..t-21, skipping those window days."
+  ]
+ },
+ {
+  "id": "D02",
+  "sign": "positive",
+  "primary": {
+   "coef_pct": -0.053,
+   "t": -1.01,
+   "periods": 94,
+   "n": 91893
+  },
+  "confirm": {
+   "coef_pct": -0.14,
+   "t": -1.98,
+   "periods": 46,
+   "n": 44998
+  },
+  "verdict": "FAIL",
+  "top_minus_bottom_pct": -0.163,
+  "horizons_primary": {
+   "5": {
+    "coef_pct": -0.043,
+    "t": -1.11,
+    "periods": 95,
+    "n": 92856
+   },
+   "10": {
+    "coef_pct": -0.025,
+    "t": -0.59,
+    "periods": 95,
+    "n": 92851
+   },
+   "21": {
+    "coef_pct": -0.053,
+    "t": -1.01,
+    "periods": 94,
+    "n": 91893
+   },
+   "60": {
+    "coef_pct": 0.093,
+    "t": 0.93,
+    "periods": 93,
+    "n": 90877
+   }
+  },
+  "bot72_primary": {
+   "coef_pct": -0.01,
+   "t": -0.04,
+   "periods": 94,
+   "n": 6433
+  },
+  "ex_technology_primary": {
+   "coef_pct": -0.021,
+   "t": -0.34,
+   "periods": 94,
+   "n": 76602
+  },
+  "horizons_confirm": {
+   "5": {
+    "coef_pct": -0.155,
+    "t": -3.28,
+    "periods": 47,
+    "n": 45961
+   },
+   "10": {
+    "coef_pct": -0.098,
+    "t": -1.5,
+    "periods": 47,
+    "n": 45956
+   },
+   "21": {
+    "coef_pct": -0.14,
+    "t": -1.98,
+    "periods": 46,
+    "n": 44998
+   },
+   "60": {
+    "coef_pct": 0.069,
+    "t": 0.46,
+    "periods": 45,
+    "n": 43982
+   }
+  },
+  "bot72_confirm": {
+   "coef_pct": -0.37,
+   "t": -1.18,
+   "periods": 46,
+   "n": 3254
+  },
+  "ex_technology_confirm": {
+   "coef_pct": -0.135,
+   "t": -1.58,
+   "periods": 46,
+   "n": 37058
+  },
+  "other_samples": {
+   "2008-01-01 to 2018-12-31": {
+    "coef_pct": 0.032,
+    "t": 0.7,
+    "periods": 132,
+    "n": 128065
+   },
+   "2019-01-01 to 2022-12-31": {
+    "coef_pct": 0.031,
+    "t": 0.46,
+    "periods": 48,
+    "n": 46895
+   }
+  },
+  "name": "Turnover-conditioned one-month return",
+  "unit": "percent per unit of z(R21) x z(TO)",
+  "choices": [
+   "Score uses data up to the close of session t; entry is the open of t+1 and exit the close of t+H.",
+   "Sector-relative label = stock return minus the mean return of the other eligible stocks in its sector over the same window (at least 5 peers). CORRECTED: peer returns are no longer clipped first; the spec has no such step.",
+   "Universe = member flag (top 1,000 by prior-calendar-year dollar volume), a known sector, and an entry price of at least $5 as traded, with later splits undone. CORRECTED: the price is the entry open, as the protocol says; it was the close before.",
+   "CORRECTED: sectors come from the profile file. Taking them from the events file dropped 31 member stocks that have no announcement on file, such as CCEP, UL, SNY and RIO.",
+   "CORRECTED: a one-day total return above +300% joins two different securities, and any window crossing it is missing. Among member stocks that is PARA (2021-02-12, another company), CHRD (2020-11-20) and WOLF (2025-09-29, both new shares after bankruptcy). The largest genuine member day is +177%.",
+   "Daily and calendar-month sector returns use core.sector_ex_self (daily, equal weight, excluding the stock).",
+   "Evaluated at the last session of each calendar month, one cross-section per month.",
+   "z = standardise across the month's stocks, then clip at +/-3. CORRECTED: inputs were first clipped at the monthly 1%/99%, which the spec does not say.",
+   "The coefficient is per unit of z x z, not a top-to-bottom spread, because the spec defines Score in z units. The cost check converts it with the average top-decile minus bottom-decile gap in Score.",
+   "Shares outstanding = latest count dated at least 90 calendar days before t, at most 365 days older than that. The dates are period ends or cover dates, not filing dates, so a shorter lag could use an unpublished count.",
+   "CORRECTED: R21 is built exactly like the label (window return minus the mean of the other eligible stocks), because the spec uses the same words for both. It compounded daily sector returns before.",
+   "CORRECTED: volume and shares are put on the same split basis, as the spec says. Counts that missed a later split are multiplied by it when that makes them match the neighbouring count (KLAC, HDB and others), and SNDK's by 8.",
+   "CORRECTED: turnover is missing for GOLD (Barrick's volume over another company's 14 million shares) and RCIT (a unit error, up to 530 times its shares traded per day).",
+   "'2019 onward' = 2019-01-01 to 2026-11-30, so CONFIRM (2023 on) is a subset of the verdict sample."
+  ]
+ },
+ {
+  "id": "D03",
+  "sign": "positive",
+  "primary": {
+   "coef_pct": 0.626,
+   "t": 0.92,
+   "periods": 180,
+   "n": 169743
+  },
+  "confirm": {
+   "coef_pct": 1.705,
+   "t": 0.97,
+   "periods": 46,
+   "n": 43923
+  },
+  "verdict": "FAIL",
+  "top_minus_bottom_pct": 0.109,
+  "horizons_primary": {
+   "5": {
+    "coef_pct": 0.658,
+    "t": 0.82,
+    "periods": 180,
+    "n": 169744
+   },
+   "10": {
+    "coef_pct": 0.529,
+    "t": 0.62,
+    "periods": 180,
+    "n": 169744
+   },
+   "21": {
+    "coef_pct": 0.626,
+    "t": 0.92,
+    "periods": 180,
+    "n": 169743
+   },
+   "60": {
+    "coef_pct": 0.882,
+    "t": 0.85,
+    "periods": 180,
+    "n": 169743
+   }
+  },
+  "bot72_primary": {
+   "coef_pct": -0.206,
+   "t": -0.17,
+   "periods": 180,
+   "n": 10828
+  },
+  "ex_technology_primary": {
+   "coef_pct": 0.583,
+   "t": 0.83,
+   "periods": 180,
+   "n": 148331
+  },
+  "horizons_confirm": {
+   "5": {
+    "coef_pct": -0.75,
+    "t": -0.44,
+    "periods": 47,
+    "n": 44873
+   },
+   "10": {
+    "coef_pct": 1.669,
+    "t": 0.74,
+    "periods": 47,
+    "n": 44868
+   },
+   "21": {
+    "coef_pct": 1.705,
+    "t": 0.97,
+    "periods": 46,
+    "n": 43923
+   },
+   "60": {
+    "coef_pct": 2.763,
+    "t": 1.07,
+    "periods": 45,
+    "n": 42922
+   }
+  },
+  "bot72_confirm": {
+   "coef_pct": 0.731,
+   "t": 0.25,
+   "periods": 46,
+   "n": 3212
+  },
+  "ex_technology_confirm": {
+   "coef_pct": 1.422,
+   "t": 0.91,
+   "periods": 46,
+   "n": 36325
+  },
+  "other_samples": {},
+  "slope_primary": {
+   "coef_pct": 0.109,
+   "t": 0.49,
+   "periods": 180,
+   "n": 169743
+  },
+  "slope_confirm": {
+   "coef_pct": 0.691,
+   "t": 1.28,
+   "periods": 46,
+   "n": 43923
+  },
+  "versus_raw_12_1": {
+   "primary": {
+    "ic_residual": {
+     "coef_pct": 0.626,
+     "t": 0.92,
+     "periods": 180,
+     "n": 169743
+    },
+    "ic_raw": {
+     "coef_pct": 0.249,
+     "t": 0.23,
+     "periods": 180,
+     "n": 169743
+    },
+    "ic_difference_t": 0.52,
+    "worst_month_decile_spread_pct_residual": -12.62,
+    "worst_month_residual": "2009-03-31",
+    "worst_month_decile_spread_pct_raw": -42.06,
+    "worst_month_raw": "2009-03-31"
+   },
+   "confirm": {
+    "ic_residual": {
+     "coef_pct": 1.705,
+     "t": 0.97,
+     "periods": 46,
+     "n": 43923
+    },
+    "ic_raw": {
+     "coef_pct": 1.921,
+     "t": 1.19,
+     "periods": 46,
+     "n": 43923
+    },
+    "ic_difference_t": -0.26,
+    "worst_month_decile_spread_pct_residual": -11.04,
+    "worst_month_residual": "2026-06-30",
+    "worst_month_decile_spread_pct_raw": -21.76,
+    "worst_month_raw": "2026-06-30"
+   }
+  },
+  "name": "Residual momentum as a replacement for raw 12-1 and 6-1",
+  "unit": "Spearman rank IC x 100",
+  "choices": [
+   "Score uses data up to the close of session t; entry is the open of t+1 and exit the close of t+H.",
+   "Sector-relative label = stock return minus the mean return of the other eligible stocks in its sector over the same window (at least 5 peers). CORRECTED: peer returns are no longer clipped first; the spec has no such step.",
+   "Universe = member flag (top 1,000 by prior-calendar-year dollar volume), a known sector, and an entry price of at least $5 as traded, with later splits undone. CORRECTED: the price is the entry open, as the protocol says; it was the close before.",
+   "CORRECTED: sectors come from the profile file. Taking them from the events file dropped 31 member stocks that have no announcement on file, such as CCEP, UL, SNY and RIO.",
+   "CORRECTED: a one-day total return above +300% joins two different securities, and any window crossing it is missing. Among member stocks that is PARA (2021-02-12, another company), CHRD (2020-11-20) and WOLF (2025-09-29, both new shares after bankruptcy). The largest genuine member day is +177%.",
+   "Daily and calendar-month sector returns use core.sector_ex_self (daily, equal weight, excluding the stock).",
+   "Evaluated at the last session of each calendar month, one cross-section per month.",
+   "t is the month being predicted: fit on months t-36..t-1 (all 36 required, with intercept), sum residuals over t-12..t-2, divide by the standard deviation of those 11 residuals.",
+   "Primary = mean monthly Spearman rank IC x 100. The slope on the percentile-ranked score is used for the cost check.",
+   "T-bill = 3-month constant-maturity yield / 252 per session."
+  ]
+ },
+ {
+  "id": "D04",
+  "sign": "positive",
+  "primary": {
+   "coef_pct": -0.085,
+   "t": -0.18,
+   "periods": 58,
+   "n": 51870
+  },
+  "confirm": {
+   "coef_pct": 0.055,
+   "t": 0.09,
+   "periods": 46,
+   "n": 41654
+  },
+  "verdict": "FAIL",
+  "top_minus_bottom_pct": -0.085,
+  "horizons_primary": {
+   "5": {
+    "coef_pct": 0.167,
+    "t": 0.77,
+    "periods": 59,
+    "n": 52802
+   },
+   "10": {
+    "coef_pct": -0.02,
+    "t": -0.06,
+    "periods": 59,
+    "n": 52797
+   },
+   "21": {
+    "coef_pct": -0.085,
+    "t": -0.18,
+    "periods": 58,
+    "n": 51870
+   },
+   "60": {
+    "coef_pct": -0.816,
+    "t": -0.7,
+    "periods": 57,
+    "n": 50896
+   }
+  },
+  "bot72_primary": {
+   "coef_pct": -0.474,
+   "t": -0.66,
+   "periods": 58,
+   "n": 3880
+  },
+  "ex_technology_primary": {
+   "coef_pct": 0.084,
+   "t": 0.21,
+   "periods": 58,
+   "n": 43374
+  },
+  "horizons_confirm": {
+   "5": {
+    "coef_pct": 0.033,
+    "t": 0.17,
+    "periods": 47,
+    "n": 42586
+   },
+   "10": {
+    "coef_pct": -0.066,
+    "t": -0.17,
+    "periods": 47,
+    "n": 42581
+   },
+   "21": {
+    "coef_pct": 0.055,
+    "t": 0.09,
+    "periods": 46,
+    "n": 41654
+   },
+   "60": {
+    "coef_pct": -1.833,
+    "t": -1.52,
+    "periods": 45,
+    "n": 40680
+   }
+  },
+  "bot72_confirm": {
+   "coef_pct": -0.533,
+   "t": -0.61,
+   "periods": 46,
+   "n": 3100
+  },
+  "ex_technology_confirm": {
+   "coef_pct": 0.368,
+   "t": 0.76,
+   "periods": 46,
+   "n": 34860
+  },
+  "other_samples": {
+   "2008-01-01 to 2021-12-31": {
+    "coef_pct": 0.17,
+    "t": 0.85,
+    "periods": 145,
+    "n": 131196
+   }
+  },
+  "parts_primary": {
+   "reversal": {
+    "coef_pct": -0.223,
+    "t": -0.43,
+    "periods": 58,
+    "n": 56586
+   },
+   "sector_mom": {
+    "coef_pct": 0.43,
+    "t": 0.61,
+    "periods": 58,
+    "n": 56588
+   },
+   "season": {
+    "coef_pct": -0.395,
+    "t": -1.09,
+    "periods": 58,
+    "n": 51872
+   },
+   "low_vol": {
+    "coef_pct": 0.075,
+    "t": 0.11,
+    "periods": 58,
+    "n": 56586
+   }
+  },
+  "hold_band": {
+   "2010-01-01 to 2026-11-30": {
+    "months": 202,
+    "names_held": 151,
+    "traded_pct_of_book_per_month": 104.4,
+    "excess_pct_per_year_at_0bp": -0.8,
+    "t_at_0bp": -0.7,
+    "excess_pct_per_year_at_5bp": -1.42,
+    "t_at_5bp": -1.25,
+    "excess_pct_per_year_at_10bp": -2.05,
+    "t_at_10bp": -1.8,
+    "excess_pct_per_year_at_25bp": -3.93,
+    "t_at_25bp": -3.42
+   },
+   "2022-01-01 to 2026-11-30": {
+    "months": 58,
+    "names_held": 144,
+    "traded_pct_of_book_per_month": 105.0,
+    "excess_pct_per_year_at_0bp": 0.13,
+    "t_at_0bp": 0.04,
+    "excess_pct_per_year_at_5bp": -0.5,
+    "t_at_5bp": -0.14,
+    "excess_pct_per_year_at_10bp": -1.13,
+    "t_at_10bp": -0.32,
+    "excess_pct_per_year_at_25bp": -3.01,
+    "t_at_25bp": -0.86
+   }
+  },
+  "name": "Four-part short-term composite with turnover control",
+  "unit": "percent, top to bottom of the ranked score",
+  "choices": [
+   "Score uses data up to the close of session t; entry is the open of t+1 and exit the close of t+H.",
+   "Sector-relative label = stock return minus the mean return of the other eligible stocks in its sector over the same window (at least 5 peers). CORRECTED: peer returns are no longer clipped first; the spec has no such step.",
+   "Universe = member flag (top 1,000 by prior-calendar-year dollar volume), a known sector, and an entry price of at least $5 as traded, with later splits undone. CORRECTED: the price is the entry open, as the protocol says; it was the close before.",
+   "CORRECTED: sectors come from the profile file. Taking them from the events file dropped 31 member stocks that have no announcement on file, such as CCEP, UL, SNY and RIO.",
+   "CORRECTED: a one-day total return above +300% joins two different securities, and any window crossing it is missing. Among member stocks that is PARA (2021-02-12, another company), CHRD (2020-11-20) and WOLF (2025-09-29, both new shares after bankruptcy). The largest genuine member day is +177%.",
+   "Daily and calendar-month sector returns use core.sector_ex_self (daily, equal weight, excluding the stock).",
+   "Evaluated at the last session of each calendar month, one cross-section per month.",
+   "z = standardise across the month's stocks, then clip at +/-3. CORRECTED: inputs were first clipped at the monthly 1%/99%, which the spec does not say.",
+   "Label = 21-session return minus the universe mean (absorbed by the monthly intercept), not sector-relative.",
+   "CORRECTED: '21-day sector return' includes the stock, because the spec writes 'sector-ex-self' only in part (a). Both are means of 21-day returns. Seasonality uses the calendar month after t, from the prior 10 years with at least 5 present. All four parts are required.",
+   "The composite is percentile-ranked before the regression, as the protocol requires for scores.",
+   "'2022 onward' = 2022-01-01 to 2026-11-30, so CONFIRM (2023 on) is a subset of the verdict sample.",
+   "Hold-band rule: equal weight, rebalanced monthly at the open, cost charged on every dollar bought or sold."
+  ]
+ },
+ {
+  "id": "M01",
+  "sign": "positive",
+  "spy_primary": {
+   "sharpe_scaled": 0.619,
+   "sharpe_constant": 0.477,
+   "sharpe_diff": 0.143,
+   "t": 1.158,
+   "ci95": [
+    -0.1,
+    0.383
+   ],
+   "sharpe_diff_net_of_cost": 0.127,
+   "mean_exposure": 0.718,
+   "max_drawdown_pct_scaled": -20.098,
+   "worst_5_day_pct_scaled": -8.765,
+   "max_drawdown_pct_constant_equal_vol": -29.642,
+   "worst_5_day_pct_constant_equal_vol": -10.286,
+   "days": 3777,
+   "months": 180
+  },
+  "bot72_book_primary": {
+   "sharpe_scaled": 0.82,
+   "sharpe_constant": 0.995,
+   "sharpe_diff": -0.175,
+   "t": -1.727,
+   "ci95": [
+    -0.373,
+    0.028
+   ],
+   "sharpe_diff_net_of_cost": -0.188,
+   "mean_exposure": 0.718,
+   "max_drawdown_pct_scaled": -31.828,
+   "worst_5_day_pct_scaled": -11.442,
+   "max_drawdown_pct_constant_equal_vol": -21.546,
+   "worst_5_day_pct_constant_equal_vol": -8.572,
+   "days": 3777,
+   "months": 180
+  },
+  "primary": {
+   "coef_pct": 0.143,
+   "t": 1.16,
+   "periods": 180,
+   "n": 3777
+  },
+  "spy_confirm": {
+   "sharpe_scaled": 0.698,
+   "sharpe_constant": 0.941,
+   "sharpe_diff": -0.242,
+   "t": -2.124,
+   "ci95": [
+    -0.473,
+    -0.03
+   ],
+   "sharpe_diff_net_of_cost": -0.259,
+   "mean_exposure": 0.748,
+   "max_drawdown_pct_scaled": -12.375,
+   "worst_5_day_pct_scaled": -5.838,
+   "max_drawdown_pct_constant_equal_vol": -13.363,
+   "worst_5_day_pct_constant_equal_vol": -7.927,
+   "days": 981,
+   "months": 47
+  },
+  "bot72_book_confirm": {
+   "sharpe_scaled": -0.031,
+   "sharpe_constant": 0.085,
+   "sharpe_diff": -0.115,
+   "t": -1.066,
+   "ci95": [
+    -0.336,
+    0.083
+   ],
+   "sharpe_diff_net_of_cost": -0.125,
+   "mean_exposure": 0.748,
+   "max_drawdown_pct_scaled": -49.081,
+   "worst_5_day_pct_scaled": -14.021,
+   "max_drawdown_pct_constant_equal_vol": -43.693,
+   "worst_5_day_pct_constant_equal_vol": -13.639,
+   "days": 981,
+   "months": 47
+  },
+  "confirm": {
+   "coef_pct": -0.242,
+   "t": -2.12,
+   "periods": 47,
+   "n": 981
+  },
+  "verdict": "FAIL",
+  "name": "Volatility-scaled exposure for a mostly-long book",
+  "unit": "Sharpe ratio difference (not percent)",
+  "choices": [
+   "sigma = pandas ewm(halflife=20).std() of SPY daily total returns x sqrt(252), shifted one session.",
+   "T-bill = previous day's 3-month yield / 252. Rescaling constant exposure leaves its Sharpe unchanged.",
+   "t = Sharpe difference / standard deviation across 10,000 paired bootstrap draws of whole calendar months.",
+   "PASS also needs the difference to stay positive after 5 bp per unit of exposure traded (10 bp round trip).",
+   "Simulated bot trades = long every bot72 announcement with SUE > 0, open of d+2, 5 sessions, equal weight. Five sessions because the bot's own ledger mostly holds 3 to 5."
+  ]
+ }
+]

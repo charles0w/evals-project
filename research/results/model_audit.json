@@ -1,0 +1,66 @@
+{
+  "weights": {
+    "sue": -0.0010459539413936675,
+    "post_earnings_return": 0.33627657241403275,
+    "mom_12_1": 0.0603907559912821,
+    "mom_6_1": 0.19325972360187593,
+    "realized_vol_20d": -0.4733622450984196
+  },
+  "bias": 0.34263008105178133,
+  "top1000 2008-2022": {
+    "events": 48332,
+    "share_up_calls": 0.827,
+    "hit_rate_on_calls": 0.522,
+    "always_up_rate": 0.526,
+    "top_minus_bottom_5d_pct": -0.3,
+    "t_5d": -1.59,
+    "top_minus_bottom_10d_pct": 0.01,
+    "t_10d": 0.02,
+    "top_minus_bottom_20d_pct": 0.16,
+    "t_20d": 0.22,
+    "top_minus_bottom_60d_pct": 0.73,
+    "t_60d": 0.58
+  },
+  "top1000 2023-2026": {
+    "events": 15074,
+    "share_up_calls": 0.803,
+    "hit_rate_on_calls": 0.522,
+    "always_up_rate": 0.524,
+    "top_minus_bottom_5d_pct": 0.78,
+    "t_5d": 3.88,
+    "top_minus_bottom_10d_pct": 0.97,
+    "t_10d": 2.31,
+    "top_minus_bottom_20d_pct": 0.29,
+    "t_20d": 0.36,
+    "top_minus_bottom_60d_pct": 2.09,
+    "t_60d": 1.49
+  },
+  "bot72 2008-2022": {
+    "events": 3443,
+    "share_up_calls": 0.894,
+    "hit_rate_on_calls": 0.53,
+    "always_up_rate": 0.533,
+    "top_minus_bottom_5d_pct": -0.25,
+    "t_5d": -0.9,
+    "top_minus_bottom_10d_pct": -0.35,
+    "t_10d": -0.65,
+    "top_minus_bottom_20d_pct": 0.13,
+    "t_20d": 0.19,
+    "top_minus_bottom_60d_pct": -0.48,
+    "t_60d": -0.32
+  },
+  "bot72 2023-2026": {
+    "events": 1115,
+    "share_up_calls": 0.866,
+    "hit_rate_on_calls": 0.555,
+    "always_up_rate": 0.558,
+    "top_minus_bottom_5d_pct": 0.31,
+    "t_5d": 1.47,
+    "top_minus_bottom_10d_pct": 0.38,
+    "t_10d": 0.67,
+    "top_minus_bottom_20d_pct": -1.48,
+    "t_20d": -2.01,
+    "top_minus_bottom_60d_pct": -1.19,
+    "t_60d": -0.92
+  }
+}

@@ -1,0 +1,741 @@
+[
+ {
+  "id": "E01",
+  "name": "Seasonal SUE benchmark",
+  "sign": "positive",
+  "horizon": 20,
+  "coefficient": "sue_r",
+  "regressors": [
+   "sue_r"
+  ],
+  "primary": {
+   "coef_pct": 0.29,
+   "t": 0.82,
+   "periods": 60,
+   "n": 48098
+  },
+  "confirm": {
+   "coef_pct": 0.137,
+   "t": 0.3,
+   "periods": 16,
+   "n": 15045
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.064,
+     "t": 0.72,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.088,
+     "t": -0.86,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.25,
+     "t": 1.35,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.075,
+     "t": 0.29,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.29,
+     "t": 0.82,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.137,
+     "t": 0.3,
+     "periods": 16,
+     "n": 15045
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.557,
+     "t": 1.12,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 1.492,
+     "t": 2.01,
+     "periods": 15,
+     "n": 14186
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.888,
+    "t": 1.91,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -1.104,
+    "t": -1.19,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.269,
+    "t": 0.74,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": 0.218,
+    "t": 0.46,
+    "periods": 16,
+    "n": 12355
+   }
+  },
+  "ex_semiconductors": {
+   "primary": {
+    "coef_pct": 0.312,
+    "t": 0.88,
+    "periods": 60,
+    "n": 46771
+   },
+   "confirm": {
+    "coef_pct": 0.224,
+    "t": 0.51,
+    "periods": 16,
+    "n": 14520
+   }
+  },
+  "sector_ex_self_benchmark": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.083,
+     "t": 0.99,
+     "periods": 60,
+     "n": 47983
+    },
+    "confirm": {
+     "coef_pct": -0.001,
+     "t": -0.02,
+     "periods": 16,
+     "n": 15046
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.301,
+     "t": 1.99,
+     "periods": 60,
+     "n": 47983
+    },
+    "confirm": {
+     "coef_pct": 0.138,
+     "t": 0.79,
+     "periods": 16,
+     "n": 15046
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.433,
+     "t": 1.38,
+     "periods": 60,
+     "n": 47983
+    },
+    "confirm": {
+     "coef_pct": 0.119,
+     "t": 0.41,
+     "periods": 16,
+     "n": 15041
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.467,
+     "t": 1.05,
+     "periods": 60,
+     "n": 47983
+    },
+    "confirm": {
+     "coef_pct": 1.069,
+     "t": 1.83,
+     "periods": 15,
+     "n": 14183
+    }
+   }
+  },
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.272,
+    "t": 0.76,
+    "periods": 60,
+    "n": 46617
+   },
+   "confirm": {
+    "coef_pct": 0.366,
+    "t": 0.65,
+    "periods": 16,
+    "n": 13990
+   }
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of d+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, which leaves 1,148 universe events from 2023 on without a SUE.",
+   "CORRECTED: d is the session the announcement rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "CORRECTED: an announcement without a beta still counts in the prior-91-day ranking window.",
+   "Quintiles come from the prior-91-day percentile rank p: quintile = floor(5p) + 1, capped at 5.",
+   "Cuts restrict the regression sample only; scores stay ranked against all universe events.",
+   "bot72 and largest-100 cuts need 30 events a quarter, not 100, because they can never reach 100.",
+   "The sector benchmark is stock return minus sector-ex-self return over the same window, with no beta."
+  ]
+ },
+ {
+  "id": "E02",
+  "name": "SUE and announcement-return agreement",
+  "sign": "positive",
+  "horizon": 60,
+  "coefficient": "agree",
+  "regressors": [
+   "sue_r",
+   "ear_r",
+   "agree"
+  ],
+  "primary": {
+   "coef_pct": -0.152,
+   "t": -0.75,
+   "periods": 60,
+   "n": 48098
+  },
+  "confirm": {
+   "coef_pct": -0.242,
+   "t": -0.8,
+   "periods": 15,
+   "n": 14186
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.088,
+     "t": -1.67,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.013,
+     "t": -0.12,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.125,
+     "t": -1.78,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.056,
+     "t": -0.5,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.244,
+     "t": -2.66,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.305,
+     "t": -1.31,
+     "periods": 16,
+     "n": 15045
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.152,
+     "t": -0.75,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.242,
+     "t": -0.8,
+     "periods": 15,
+     "n": 14186
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.127,
+    "t": 0.24,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -2.105,
+    "t": -2.59,
+    "periods": 15,
+    "n": 1053
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.043,
+    "t": -0.19,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": -0.037,
+    "t": -0.12,
+    "periods": 15,
+    "n": 11646
+   }
+  },
+  "sue_rank_control": {
+   "primary": {
+    "coef_pct": 0.73,
+    "t": 1.97,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": 1.716,
+    "t": 2.64,
+    "periods": 15,
+    "n": 14186
+   }
+  },
+  "ear_rank_control": {
+   "primary": {
+    "coef_pct": -0.061,
+    "t": -0.15,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": 0.902,
+    "t": 1.09,
+    "periods": 15,
+    "n": 14186
+   }
+  },
+  "agree_alone": {
+   "primary": {
+    "coef_pct": 0.051,
+    "t": 0.2,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": 0.563,
+    "t": 1.32,
+    "periods": 15,
+    "n": 14186
+   }
+  },
+  "first_run": {
+   "primary": {
+    "coef_pct": -0.105,
+    "t": -0.48,
+    "periods": 60,
+    "n": 46617
+   },
+   "confirm": {
+    "coef_pct": -0.4,
+    "t": -1.3,
+    "periods": 15,
+    "n": 13146
+   }
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of d+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, which leaves 1,148 universe events from 2023 on without a SUE.",
+   "CORRECTED: d is the session the announcement rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "CORRECTED: an announcement without a beta still counts in the prior-91-day ranking window.",
+   "Quintiles come from the prior-91-day percentile rank p: quintile = floor(5p) + 1, capped at 5.",
+   "Cuts restrict the regression sample only; scores stay ranked against all universe events.",
+   "bot72 and largest-100 cuts need 30 events a quarter, not 100, because they can never reach 100.",
+   "CORRECTED: the announcement return uses price closes, as the formula says; core.add_ear includes dividends.",
+   "The verdict still requires the CONFIRM sign (PROTOCOL.md); PRIMARY already ends in 2022, as the spec asks."
+  ]
+ },
+ {
+  "id": "E04",
+  "name": "Large-miss downside drift",
+  "sign": "negative",
+  "horizon": 5,
+  "coefficient": "miss",
+  "regressors": [
+   "miss",
+   "beat"
+  ],
+  "primary": {
+   "coef_pct": 0.021,
+   "t": 0.37,
+   "periods": 60,
+   "n": 48098
+  },
+  "confirm": {
+   "coef_pct": 0.043,
+   "t": 0.82,
+   "periods": 16,
+   "n": 15050
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.021,
+     "t": 0.37,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.043,
+     "t": 0.82,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.049,
+     "t": -0.59,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.07,
+     "t": -0.83,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.039,
+     "t": -0.26,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.136,
+     "t": -0.91,
+     "periods": 16,
+     "n": 15045
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.255,
+     "t": -1.05,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -1.051,
+     "t": -2.91,
+     "periods": 15,
+     "n": 14186
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -0.3,
+    "t": -3.96,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -0.12,
+    "t": -0.47,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.024,
+    "t": 0.37,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": 0.047,
+    "t": 1.11,
+    "periods": 16,
+    "n": 12359
+   }
+  },
+  "beat_leg": {
+   "primary": {
+    "coef_pct": 0.048,
+    "t": 1.24,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": -0.041,
+    "t": -0.55,
+    "periods": 16,
+    "n": 15050
+   }
+  },
+  "miss_size_minus_beat_size": {
+   "primary": {
+    "coef_pct": -0.069,
+    "t": -1.25,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": -0.003,
+    "t": -0.03,
+    "periods": 16,
+    "n": 15050
+   }
+  },
+  "miss_vs_middle_three_quintiles": {
+   "primary": {
+    "coef_pct": 0.045,
+    "t": 0.63,
+    "periods": 60,
+    "n": 48098
+   },
+   "confirm": {
+    "coef_pct": 0.04,
+    "t": 0.52,
+    "periods": 16,
+    "n": 15050
+   }
+  },
+  "largest_100": {
+   "primary": {
+    "coef_pct": -0.169,
+    "t": -1.86,
+    "periods": 60,
+    "n": 5979
+   },
+   "confirm": {
+    "coef_pct": -0.216,
+    "t": -1.59,
+    "periods": 16,
+    "n": 1591
+   }
+  },
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.101,
+    "t": 1.32,
+    "periods": 60,
+    "n": 46617
+   },
+   "confirm": {
+    "coef_pct": 0.04,
+    "t": 0.59,
+    "periods": 16,
+    "n": 13995
+   }
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of d+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, which leaves 1,148 universe events from 2023 on without a SUE.",
+   "CORRECTED: d is the session the announcement rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "CORRECTED: an announcement without a beta still counts in the prior-91-day ranking window.",
+   "Quintiles come from the prior-91-day percentile rank p: quintile = floor(5p) + 1, capped at 5.",
+   "Cuts restrict the regression sample only; scores stay ranked against all universe events.",
+   "bot72 and largest-100 cuts need 30 events a quarter, not 100, because they can never reach 100.",
+   "CORRECTED: the base is the average of ALL events in the quarter, as the spec says ('the average event as the base'). The first run used a plain intercept, which makes the middle three quintiles the base.",
+   "S&P 100-like = the 100 largest announcers each quarter by market cap on the last session before the quarter, using the latest share count dated at least 90 days earlier."
+  ]
+ },
+ {
+  "id": "E07",
+  "name": "Within-sector SUE, five named sectors",
+  "sign": "positive",
+  "horizon": 10,
+  "coefficient": "sue_five",
+  "regressors": [
+   "sue_sec",
+   "sue_five"
+  ],
+  "primary": {
+   "coef_pct": 0.162,
+   "t": 0.87,
+   "periods": 60,
+   "n": 47887
+  },
+  "confirm": {
+   "coef_pct": -0.376,
+   "t": -0.98,
+   "periods": 16,
+   "n": 15024
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.141,
+     "t": -1.28,
+     "periods": 60,
+     "n": 47887
+    },
+    "confirm": {
+     "coef_pct": -0.394,
+     "t": -1.36,
+     "periods": 16,
+     "n": 15024
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.162,
+     "t": 0.87,
+     "periods": 60,
+     "n": 47887
+    },
+    "confirm": {
+     "coef_pct": -0.376,
+     "t": -0.98,
+     "periods": 16,
+     "n": 15024
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.297,
+     "t": 1.08,
+     "periods": 60,
+     "n": 47887
+    },
+    "confirm": {
+     "coef_pct": -0.249,
+     "t": -0.6,
+     "periods": 16,
+     "n": 15019
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.254,
+     "t": 0.69,
+     "periods": 60,
+     "n": 47887
+    },
+    "confirm": {
+     "coef_pct": 1.136,
+     "t": 1.05,
+     "periods": 15,
+     "n": 14161
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -0.084,
+    "t": -0.17,
+    "periods": 60,
+    "n": 3414
+   },
+   "confirm": {
+    "coef_pct": -1.091,
+    "t": -1.3,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.091,
+    "t": 0.48,
+    "periods": 60,
+    "n": 41647
+   },
+   "confirm": {
+    "coef_pct": 0.01,
+    "t": 0.04,
+    "periods": 16,
+    "n": 12333
+   }
+  },
+  "sue_sec_other_sectors": {
+   "primary": {
+    "coef_pct": 0.234,
+    "t": 1.23,
+    "periods": 60,
+    "n": 47887
+   },
+   "confirm": {
+    "coef_pct": 0.341,
+    "t": 1.48,
+    "periods": 16,
+    "n": 15024
+   }
+  },
+  "sue_sec_inside_five": {
+   "primary": {
+    "coef_pct": 0.406,
+    "t": 2.6,
+    "periods": 60,
+    "n": 30239
+   },
+   "confirm": {
+    "coef_pct": -0.04,
+    "t": -0.14,
+    "periods": 16,
+    "n": 9796
+   }
+  },
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.137,
+    "t": 0.75,
+    "periods": 60,
+    "n": 46399
+   },
+   "confirm": {
+    "coef_pct": -0.21,
+    "t": -0.51,
+    "periods": 16,
+    "n": 13973
+   }
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of d+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, which leaves 1,148 universe events from 2023 on without a SUE.",
+   "CORRECTED: d is the session the announcement rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "CORRECTED: an announcement without a beta still counts in the prior-91-day ranking window.",
+   "Quintiles come from the prior-91-day percentile rank p: quintile = floor(5p) + 1, capped at 5.",
+   "Cuts restrict the regression sample only; scores stay ranked against all universe events.",
+   "bot72 and largest-100 cuts need 30 events a quarter, not 100, because they can never reach 100.",
+   "The regression is y on SUE_sec and Score = SUE_sec x C, with no separate C dummy, as the spec lists it.",
+   "Within-sector ranks need at least 10 announcements in the prior 91 days (the spec gives no minimum).",
+   "Sector return = equal-weight universe members excluding the stock: open-to-close on the entry day, then compounded daily, so the sector leg is rebalanced daily.",
+   "'Financials' is the dataset's 'Financial Services' label."
+  ]
+ }
+]

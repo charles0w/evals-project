@@ -1,0 +1,1045 @@
+{
+ "E05": {
+  "id": "E05",
+  "name": "Multi-quarter SUE history",
+  "sign": "positive",
+  "horizon": 20,
+  "primary": {
+   "coef_pct": -2.115,
+   "t": -1.79,
+   "periods": 60,
+   "n": 44446
+  },
+  "confirm": {
+   "coef_pct": -1.029,
+   "t": -0.54,
+   "periods": 16,
+   "n": 14205
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -1.252,
+     "t": -2.1,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": 0.345,
+     "t": 0.39,
+     "periods": 16,
+     "n": 14208
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -2.107,
+     "t": -2.37,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": -1.214,
+     "t": -0.86,
+     "periods": 16,
+     "n": 14208
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -2.115,
+     "t": -1.79,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": -1.029,
+     "t": -0.54,
+     "periods": 16,
+     "n": 14205
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -1.764,
+     "t": -1.73,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": -2.875,
+     "t": -1.69,
+     "periods": 15,
+     "n": 13520
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -6.129,
+    "t": -2.93,
+    "periods": 60,
+    "n": 3292
+   },
+   "confirm": {
+    "coef_pct": 4.507,
+    "t": 1.19,
+    "periods": 16,
+    "n": 1082
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -1.966,
+    "t": -1.57,
+    "periods": 60,
+    "n": 38773
+   },
+   "confirm": {
+    "coef_pct": -1.426,
+    "t": -0.68,
+    "periods": 16,
+    "n": 11689
+   }
+  },
+  "secondary": {
+   "ic_score": {
+    "primary": {
+     "coef_pct": 0.0,
+     "t": null,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": 0.0,
+     "t": null,
+     "periods": 16,
+     "n": 14205
+    }
+   },
+   "ic_sue_q": {
+    "primary": {
+     "coef_pct": 2.115,
+     "t": 1.79,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": 1.029,
+     "t": 0.54,
+     "periods": 16,
+     "n": 14205
+    }
+   },
+   "ic_score_minus_streak": {
+    "primary": {
+     "coef_pct": -1.104,
+     "t": -0.89,
+     "periods": 60,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": -0.822,
+     "t": -0.57,
+     "periods": 16,
+     "n": 14205
+    }
+   },
+   "return_spread_score": {
+    "primary": {
+     "coef_pct": null,
+     "t": null,
+     "periods": 0,
+     "n": 44446
+    },
+    "confirm": {
+     "coef_pct": null,
+     "t": null,
+     "periods": 0,
+     "n": 14205
+    }
+   }
+  },
+  "fits": {
+   "2008": {
+    "n_train": 6510,
+    "alpha": 0.0012605605863946245,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2009": {
+    "n_train": 9305,
+    "alpha": 0.0012470539788880363,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2010": {
+    "n_train": 12011,
+    "alpha": 0.000786329448580007,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2011": {
+    "n_train": 14854,
+    "alpha": 0.0004794170785465468,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2012": {
+    "n_train": 17657,
+    "alpha": 0.0006923251098019381,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2013": {
+    "n_train": 20467,
+    "alpha": 0.0006347161846488044,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2014": {
+    "n_train": 23430,
+    "alpha": 0.0007527219212795086,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2015": {
+    "n_train": 26335,
+    "alpha": 0.0006248825836874709,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2016": {
+    "n_train": 29254,
+    "alpha": 0.0006401910938549736,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2017": {
+    "n_train": 32193,
+    "alpha": 0.0007530209763885068,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2018": {
+    "n_train": 35220,
+    "alpha": 0.0007977567164217214,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2019": {
+    "n_train": 38310,
+    "alpha": 0.0008794497735647616,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2020": {
+    "n_train": 41519,
+    "alpha": 0.0009014438411024938,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2021": {
+    "n_train": 44707,
+    "alpha": 0.0009609582930894492,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2022": {
+    "n_train": 47897,
+    "alpha": 0.0009324296664504151,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2023": {
+    "n_train": 50920,
+    "alpha": 0.0007095513434721726,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2024": {
+    "n_train": 54304,
+    "alpha": 0.0008453987582932931,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2025": {
+    "n_train": 58021,
+    "alpha": 0.0008844877398339183,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "2026": {
+    "n_train": 61695,
+    "alpha": 0.0008075666432900144,
+    "coef_pct": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "first_run": {
+   "primary": [
+    -2.04,
+    -1.72
+   ],
+   "confirm": [
+    -1.09,
+    -0.57
+   ]
+  },
+  "interpretation_choices": [
+   "Lagged SUEs use the full quarterly EPS file with core.add_sue, so quarters without a dated announcement still count. All of them were reported before quarter q was announced.",
+   "An event needs all 12 SUEs. Nothing is imputed.",
+   "Each SUE lag is percentile-ranked against announcements in the prior 91 days (core.prior_rank).",
+   "First refit is for 2008, trained on announcements since July 2005. A training label must end at least 20 sessions before the first session of the test year.",
+   "Elastic net with l1_ratio fixed at 0.5. The penalty minimises squared error over 4 forward-chained folds inside the training window, with the same purge and embargo.",
+   "If the chosen penalty sets every coefficient to zero, the Score is constant and its rank IC counts as 0.",
+   "The spec does not fix the folds. The rebuild used 5 equal-time folds, and on its sample the 2020 refit kept some lags for a 0.004% gain in cross-validated error, which moved PRIMARY to -2.527 (t -2.79). On this sample both layouts choose the empty model in every year. FAIL either way.",
+   "SUE_q alone is its prior-91-day rank, as in E01 but from the full EPS file. Both ICs use the same events, quarter by quarter.",
+   "coef_pct is the rank IC difference times 100. The 10 bp cost test uses the top-minus-bottom return spread of the Score.",
+   "CORRECTED: the $5 floor uses the entry open as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for future splits, which is look-ahead.",
+   "CORRECTED: the SUE rank uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). core.event_frame sees only quarters whose announcement date is known.",
+   "CORRECTED: d is the session the announcement rolls to, and an announcement without a beta still counts in the prior-91-day windows.",
+   "EPS of exactly 0.00 is treated as missing: 168 member events for quarters ending September to November 2026 carry a zero placeholder, which would otherwise create false SUEs in CONFIRM. Older zeros are mostly gaps too: 3,044 of 3,607 for these symbols sit next to another zero.",
+   "Bot72 and ex-Technology cuts keep ranks computed on the full universe and only drop events from the regression. Bot72 quarters need 20 events instead of 100."
+  ]
+ },
+ "E06": {
+  "id": "E06",
+  "name": "Confirmation by peers that report after the firm",
+  "sign": "positive",
+  "horizon": 10,
+  "primary": {
+   "coef_pct": 0.069,
+   "t": 0.35,
+   "periods": 60,
+   "n": 22086
+  },
+  "confirm": {
+   "coef_pct": -0.127,
+   "t": -0.55,
+   "periods": 16,
+   "n": 7949
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.006,
+     "t": -0.06,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": -0.396,
+     "t": -3.2,
+     "periods": 16,
+     "n": 7949
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.069,
+     "t": 0.35,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": -0.127,
+     "t": -0.55,
+     "periods": 16,
+     "n": 7949
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.132,
+     "t": -0.59,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": -0.017,
+     "t": -0.03,
+     "periods": 16,
+     "n": 7936
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.139,
+     "t": -0.28,
+     "periods": 60,
+     "n": 22085
+    },
+    "confirm": {
+     "coef_pct": 2.262,
+     "t": 3.32,
+     "periods": 15,
+     "n": 7474
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.82,
+    "t": 2.02,
+    "periods": 46,
+    "n": 1440
+   },
+   "confirm": {
+    "coef_pct": 0.214,
+    "t": 0.48,
+    "periods": 16,
+    "n": 658
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.083,
+    "t": 0.34,
+    "periods": 60,
+    "n": 19124
+   },
+   "confirm": {
+    "coef_pct": -0.157,
+    "t": -0.46,
+    "periods": 16,
+    "n": 6140
+   }
+  },
+  "secondary": {
+   "signed_industry_control": {
+    "primary": {
+     "coef_pct": 0.131,
+     "t": 0.67,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": 0.337,
+     "t": 1.27,
+     "periods": 16,
+     "n": 7949
+    }
+   },
+   "no_control": {
+    "primary": {
+     "coef_pct": 0.054,
+     "t": 0.27,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": -0.105,
+     "t": -0.46,
+     "periods": 16,
+     "n": 7949
+    }
+   },
+   "raw_score_per_stdev": {
+    "primary": {
+     "coef_pct": 0.014,
+     "t": 0.27,
+     "periods": 60,
+     "n": 22086
+    },
+    "confirm": {
+     "coef_pct": -0.083,
+     "t": -1.27,
+     "periods": 16,
+     "n": 7949
+    }
+   }
+  },
+  "first_run": {
+   "primary": [
+    0.035,
+    0.18
+   ],
+   "confirm": [
+    -0.188,
+    -0.66
+   ]
+  },
+  "interpretation_choices": [
+   "d_i+1 to d_i+5 are trading sessions. CORRECTED: peers are universe events with the same industry label and no price floor, because the floor is an entry rule. The very first run applied a d+6 price filter to peers, which looks ahead by up to 5 sessions; that gave 0.067 (t 0.34).",
+   "CORRECTED: EAR uses price closes, as E02 defines it. core.add_ear includes dividends.",
+   "A peer with the same quarter end and the same EPS is the firm's other share class, so it counts as self.",
+   "The stdev of PeerEAR comes from announcements in the prior 91 days, not the full quarter.",
+   "The Score is then percentile-ranked against the prior 91 days, because the protocol ranks every score that is not a flag.",
+   "Industry return: equal-weight total return of the industry's other members, close d_i to close d_i+6, in raw units, winsorized at 1%/99% within quarter, not multiplied by sign(EAR_i), as the spec words it. The version multiplied by sign(EAR_i) is reported as descriptive.",
+   "Label horizons all start at the open of d_i+7. CORRECTED: so does the $5 floor.",
+   "CORRECTED: the $5 floor uses the entry open as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for future splits, which is look-ahead.",
+   "CORRECTED: the SUE rank uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). core.event_frame sees only quarters whose announcement date is known.",
+   "CORRECTED: d is the session the announcement rolls to, and an announcement without a beta still counts in the prior-91-day windows.",
+   "EPS of exactly 0.00 is treated as missing: 168 member events for quarters ending September to November 2026 carry a zero placeholder, which would otherwise create false SUEs in CONFIRM. Older zeros are mostly gaps too: 3,044 of 3,607 for these symbols sit next to another zero.",
+   "Bot72 and ex-Technology cuts keep ranks computed on the full universe and only drop events from the regression. Bot72 quarters need 20 events instead of 100."
+  ]
+ },
+ "N03": {
+  "id": "N03",
+  "name": "SUE scaled by the firm's own surprise persistence",
+  "sign": "positive",
+  "horizon": 20,
+  "primary": {
+   "coef_pct": -0.085,
+   "t": -0.66,
+   "periods": 60,
+   "n": 46133
+  },
+  "confirm": {
+   "coef_pct": 0.212,
+   "t": 1.74,
+   "periods": 16,
+   "n": 14501
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.174,
+     "t": -2.52,
+     "periods": 60,
+     "n": 46133
+    },
+    "confirm": {
+     "coef_pct": -0.064,
+     "t": -0.74,
+     "periods": 16,
+     "n": 14506
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.054,
+     "t": -0.65,
+     "periods": 60,
+     "n": 46133
+    },
+    "confirm": {
+     "coef_pct": 0.023,
+     "t": 0.31,
+     "periods": 16,
+     "n": 14506
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.085,
+     "t": -0.66,
+     "periods": 60,
+     "n": 46133
+    },
+    "confirm": {
+     "coef_pct": 0.212,
+     "t": 1.74,
+     "periods": 16,
+     "n": 14501
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.205,
+     "t": 1.1,
+     "periods": 60,
+     "n": 46133
+    },
+    "confirm": {
+     "coef_pct": 0.77,
+     "t": 2.18,
+     "periods": 15,
+     "n": 13806
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -0.308,
+    "t": -0.99,
+    "periods": 60,
+    "n": 3369
+   },
+   "confirm": {
+    "coef_pct": -0.388,
+    "t": -0.74,
+    "periods": 16,
+    "n": 1103
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.015,
+    "t": -0.13,
+    "periods": 60,
+    "n": 40207
+   },
+   "confirm": {
+    "coef_pct": 0.372,
+    "t": 2.46,
+    "periods": 16,
+    "n": 11900
+   }
+  },
+  "secondary": {
+   "unranked_product": {
+    "primary": {
+     "coef_pct": -0.318,
+     "t": -0.68,
+     "periods": 60,
+     "n": 46133
+    },
+    "confirm": {
+     "coef_pct": 0.859,
+     "t": 1.65,
+     "periods": 16,
+     "n": 14501
+    }
+   }
+  },
+  "rho_by_year": {
+   "2005": 0.233,
+   "2006": 0.2016,
+   "2007": 0.1907,
+   "2008": 0.1751,
+   "2009": 0.1901,
+   "2010": 0.2319,
+   "2011": 0.2544,
+   "2012": 0.2499,
+   "2013": 0.1888,
+   "2014": 0.1522,
+   "2015": 0.1426,
+   "2016": 0.1326,
+   "2017": 0.1462,
+   "2018": 0.1072,
+   "2019": 0.0947,
+   "2020": 0.0945,
+   "2021": 0.135,
+   "2022": 0.1914,
+   "2023": 0.237,
+   "2024": 0.2565,
+   "2025": 0.2266,
+   "2026": 0.1899
+  },
+  "first_run": {
+   "primary": [
+    -0.296,
+    -0.61
+   ],
+   "confirm": [
+    0.618,
+    0.96
+   ]
+  },
+  "interpretation_choices": [
+   "rho_i is the textbook lag-1 autocorrelation (demeaned, divided by the full sum of squares) of seasonal EPS changes in quarters q-16 to q-1, with at least 12 of them present, from the full EPS file.",
+   "Sector mean rho is the mean over same-sector announcements in the prior 91 days, at least 10.",
+   "CORRECTED: the Score, a product of two centred ranks, is itself percentile-ranked against the prior 91 days. PROTOCOL.md ranks every score that is not a flag. The unranked product is reported as descriptive; its coefficient is in different units (SUE spread at the highest rho* minus the spread at the lowest).",
+   "CORRECTED: the $5 floor uses the entry open as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for future splits, which is look-ahead.",
+   "CORRECTED: the SUE rank uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). core.event_frame sees only quarters whose announcement date is known.",
+   "CORRECTED: d is the session the announcement rolls to, and an announcement without a beta still counts in the prior-91-day windows.",
+   "EPS of exactly 0.00 is treated as missing: 168 member events for quarters ending September to November 2026 carry a zero placeholder, which would otherwise create false SUEs in CONFIRM. Older zeros are mostly gaps too: 3,044 of 3,607 for these symbols sit next to another zero.",
+   "Bot72 and ex-Technology cuts keep ranks computed on the full universe and only drop events from the regression. Bot72 quarters need 20 events instead of 100."
+  ]
+ },
+ "N04": {
+  "id": "N04",
+  "name": "Current reaction confirmed by the previous three",
+  "sign": "positive",
+  "horizon": 20,
+  "primary": {
+   "coef_pct": -0.281,
+   "t": -0.98,
+   "periods": 60,
+   "n": 47276
+  },
+  "confirm": {
+   "coef_pct": -0.119,
+   "t": -0.44,
+   "periods": 16,
+   "n": 14442
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.284,
+     "t": -2.6,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": 0.125,
+     "t": 1.44,
+     "periods": 16,
+     "n": 14447
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.212,
+     "t": -1.19,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": 0.109,
+     "t": 0.42,
+     "periods": 16,
+     "n": 14447
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.281,
+     "t": -0.98,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": -0.119,
+     "t": -0.44,
+     "periods": 16,
+     "n": 14442
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.282,
+     "t": 0.82,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": 0.613,
+     "t": 1.1,
+     "periods": 15,
+     "n": 13743
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -0.464,
+    "t": -1.02,
+    "periods": 60,
+    "n": 3394
+   },
+   "confirm": {
+    "coef_pct": 0.656,
+    "t": 0.58,
+    "periods": 16,
+    "n": 1102
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.235,
+    "t": -0.85,
+    "periods": 60,
+    "n": 41117
+   },
+   "confirm": {
+    "coef_pct": -0.209,
+    "t": -0.75,
+    "periods": 16,
+    "n": 11860
+   }
+  },
+  "secondary": {
+   "signed_controls": {
+    "primary": {
+     "coef_pct": -0.342,
+     "t": -1.31,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": -0.135,
+     "t": -0.67,
+     "periods": 16,
+     "n": 14442
+    }
+   },
+   "no_control": {
+    "primary": {
+     "coef_pct": -0.274,
+     "t": -0.97,
+     "periods": 60,
+     "n": 47615
+    },
+    "confirm": {
+     "coef_pct": -0.081,
+     "t": -0.32,
+     "periods": 16,
+     "n": 14642
+    }
+   },
+   "raw_score_winsorized": {
+    "primary": {
+     "coef_pct": -0.021,
+     "t": -1.25,
+     "periods": 60,
+     "n": 47276
+    },
+    "confirm": {
+     "coef_pct": -0.0,
+     "t": -0.02,
+     "periods": 16,
+     "n": 14442
+    }
+   }
+  },
+  "first_run": {
+   "primary": [
+    -0.284,
+    -0.99
+   ],
+   "confirm": [
+    -0.034,
+    -0.11
+   ]
+  },
+  "interpretation_choices": [
+   "CORRECTED: EAR uses price closes, as E02 defines it. core.add_ear includes dividends.",
+   "Scaling stdev uses daily total returns over the 60 sessions that end the day before each print, at least 40 of them.",
+   "All three previous announcements must have an EAR and fall within 300 sessions.",
+   "The Score is percentile-ranked against the prior 91 days (protocol rule for any score that is not a flag). The raw 1%/99%-winsorized version is reported as descriptive.",
+   "|NOW| and momentum enter in raw units, winsorized at 1%/99% within quarter. SUE rank and momentum are not multiplied by sign(NOW), as the spec words it. The signed version is reported as descriptive.",
+   "12-1 momentum compounds daily total returns over sessions d-252 to d-21, leaving out sessions d and d+1 of every announcement, with at least 200 daily returns.",
+   "CORRECTED: the $5 floor uses the entry open as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of d+1 adjusted for future splits, which is look-ahead.",
+   "CORRECTED: the SUE rank uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). core.event_frame sees only quarters whose announcement date is known.",
+   "CORRECTED: d is the session the announcement rolls to, and an announcement without a beta still counts in the prior-91-day windows.",
+   "EPS of exactly 0.00 is treated as missing: 168 member events for quarters ending September to November 2026 carry a zero placeholder, which would otherwise create false SUEs in CONFIRM. Older zeros are mostly gaps too: 3,044 of 3,607 for these symbols sit next to another zero.",
+   "Bot72 and ex-Technology cuts keep ranks computed on the full universe and only drop events from the regression. Bot72 quarters need 20 events instead of 100."
+  ]
+ }
+}

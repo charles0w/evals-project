@@ -2,10 +2,12 @@
 import os
 from pathlib import Path
 
+import duckdb
 import numpy as np
 import pandas as pd
 
 OUT = Path(os.environ.get("SIGNAL_OUT_DIR", "."))
+DATA = Path(os.environ.get("SIGNAL_DATA_DIR", "."))
 HORIZONS = (5, 10, 20, 60)
 PRIMARY = ("2008-01-01", "2022-12-31")
 CONFIRM = ("2023-01-01", "2026-11-30")
@@ -170,15 +172,54 @@ def sector_ex_self(P, ev):
     return out
 
 
-def event_frame(P, ev, start="2005-01-01"):
-    """Universe events with beta, SUE, EAR, prior-91-day ranks, and beta-adjusted labels y5..y60."""
-    ev = add_sue(ev)
-    e = ev[ev.member & (ev.d >= start)].copy()
-    t, n = e.t.to_numpy(), e.n.to_numpy()
-    e["beta"] = event_beta(P, t, n)
+def traded_open(P):
+    """Open as it traded: undo every split that happened after the session.
+
+    The $5 floor must use this. On split-ADJUSTED prices the floor is look-ahead: NVDA in 2015
+    traded at $20 but shows as $0.50, so it would be dropped because it later rose and split.
+    """
+    O, col = P["O"].astype(float), {s: i for i, s in enumerate(P["symbols"])}
+    for s, d, f in duckdb.sql(f"""select symbol, cast(report_date as date), split_factor
+            from '{DATA / 'stock_split_events.parquet'}'""").fetchall():
+        new, old = map(float, f.split(":"))
+        if s in col and new > 0 and old > 0:
+            O[:np.searchsorted(P["dates"], np.datetime64(d, "D")), col[s]] *= new / old
+    return O
+
+
+def add_full_sue(ev, blank_zero=False):
+    """add_sue on every quarter with EPS on file, not only quarters whose announcement date is known."""
+    eps = duckdb.sql(f"""select symbol, cast(report_date as date) qe, any_value(eps)::double eps, 0 t
+        from '{DATA / 'stock_tailing_eps.parquet'}' where eps is not null group by all""").df()
+    eps["qe"] = pd.to_datetime(eps.qe)
+    if blank_zero:
+        eps = eps[eps.eps != 0]
+    sue = add_sue(eps[eps.symbol.isin(ev.symbol.unique())])[["symbol", "qe", "sue"]]
+    return ev.drop(columns="sue", errors="ignore").merge(sue, on=["symbol", "qe"], how="left", validate="many_to_one")
+
+
+def event_frame(P, ev, start="2005-01-01", first_run=False):
+    """Universe events with beta, SUE, EAR, prior-91-day ranks, and beta-adjusted labels y5..y60.
+
+    first_run=True reproduces the original version, which had two bugs that an independent
+    rebuild exposed: the $5 floor used split-adjusted closes, and SUE skipped quarters with no
+    known announcement date. It is kept only so results files can show the before and after.
+    """
+    T = len(P["dates"])
+    if first_run:
+        ev = add_sue(ev)
+        e = ev[ev.member & (ev.d >= start)].copy()
+        keep = P["C"][np.minimum(e.t + 1, T - 1), e.n] >= 5
+    else:
+        e = ev[ev.member & (ev.d >= start) & (ev.t + 2 < T)].copy()
+        keep = traded_open(P)[e.t + 2, e.n] >= 5
+        e["d"] = pd.to_datetime(P["dates"][e.t])           # the session the announcement rolls to
+    e["keep"] = np.asarray(keep)
+    if not first_run:
+        e = add_full_sue(e)
+    e["beta"] = event_beta(P, e.t.to_numpy(), e.n.to_numpy())
     e = add_ear(P, e)
-    price = P["C"][np.minimum(t + 1, len(P["dates"]) - 1), n]
-    e = e[(price >= 5) & e.beta.notna().to_numpy()].copy()
+    e = e[e.keep & e.beta.notna()].drop(columns="keep").sort_values(["t", "symbol"]).reset_index(drop=True)
     for H in HORIZONS:
         e[f"y{H}"] = fwd(P, e.t.to_numpy(), e.n.to_numpy(), H, beta=e.beta.to_numpy())
     e["sue_r"], e["ear_r"] = prior_rank(e, "sue"), prior_rank(e, "ear")

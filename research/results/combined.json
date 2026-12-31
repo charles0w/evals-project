@@ -1,0 +1,350 @@
+[
+  {
+    "id": "C1_COMPOSITE",
+    "primary": {
+      "coef_pct": 0.651,
+      "t": 1.63,
+      "periods": 60,
+      "n": 48356
+    },
+    "confirm": {
+      "coef_pct": 1.026,
+      "t": 1.33,
+      "periods": 16,
+      "n": 15072
+    },
+    "sign": "positive",
+    "verdict": "FAIL",
+    "horizons": {
+      "5": {
+        "primary": {
+          "coef_pct": 0.136,
+          "t": 1.28,
+          "periods": 60,
+          "n": 48356
+        },
+        "confirm": {
+          "coef_pct": 0.341,
+          "t": 1.22,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "10": {
+        "primary": {
+          "coef_pct": 0.482,
+          "t": 2.49,
+          "periods": 60,
+          "n": 48356
+        },
+        "confirm": {
+          "coef_pct": 0.72,
+          "t": 1.6,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "20": {
+        "primary": {
+          "coef_pct": 0.651,
+          "t": 1.63,
+          "periods": 60,
+          "n": 48356
+        },
+        "confirm": {
+          "coef_pct": 1.026,
+          "t": 1.33,
+          "periods": 16,
+          "n": 15072
+        }
+      },
+      "60": {
+        "primary": {
+          "coef_pct": 1.338,
+          "t": 1.97,
+          "periods": 60,
+          "n": 48356
+        },
+        "confirm": {
+          "coef_pct": 2.008,
+          "t": 1.36,
+          "periods": 15,
+          "n": 14211
+        }
+      }
+    },
+    "ex_technology": {
+      "coef_pct": 0.619,
+      "t": 1.52,
+      "periods": 60,
+      "n": 42078
+    },
+    "bot72": {
+      "coef_pct": 0.927,
+      "t": 1.93,
+      "periods": 60,
+      "n": 3444
+    }
+  },
+  {
+    "id": "C2_RIDGE",
+    "primary": {
+      "coef_pct": 0.357,
+      "t": 0.69,
+      "periods": 52,
+      "n": 42327
+    },
+    "confirm": {
+      "coef_pct": 1.211,
+      "t": 1.25,
+      "periods": 16,
+      "n": 15072
+    },
+    "sign": "positive",
+    "verdict": "FAIL",
+    "horizons": {
+      "5": {
+        "primary": {
+          "coef_pct": 0.258,
+          "t": 2.01,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.71,
+          "t": 2.25,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "10": {
+        "primary": {
+          "coef_pct": 0.5,
+          "t": 2.22,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 1.071,
+          "t": 2.0,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "20": {
+        "primary": {
+          "coef_pct": 0.357,
+          "t": 0.69,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 1.211,
+          "t": 1.25,
+          "periods": 16,
+          "n": 15072
+        }
+      },
+      "60": {
+        "primary": {
+          "coef_pct": 2.04,
+          "t": 2.17,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 3.023,
+          "t": 1.68,
+          "periods": 15,
+          "n": 14211
+        }
+      }
+    },
+    "ex_technology": {
+      "coef_pct": 0.331,
+      "t": 0.62,
+      "periods": 52,
+      "n": 36774
+    },
+    "bot72": {
+      "coef_pct": 0.573,
+      "t": 1.22,
+      "periods": 52,
+      "n": 3051
+    }
+  },
+  {
+    "id": "C3_TREES",
+    "primary": {
+      "coef_pct": 0.199,
+      "t": 0.36,
+      "periods": 52,
+      "n": 42327
+    },
+    "confirm": {
+      "coef_pct": 0.892,
+      "t": 1.23,
+      "periods": 16,
+      "n": 15072
+    },
+    "sign": "positive",
+    "verdict": "FAIL",
+    "horizons": {
+      "5": {
+        "primary": {
+          "coef_pct": 0.198,
+          "t": 1.5,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.534,
+          "t": 2.18,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "10": {
+        "primary": {
+          "coef_pct": 0.447,
+          "t": 1.88,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.725,
+          "t": 1.62,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "20": {
+        "primary": {
+          "coef_pct": 0.199,
+          "t": 0.36,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.892,
+          "t": 1.23,
+          "periods": 16,
+          "n": 15072
+        }
+      },
+      "60": {
+        "primary": {
+          "coef_pct": 1.39,
+          "t": 1.6,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 2.563,
+          "t": 1.84,
+          "periods": 15,
+          "n": 14211
+        }
+      }
+    },
+    "ex_technology": {
+      "coef_pct": 0.141,
+      "t": 0.24,
+      "periods": 52,
+      "n": 36774
+    },
+    "bot72": {
+      "coef_pct": 0.691,
+      "t": 1.61,
+      "periods": 52,
+      "n": 3051
+    }
+  },
+  {
+    "id": "incumbent (audit only)",
+    "primary": {
+      "coef_pct": 0.38,
+      "t": 0.49,
+      "periods": 52,
+      "n": 42327
+    },
+    "confirm": {
+      "coef_pct": 0.274,
+      "t": 0.34,
+      "periods": 16,
+      "n": 15072
+    },
+    "sign": "positive",
+    "verdict": "FAIL",
+    "horizons": {
+      "5": {
+        "primary": {
+          "coef_pct": -0.22,
+          "t": -1.09,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.78,
+          "t": 4.06,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "10": {
+        "primary": {
+          "coef_pct": 0.164,
+          "t": 0.4,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.961,
+          "t": 2.36,
+          "periods": 16,
+          "n": 15077
+        }
+      },
+      "20": {
+        "primary": {
+          "coef_pct": 0.38,
+          "t": 0.49,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 0.274,
+          "t": 0.34,
+          "periods": 16,
+          "n": 15072
+        }
+      },
+      "60": {
+        "primary": {
+          "coef_pct": 1.572,
+          "t": 1.38,
+          "periods": 52,
+          "n": 42327
+        },
+        "confirm": {
+          "coef_pct": 2.102,
+          "t": 1.53,
+          "periods": 15,
+          "n": 14211
+        }
+      }
+    },
+    "ex_technology": {
+      "coef_pct": 0.484,
+      "t": 0.57,
+      "periods": 52,
+      "n": 36774
+    },
+    "bot72": {
+      "coef_pct": 0.629,
+      "t": 0.93,
+      "periods": 52,
+      "n": 3051
+    }
+  }
+]
