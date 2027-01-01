@@ -80,10 +80,31 @@ Sources, and how carefully each was checked, are in [`EVIDENCE.md`](EVIDENCE.md)
 - **Averaging signals is the usual advice, and it did not help here.** The ten-signal average reached t = 1.6, below two of the single signals.
 - **A hit rate needs a baseline, and a backtest needs a count of how many were tried.**
 
+## Batch 4: should the bot sell differently?
+
+The bot's model predicts five sessions ahead, but its paper trades can run for 25 days. So we asked whether another exit would suit it better, on 37,000 of the model's own calls since 2008. There is no free history of option prices, so these are modelled from each stock's volatility and the bot's own quotes. [Rules](PROTOCOL-batch4.md), fixed first. [Full numbers](results/batch4.json).
+
+**Answer: leave it alone.** A change needed a plain t of 2.6 in 2008-2022 and the same sign in every other check.
+
+| Instead of today's exit | 2008-2022, % of stock price per trade | t | 2023-2026 | t | |
+|---|---|---|---|---|---|
+| Sell after 5 sessions | +0.08 | 1.2 | +0.16 | 4.6 | FAIL |
+| No stop, no profit limit | -0.15 | -1.0 | -0.07 | -0.3 | FAIL |
+| No profit limit | -0.10 | -1.4 | -0.05 | -0.5 | FAIL |
+| Strike 5% in the money | -0.16 | -3.2 | -0.11 | -1.3 | FAIL, worse |
+
+**The 4.6 is less than it looks.** The referee kept every real price move but let a coin decide its direction, which removes all skill. Selling after five sessions still "won", by +0.13 in 2008-2022 and +0.09 in 2023-2026, and it reached t = 2.6 in 40 of 100 such worlds. So most of its lead comes from how the option prices were modelled, and our own pass mark was too easy for it. One quarter, 2020 Q2, supplies two thirds of its 2008-2022 lead. Only real option prices can settle it.
+
+**What to expect from the paper account.** On modelled prices, today's trade wins about 38% of the time and loses 2% to 5% of the money paid, on average. The model's picks did slightly worse than buying the same option on every company that reported, in all seven trade shapes and both periods. None of those gaps is clear of luck (t between -1.8 and -0.3).
+
+**How many paper trades would prove the model works?** More than we will ever have. The counts run from 15,000 to 360,000 trades, and the bot's 72 names give about 165 a year. They also swing widely with small changes in definition, so do not rank the shapes by them. The paper account shows that the machinery works. It cannot show that the model does.
+
+Two people built this without seeing each other's numbers. Model score, entry price, expiry and volatility matched on all 37,083 trades they both had. Two small differences in reading the rules explain every gap between them.
+
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan. If you want a second opinion on the core idea, rerun E01 on data that includes delisted companies.
-2. **Merge the outage fix** ([PR #1](https://github.com/charles0w/ai-trading-bot/pull/1)) and restore the LLM account so it collects data again.
+2. **Keep it running on paper.** Since January 1 it works without an AI key and places its own paper trades. That collects an honest record. It is not a reason to expect a profit.
 3. **Grade against the market, not against zero.** Score each call on the stock's return minus SPY's, beside an "always up" line.
 4. **Score in shares first.** Buy an option only when the predicted move beats that contract's break-even.
 5. **Fix the logging before judging the LLM.** Only 1 of its 40 calls was both inside the strategy's window and above its own trade threshold. See [error-analysis](../knowledge-base/error-analysis.md).
@@ -91,7 +112,7 @@ Sources, and how carefully each was checked, are in [`EVIDENCE.md`](EVIDENCE.md)
 
 ### Worth logging on paper, not trading
 
-We have now looked at everything up to 2026, so only calls logged from 2027 on can confirm these.
+We have now looked at everything up to 2026, so only calls logged from 2027 on can confirm these. That is slow: even if the first two are as strong as they look, confirming them takes about 7 and 10 years of earnings seasons.
 
 | Lead | Why it is still interesting | Why it is not a signal |
 |---|---|---|
@@ -122,12 +143,12 @@ python panel.py          # build the point-in-time panel (needs about 6 GB of me
 python checks.py         # shuffled labels and a planted signal
 python test_pead.py      # then test_attention, test_history, test_cross_section, test_community
 python test_combined.py <ai-trading-bot> ; python test_options.py <ai-trading-bot>
-cd .. && python ledger_audit.py <ai-trading-bot> ; python model_audit.py <ai-trading-bot>
+cd .. && python ledger_audit.py <ai-trading-bot> ; python model_audit.py <ai-trading-bot> ; python batch4.py <ai-trading-bot>
 ```
 
 | File | What |
 |---|---|
-| [`PROTOCOL.md`](PROTOCOL.md), [`batch 2`](PROTOCOL-batch2.md), [`batch 3`](PROTOCOL-batch3.md) | rules, each committed before its results |
+| [`PROTOCOL.md`](PROTOCOL.md), [`batch 2`](PROTOCOL-batch2.md), [`batch 3`](PROTOCOL-batch3.md), [`batch 4`](PROTOCOL-batch4.md) | rules, each committed before its results |
 | [`test_queue.json`](test_queue.json) | exact definition and expected sign of the first 18 |
 | [`EVIDENCE.md`](EVIDENCE.md) | every research claim with its source and the skeptic's verdict |
 | [`results/`](results/) | full output, including other horizons and the bot's 72 names |
