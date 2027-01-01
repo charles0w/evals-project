@@ -1,0 +1,311 @@
+{
+ "V1": {
+  "rate_%": 0.05,
+  "primary": {
+   "net_pct": -0.327,
+   "t": -1.79,
+   "gross_pct": 0.463,
+   "gross_t": 2.51,
+   "months": 203
+  },
+  "confirm": {
+   "net_pct": -0.456,
+   "t": -1.01,
+   "gross_pct": 0.295,
+   "gross_t": 0.65,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -0.442,
+   "t": -2.19,
+   "gross_pct": 0.345,
+   "gross_t": 1.69,
+   "months": 203
+  },
+  "stocks_held": 97.6,
+  "per_trade": {
+   "primary": {
+    "trades_a_year": 6091,
+    "sessions": 4.0,
+    "own_%": 0.397,
+    "after_cost_%": 0.297,
+    "above_average_stock_%": 0.075,
+    "above_SPY_%": 0.105,
+    "winners_%": 66.9
+   },
+   "confirm": {
+    "trades_a_year": 6114,
+    "sessions": 4.2,
+    "own_%": 0.41,
+    "after_cost_%": 0.31,
+    "above_average_stock_%": 0.132,
+    "above_SPY_%": 0.032,
+    "winners_%": 63.8
+   }
+  },
+  "ten_slots": {
+   "primary": {
+    "median_year_%": 7.2,
+    "SPY_year_%": 8.9,
+    "share_of_draws_ahead_%": 12
+   },
+   "confirm": {
+    "median_year_%": 9.2,
+    "SPY_year_%": 19.6,
+    "share_of_draws_ahead_%": 2
+   }
+  },
+  "best_year": 2020,
+  "t_without_best_year": -2.3,
+  "cost_where_it_is_zero_%": 0.029,
+  "verdict": "FAIL"
+ },
+ "V2": {
+  "rate_%": 0.05,
+  "primary": {
+   "net_pct": -0.292,
+   "t": -1.59,
+   "gross_pct": 0.497,
+   "gross_t": 2.68,
+   "months": 203
+  },
+  "confirm": {
+   "net_pct": -0.493,
+   "t": -1.05,
+   "gross_pct": 0.268,
+   "gross_t": 0.57,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -0.331,
+   "t": -1.74,
+   "gross_pct": 0.455,
+   "gross_t": 2.36,
+   "months": 203
+  },
+  "stocks_held": 76.3,
+  "per_trade": {
+   "primary": {
+    "trades_a_year": 4798,
+    "sessions": 4.0,
+    "own_%": 0.446,
+    "after_cost_%": 0.346,
+    "above_average_stock_%": 0.106,
+    "above_SPY_%": 0.137,
+    "winners_%": 67.6
+   },
+   "confirm": {
+    "trades_a_year": 4927,
+    "sessions": 4.1,
+    "own_%": 0.407,
+    "after_cost_%": 0.307,
+    "above_average_stock_%": 0.133,
+    "above_SPY_%": 0.041,
+    "winners_%": 64.1
+   }
+  },
+  "ten_slots": {
+   "primary": {
+    "median_year_%": 8.5,
+    "SPY_year_%": 8.9,
+    "share_of_draws_ahead_%": 39
+   },
+   "confirm": {
+    "median_year_%": 10.4,
+    "SPY_year_%": 19.6,
+    "share_of_draws_ahead_%": 2
+   }
+  },
+  "best_year": 2020,
+  "t_without_best_year": -2.23,
+  "cost_where_it_is_zero_%": 0.031,
+  "verdict": "FAIL"
+ },
+ "V1_with_news": {
+  "rate_%": 0.05,
+  "primary": {
+   "net_pct": -0.875,
+   "t": -4.46,
+   "gross_pct": -0.229,
+   "gross_t": -1.17,
+   "months": 198
+  },
+  "confirm": {
+   "net_pct": -0.387,
+   "t": -0.61,
+   "gross_pct": 0.26,
+   "gross_t": 0.41,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -0.603,
+   "t": -3.16,
+   "gross_pct": 0.038,
+   "gross_t": 0.2,
+   "months": 199
+  },
+  "stocks_held": 21.3,
+  "per_trade": {
+   "primary": {
+    "trades_a_year": 1293,
+    "sessions": 4.2,
+    "own_%": 0.216,
+    "after_cost_%": 0.116,
+    "above_average_stock_%": -0.039,
+    "above_SPY_%": -0.016,
+    "winners_%": 64.1
+   },
+   "confirm": {
+    "trades_a_year": 1187,
+    "sessions": 4.3,
+    "own_%": 0.425,
+    "after_cost_%": 0.325,
+    "above_average_stock_%": 0.132,
+    "above_SPY_%": -0.004,
+    "winners_%": 62.9
+   }
+  },
+  "best_year": 2020,
+  "t_without_best_year": -4.74,
+  "cost_where_it_is_zero_%": -0.018,
+  "verdict": "information"
+ },
+ "V3": {
+  "rate_%": 0.05,
+  "primary": {
+   "net_pct": 0.251,
+   "t": 1.03,
+   "gross_pct": 0.92,
+   "gross_t": 3.76,
+   "months": 204
+  },
+  "confirm": {
+   "net_pct": 0.088,
+   "t": 0.15,
+   "gross_pct": 0.761,
+   "gross_t": 1.28,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -0.175,
+   "t": -0.72,
+   "gross_pct": 0.493,
+   "gross_t": 2.01,
+   "months": 204
+  },
+  "best_year": 2020,
+  "t_without_best_year": 0.67,
+  "cost_where_it_is_zero_%": 0.069,
+  "verdict": "FAIL"
+ },
+ "V4": {
+  "rate_%": 0.15,
+  "primary": {
+   "net_pct": -2.056,
+   "t": -10.57,
+   "gross_pct": 0.198,
+   "gross_t": 1.02,
+   "months": 204
+  },
+  "confirm": {
+   "net_pct": -1.737,
+   "t": -4.52,
+   "gross_pct": 0.512,
+   "gross_t": 1.32,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -2.021,
+   "t": -9.66,
+   "gross_pct": 0.223,
+   "gross_t": 1.07,
+   "months": 204
+  },
+  "stocks_held": 71.1,
+  "per_trade": {
+   "primary": {
+    "trades_a_year": 3688,
+    "sessions": 4.1,
+    "own_%": 0.367,
+    "after_cost_%": 0.067,
+    "above_average_stock_%": 0.076,
+    "above_SPY_%": 0.104,
+    "winners_%": 65.8
+   },
+   "confirm": {
+    "trades_a_year": 8224,
+    "sessions": 4.2,
+    "own_%": 0.4,
+    "after_cost_%": 0.1,
+    "above_average_stock_%": 0.148,
+    "above_SPY_%": 0.025,
+    "winners_%": 63.0
+   }
+  },
+  "ten_slots": {
+   "primary": {
+    "median_year_%": -5.6,
+    "SPY_year_%": 8.9,
+    "share_of_draws_ahead_%": 0
+   },
+   "confirm": {
+    "median_year_%": 0.3,
+    "SPY_year_%": 19.6,
+    "share_of_draws_ahead_%": 0
+   }
+  },
+  "best_year": 2006,
+  "t_without_best_year": -10.61,
+  "cost_where_it_is_zero_%": 0.013,
+  "verdict": "FAIL"
+ },
+ "V4_with_news": {
+  "rate_%": 0.15,
+  "primary": {
+   "net_pct": -2.082,
+   "t": -9.77,
+   "gross_pct": -0.405,
+   "gross_t": -1.89,
+   "months": 191
+  },
+  "confirm": {
+   "net_pct": -1.619,
+   "t": -3.51,
+   "gross_pct": 0.385,
+   "gross_t": 0.83,
+   "months": 47
+  },
+  "one_session_later": {
+   "net_pct": -1.742,
+   "t": -8.48,
+   "gross_pct": -0.073,
+   "gross_t": -0.36,
+   "months": 191
+  },
+  "stocks_held": 16.4,
+  "per_trade": {
+   "primary": {
+    "trades_a_year": 822,
+    "sessions": 4.3,
+    "own_%": 0.225,
+    "after_cost_%": -0.075,
+    "above_average_stock_%": -0.043,
+    "above_SPY_%": -0.039,
+    "winners_%": 63.0
+   },
+   "confirm": {
+    "trades_a_year": 1747,
+    "sessions": 4.4,
+    "own_%": 0.359,
+    "after_cost_%": 0.059,
+    "above_average_stock_%": 0.11,
+    "above_SPY_%": -0.057,
+    "winners_%": 60.8
+   }
+  },
+  "best_year": 2010,
+  "t_without_best_year": -9.81,
+  "cost_where_it_is_zero_%": -0.036,
+  "verdict": "information"
+ }
+}

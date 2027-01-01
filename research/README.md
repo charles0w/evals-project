@@ -148,11 +148,28 @@ Six rules that people often report success with, each with its usual settings, o
 
 In its favor: it is above zero in every period and on all five US stock funds (they move together, so that is not five proofs), it works when bought a few hours later, and random days do as well only 1% of the time. [Checks](results/batch8_checks.json), chosen after the result.
 
-It trades about nine times a year and is in the market 11% of the time. So it cannot replace SPY, which earned more. It may be a small extra, and it is cheap enough to try on paper. It would take about 55 trades, or six years, to confirm.
+It trades about nine times a year and is in the market 11% of the time. So it cannot replace SPY, which earned more. It may be a small extra, and it is cheap enough to try on paper. But proof is far away: with the gain it has had since 2009, it takes about 180 trades, some 20 years, before it stands out from luck. (I first wrote 55 trades and six years, also in the rules of batch 9. That was wrong: it counted the whole gain of a trade, not the part above a normal stretch.)
 
 T1 did what its fans say: the worst fall was 24% instead of 55%. It did not earn more for it.
 
 Two people computed all six separately. Every number agrees.
+
+## Batch 9: do dips bounce in single stocks too?
+
+If T5 works for a general reason, it should show in single stocks, and there it would trade thousands of times a year. So we ran the same rule on every stock. [Rules](PROTOCOL-batch9.md), fixed first. [Numbers](results/batch9.json). In % a month against the average stock:
+
+| | What | To 2022, before costs | t | After costs | t | 2023-2026, after costs | |
+|---|---|---|---|---|---|---|---|
+| V1 | Every dip, 1,000 most traded stocks | +0.46 | 2.5 | -0.33 | -1.8 | -0.46 | FAIL |
+| V2 | Only dips without a company filing | +0.50 | 2.7 | -0.29 | -1.6 | -0.49 | FAIL |
+| V3 | Weekly losers against winners of the same sector | +0.92 | 3.8 | +0.25 | 1.0 | +0.09 | FAIL |
+| V4 | V2 in the next 2,000 stocks | +0.20 | 1.0 | -2.06 | -10.6 | -1.74 | FAIL |
+
+**The bounce is real and too small to trade.** It pays about 0.03% per purchase or sale, and trading a stock costs 0.05% or more. An account with ten such stocks would have earned less than SPY in almost every draw.
+
+Two things fit the explanation that people who must sell fast push the price too low. Dips that follow company news did not bounce up to 2022 (-0.23, t = -1.2), while quiet ones did. And SPY, where a trade costs almost nothing, is the one place where something is left. That makes T5 a little more believable. It does not make it bigger.
+
+Two people computed it separately. All verdicts agree, and no result differs by more than 0.07.
 
 ## What to do with the bot
 
