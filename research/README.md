@@ -82,7 +82,7 @@ Sources, and how carefully each was checked, are in [`EVIDENCE.md`](EVIDENCE.md)
 
 ## Batch 4: should the bot sell differently?
 
-The bot's model predicts five sessions ahead, but its paper trades can run for 25 days. So we asked whether another exit would suit it better, on 37,000 of the model's own calls since 2008. There is no free history of option prices, so these are modelled from each stock's volatility and the bot's own quotes. [Rules](PROTOCOL-batch4.md), fixed first. [Full numbers](results/batch4.json).
+The bot's model predicts five sessions ahead, but its paper trades can run for 25 days. So we asked whether another exit would suit it better, on 37,000 of the model's own calls since 2008. Option prices are modelled from each stock's volatility and the bot's own quotes. [Rules](PROTOCOL-batch4.md), fixed first. [Full numbers](results/batch4.json).
 
 **Answer: leave it alone.** A change needed a plain t of 2.6 in 2008-2022 and the same sign in every other check.
 
@@ -95,6 +95,8 @@ The bot's model predicts five sessions ahead, but its paper trades can run for 2
 
 **The 4.6 is less than it looks.** The referee kept every real price move but let a coin decide its direction, which removes all skill. Selling after five sessions still "won", by +0.13 in 2008-2022 and +0.09 in 2023-2026, and it reached t = 2.6 in 40 of 100 such worlds. So most of its lead comes from how the option prices were modelled, and our own pass mark was too easy for it. One quarter, 2020 Q2, supplies two thirds of its 2008-2022 lead. Only real option prices can settle it.
 
+**Correction.** The rules page says there is no free option history. There is: [Alpaca](https://docs.alpaca.markets/docs/historical-option-data), the bot's own broker, has it from February 2024. I found that after the results were in, so it is the next test and not part of this one.
+
 **What to expect from the paper account.** On modelled prices, today's trade wins about 38% of the time and loses 2% to 5% of the money paid, on average. The model's picks did slightly worse than buying the same option on every company that reported, in all seven trade shapes and both periods. None of those gaps is clear of luck (t between -1.8 and -0.3).
 
 **How many paper trades would prove the model works?** More than we will ever have. The counts run from 15,000 to 360,000 trades, and the bot's 72 names give about 165 a year. They also swing widely with small changes in definition, so do not rank the shapes by them. The paper account shows that the machinery works. It cannot show that the model does.
@@ -104,7 +106,7 @@ Two people built this without seeing each other's numbers. Model score, entry pr
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan. If you want a second opinion on the core idea, rerun E01 on data that includes delisted companies.
-2. **Keep it running on paper.** Since January 1 it works without an AI key and places its own paper trades. That collects an honest record. It is not a reason to expect a profit.
+2. **Keep it running on paper.** Since January 1 it needs no AI key and can place its own paper trades. That collects an honest record. It is not a reason to expect a profit.
 3. **Grade against the market, not against zero.** Score each call on the stock's return minus SPY's, beside an "always up" line.
 4. **Score in shares first.** Buy an option only when the predicted move beats that contract's break-even.
 5. **Fix the logging before judging the LLM.** Only 1 of its 40 calls was both inside the strategy's window and above its own trade threshold. See [error-analysis](../knowledge-base/error-analysis.md).
