@@ -1,28 +1,54 @@
 # Overnight log, January 1, 2027
 
-What changed, what needs you, and what I would delete but did not. **After you went to sleep nothing was merged, no order was sent and nothing was deleted.** Everything waits in draft pull requests.
+Everything from the night, in one place. You asked for two things at 4:09 am, and both are done: **PR #3 is merged and the account check is green** (8 of 8). Everything after that waits in draft pull requests. No order was sent and nothing was deleted.
+
+## The short version
+
+**I did not make the bot 10 times better. The tests show why this idea cannot get there.** About 100 tests so far, over 20 years of data:
+
+- **The bot's model has no skill outside the years it was trained on.** On 3,000 companies it had never seen, its favorites did worse than its least favorites from 2008 to 2022.
+- **The idea behind it, drift after earnings, is real and too small.** Trading costs eat it, above all since 2023. I have stopped searching there. That was decided before the last test.
+- **Two other ideas survived.** Both are small, and neither is worth money yet:
+  - **Companies that announce a share buyback** do better than similar stocks for three months. It held in 2,000 stocks I had never looked at. But it is about half as big as it first looks, and since 2023 a small account buying them would most likely have trailed SPY.
+  - **Buying SPY after a two-day dip** in a rising market. It did well in old data, and much less well since it was published in 2008. Nine trades a year.
+- **If the question is how to beat SPY with a small account, this data says: hold SPY.**
+
+Details and numbers: [`research/README.md`](research/README.md), "In short".
 
 ## Needs you
 
-1. **Merge [ai-trading-bot PR #3](https://github.com/charles0w/ai-trading-bot/pull/3) before January 12**, when earnings season starts. It stops the bot from losing stocks. Then run the account check once: Actions → paper-trade → Run workflow, box ticked.
+1. **Your 100 shares of COP.** The paper account holds them, and the bot did not write them down. Most likely a call option from August filled after all and turned into shares. The bot never sells them and does not trade COP while they are there. Sell them in Alpaca's dashboard, or leave them.
 2. **Fix the dashboard secret.** `CEOS_REPORT_SECRET` in the bot's repo must match `REPORT_SECRET` on the dashboard. Every daily run has been red since August 14 because of it, so a real problem looks like a normal day.
-3. **Look at the one position in the paper account** that the bot did not write down. After PR #3 the account check names it. The bot will never sell it, and will not trade that stock while it is there.
-4. **On your Mac:** `git pull` in the bot's folder.
-5. **When you like:** merge [evals-project PR #4](https://github.com/charles0w/evals-project/pull/4), a write-up, and [ai-trading-bot PR #4](https://github.com/charles0w/ai-trading-bot/pull/4), a job you start once by hand that tests the 5-day exit on **real** option prices. It only reads, and takes about 20 minutes.
+3. **On your Mac:** `git pull` in the bot's folder.
+4. **Merge what you like.** In this order if you want all of them, any order works:
 
-Still open from last time, not urgent: label the 40 rationales in `harness/label_sheet.html`, and edit `writeups/what-broke.md`.
+| Pull request | What it does | My advice |
+|---|---|---|
+| [evals-project #4](https://github.com/charles0w/evals-project/pull/4) | all the research of the night | merge |
+| [ai-trading-bot #4](https://github.com/charles0w/ai-trading-bot/pull/4) | tests the 5-day exit on **real** option prices. You start it once by hand, it only reads, 20 minutes | merge and run it. It is the one open question that can be settled now |
+| [ai-trading-bot #6](https://github.com/charles0w/ai-trading-bot/pull/6) | the SPY dip rule, on paper, about $10,000 a trade | merge if you want to see a second strategy run. It will not prove anything for years |
+| [ai-trading-bot #7](https://github.com/charles0w/ai-trading-bot/pull/7) | writes down every new buyback announcement and measures it after 60 sessions. No orders | merge if you like the idea of a proper forward test. It will most likely end with "not proven" in 2031, and it does not make the bot better |
+| [ai-trading-bot #5](https://github.com/charles0w/ai-trading-bot/pull/5) | saves analysts' forecasts every day for later tests | only useful if you make the repo private first. Otherwise it does nothing |
 
-## What I learned
+Not urgent: label the 40 rationales in `harness/label_sheet.html`, and edit `writeups/what-broke.md`.
 
-**The model does not beat the market so far.** Counted once per earnings report, its calls last season were 1.12% behind the same bet on SPY, over 33 reports, give or take at least 1.46%. Luck alone could explain that, but there is no sign of an edge. An earlier number looked good (+0.65% per call) only because the whole market went up.
+## What the night produced
 
-**A different way of selling does not help.** Tested on 37,000 past calls with modelled option prices, no other exit passed. Selling after 5 days came closest, and most of its lead came from the model of the prices. That is why there is now a job to test it on real ones. Details in [`research/README.md`](research/README.md).
+| | Question | Answer |
+|---|---|---|
+| Batch 4, 5 | Should the bot sell its options differently? | No. Real option prices still to be tried (PR #4) |
+| Batch 6 | Insider trades, company filings, earnings calls, accounts, and a model with everything in it | Nothing passed. Five weak leads |
+| Batch 7 | The same ideas in the next 2,000 stocks | Buybacks hold. The five leads do not come back |
+| Batch 8 | Six popular rules: trend, momentum, risk parity, dips, overnight | One passed: the two-day dip |
+| Batch 9 | Do dips bounce in single stocks? | Yes, and too little to pay for trading |
 
-**Expect the paper account to lose a little.** On modelled prices, about 38 of 100 trades win, and the average trade loses 2% to 5% of the money paid. The paper account tests the machinery, and it would take many years of trades to say anything about the model.
+Every batch had its rules committed before its results, was computed twice by people who did not see each other's numbers, and was attacked before I wrote it down.
 
-**Last season was lost to the dead AI key.** The model would have made about 38 strong calls from October to December, and logged none. PR #1 fixed that, but no daily run has happened since, so it is not yet proven live.
+**I also had to correct myself.** A quarter of the earnings dates I used before 2023 were wrong, mostly a week late (I had said 9%). All earlier tests ran again on the right dates. They had hidden some effects and invented no winner.
 
-## Changed in ai-trading-bot (draft PR #3)
+**From earlier in the night:** last season's calls were 1.12% behind the same bet on SPY, over 33 reports, give or take at least 1.46%. Expect the paper account to lose 2% to 5% of the money paid per trade, on average. It tests the machinery. It cannot prove the model.
+
+## Changed in ai-trading-bot (PR #3, merged at 4:09 am when you asked)
 
 | Problem | What it did | Now |
 |---|---|---|
@@ -39,9 +65,10 @@ The weekly report now compares every result with SPY, counts each earnings repor
 
 ## Limits worth knowing
 
-- **The hourly trading job had not started by itself yet** when I wrote this at 11:00 UTC, two and a half hours after it went live. It is switched on, and GitHub has been starting this repo's jobs about six hours late, so this may be normal. The market is closed until Monday, January 4. I check again tonight.
-- None of this has talked to the real Alpaca, Finnhub or Yahoo yet. The first real test is the first run after the merge.
-- GitHub starts the daily job hours late. When it starts before the next market open, that day's option prices are lost and the run is red. Six of 62 runs in the rehearsal. That is true and needs nothing from you.
+- **The hourly trading job has not started by itself yet** (9 am Pacific). It went live at 12:31 am. GitHub starts this repo's daily job five to seven hours late, so it may still come. The market is closed until Monday, January 4. I check again tonight.
+- Old data leaves out companies that no longer trade. That makes most results look better than they were. For buybacks I put the missing ones back where I could.
+- The dip rule and the buyback log have never talked to the real Alpaca. Their first run after a merge is the first real test. Both say so in their pull request.
+- GitHub starts the daily job hours late. When it starts before the next market open, that day's option prices are lost and the run is red. That is true and needs nothing from you.
 - A stock split renames an option. The bot goes red, and you close that one by hand.
 - Setting `ATB_EXECUTE` to anything but 1 also stops **selling**. To stop new trades only, commit an empty `data/paused.flag`.
 - One old row in the predictions file is wrong: MSFT on July 30 shows +27%, priced before the market reacted to its earnings. I left it in. The comparison with SPY skips it.
@@ -51,7 +78,7 @@ The weekly report now compares every result with SPY, counts each earnings repor
 
 | What | Why it could go | Risk |
 |---|---|---|
-| ai-trading-bot branches `claude/fix-silent-outage`, `claude/ml-paper-trades` | merged | None |
+| ai-trading-bot branches `claude/fix-silent-outage`, `claude/ml-paper-trades`, `claude/season-ready` | merged | None |
 | ai-trading-bot branch `fix/reporter-and-miss-detection` | from August. It has no file, prediction or price that `main` lacks | None |
 | ai-trading-bot `scripts/run_once.py --execute` and the old executor behind it | buys that nothing will ever sell. `paper_trade.py` replaced it | Low. Some tests use it |
 | `OVERNIGHT-2026-12-31.md` and this file | one-time logs | None |
