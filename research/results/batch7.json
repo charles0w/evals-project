@@ -1,0 +1,1101 @@
+{
+ "settings": {
+  "universe": "US stocks ranked 1,001 to 3,000 by median daily dollar volume of the year before, at least $1 million a day, at least $5 as traded",
+  "primary": [
+   "2008-01",
+   "2022-12"
+  ],
+  "confirm": [
+   "2023-01",
+   "2026-11"
+  ],
+  "cost_per_trade_pct": 0.15,
+  "tradable_stocks_a_day": {
+   "2008": 430,
+   "2009": 405,
+   "2010": 379,
+   "2011": 455,
+   "2012": 520,
+   "2013": 536,
+   "2014": 652,
+   "2015": 810,
+   "2016": 887,
+   "2017": 955,
+   "2018": 1074,
+   "2019": 1173,
+   "2020": 1211,
+   "2021": 1474,
+   "2022": 1532,
+   "2023": 1616,
+   "2024": 1650,
+   "2025": 1693,
+   "2026": 1649
+  },
+  "hurdles": {
+   "REPLICATED": "t 2.8 and every other condition of the page",
+   "LEAD": "t 2.0, same sign later, above zero after costs in both"
+  },
+  "choices": [
+   "Where the page is open, the reading fixed in batch 6 decides.",
+   "$5 test: the split list cleaned by the panel builder (two splits listed twice, splits that never happened). With the raw list no verdict changes.",
+   "pct and t are the result itself. net_pct is what someone earns who goes the EXPECTED way, after 0.15% of every purchase and sale. Borrowing fees are not included.",
+   "cost_at_zero_pct: the cost of one purchase or sale at which the result is gone.",
+   "Best year: the calendar year that adds most in the expected direction. Verdicts use unrounded values.",
+   "Long side against SPY, batch 6's two forms with SPY in place of the universe: books = part of the month SPY does not explain; trades = top fifth minus SPY over the same sessions, no beta."
+  ]
+ },
+ "tests": {
+  "R1": {
+   "what": "Average of four account ranks",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.35,
+    "t": 1.61,
+    "net_pct": 0.235,
+    "cost_at_zero_pct": 0.455,
+    "periods": 129,
+    "from": "2012-04"
+   },
+   "confirm": {
+    "pct": 0.537,
+    "t": 0.98,
+    "net_pct": 0.434,
+    "cost_at_zero_pct": 0.779,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2021,
+   "t_without_best_year": 0.69,
+   "t_one_later": 1.49,
+   "stocks_or_trades": 163,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.061,
+     "t": -0.27,
+     "net_pct": -0.116,
+     "cost_at_zero_pct": -0.166,
+     "periods": 129,
+     "from": "2012-04"
+    },
+    "confirm": {
+     "pct": -0.43,
+     "t": -0.71,
+     "net_pct": -0.48,
+     "cost_at_zero_pct": -1.296,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count."
+   ],
+   "batch6": {
+    "id": "B3",
+    "primary": {
+     "pct": 0.541,
+     "t": 2.6,
+     "net_pct": 0.511,
+     "periods": 142,
+     "from": "2011-03"
+    },
+    "confirm": {
+     "pct": 0.516,
+     "t": 0.94,
+     "net_pct": 0.486,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "LEAD"
+   }
+  },
+  "R2": {
+   "what": "Positive and specific earnings calls",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.191,
+    "t": 1.4,
+    "net_pct": 0.031,
+    "cost_at_zero_pct": 0.179,
+    "periods": 128,
+    "from": "2012-05"
+   },
+   "confirm": {
+    "pct": 0.001,
+    "t": 0.0,
+    "net_pct": -0.15,
+    "cost_at_zero_pct": 0.001,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2013,
+   "t_without_best_year": 0.62,
+   "t_one_later": 0.11,
+   "stocks_or_trades": 175,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.026,
+     "t": -0.11,
+     "net_pct": -0.104,
+     "cost_at_zero_pct": -0.049,
+     "periods": 128,
+     "from": "2012-05"
+    },
+    "confirm": {
+     "pct": -0.421,
+     "t": -0.78,
+     "net_pct": -0.496,
+     "cost_at_zero_pct": -0.851,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count.",
+    "300 stocks with both ranks that can be bought are first there at the end of April 2012. Earlier starts also fail (batch7_checks.py)."
+   ],
+   "batch6": {
+    "id": "B5",
+    "primary": {
+     "pct": 0.271,
+     "t": 2.56,
+     "net_pct": 0.219,
+     "periods": 182,
+     "from": "2007-11"
+    },
+    "confirm": {
+     "pct": 0.279,
+     "t": 1.05,
+     "net_pct": 0.228,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "LEAD"
+   }
+  },
+  "R3": {
+   "what": "Momentum divided by volatility",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.264,
+    "t": 0.87,
+    "net_pct": 0.074,
+    "cost_at_zero_pct": 0.208,
+    "periods": 180,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.745,
+    "t": 1.34,
+    "net_pct": 0.564,
+    "cost_at_zero_pct": 0.617,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2011,
+   "t_without_best_year": 0.51,
+   "t_one_later": 0.41,
+   "stocks_or_trades": 164,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.027,
+     "t": -0.12,
+     "net_pct": -0.12,
+     "cost_at_zero_pct": -0.044,
+     "periods": 180,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.436,
+     "t": -0.88,
+     "net_pct": -0.525,
+     "cost_at_zero_pct": -0.734,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count.",
+    "300 stocks have a value first in January 2007, so it starts in January 2008, a month with 296. Starting in February 2008 gives t 1.20."
+   ],
+   "batch6": {
+    "id": "B8",
+    "primary": {
+     "pct": 0.726,
+     "t": 2.23,
+     "net_pct": 0.67,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": 0.905,
+     "t": 1.03,
+     "net_pct": 0.849,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "LEAD"
+   }
+  },
+  "R4": {
+   "what": "Buyback announced, 60 sessions",
+   "expected": "+",
+   "verdict": "REPLICATED",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.798,
+    "t": 4.2,
+    "net_pct": 0.57,
+    "cost_at_zero_pct": 0.524,
+    "periods": 176,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.526,
+    "t": 1.91,
+    "net_pct": 0.315,
+    "cost_at_zero_pct": 0.374,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2008,
+   "t_without_best_year": 3.95,
+   "t_one_later": 3.08,
+   "stocks_or_trades": 25.671,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.837,
+     "t": 3.11,
+     "net_pct": 0.608,
+     "cost_at_zero_pct": 0.549,
+     "periods": 176,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.316,
+     "t": 0.5,
+     "net_pct": 0.105,
+     "cost_at_zero_pct": 0.225,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Every month with at least one day with 5 stocks counts. Every trade is charged, the daily reset to equal amounts too."
+   ],
+   "batch6": {
+    "id": "buyback_announced",
+    "primary": {
+     "pct": 0.355,
+     "t": 3.19,
+     "net_pct": 0.29,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": 0.33,
+     "t": 1.21,
+     "net_pct": 0.262,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "info"
+   }
+  },
+  "R5": {
+   "what": "An executive leaves, 60 sessions",
+   "expected": "-",
+   "verdict": "FAIL",
+   "unit": "% a month",
+   "primary": {
+    "pct": -0.298,
+    "t": -1.64,
+    "net_pct": 0.072,
+    "cost_at_zero_pct": 0.197,
+    "periods": 180,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": -0.754,
+    "t": -3.01,
+    "net_pct": 0.536,
+    "cost_at_zero_pct": 0.52,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2015,
+   "t_without_best_year": -1.03,
+   "t_one_later": -1.54,
+   "stocks_or_trades": 35.247,
+   "long_vs_spy": null,
+   "choices": [
+    "Every month with at least one day with 5 stocks counts. Every trade is charged, the daily reset to equal amounts too."
+   ],
+   "batch6": {
+    "id": "exec_leaves",
+    "primary": {
+     "pct": -0.207,
+     "t": -1.94,
+     "net_pct": 0.144,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": -0.421,
+     "t": -2.24,
+     "net_pct": 0.36,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "info"
+   }
+  },
+  "R6": {
+   "what": "Earnings drift: SUE slope, 20 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a trade",
+   "sessions": 20,
+   "primary": {
+    "pct": 0.794,
+    "t": 2.12,
+    "net_pct": 0.194,
+    "cost_at_zero_pct": 0.198,
+    "periods": 60,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.34,
+    "t": 0.68,
+    "net_pct": -0.26,
+    "cost_at_zero_pct": 0.085,
+    "periods": 16,
+    "from": "2023-01"
+   },
+   "best_year": 2009,
+   "t_without_best_year": 1.81,
+   "t_one_later": 1.86,
+   "stocks_or_trades": 125,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.678,
+     "t": 2.16,
+     "net_pct": 0.378,
+     "cost_at_zero_pct": 0.339,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.311,
+     "t": -0.61,
+     "net_pct": -0.611,
+     "cost_at_zero_pct": -0.155,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "top_minus_bottom": {
+    "primary": {
+     "pct": 0.69,
+     "t": 2.3,
+     "net_pct": 0.09,
+     "cost_at_zero_pct": 0.173,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.313,
+     "t": 0.73,
+     "net_pct": -0.287,
+     "cost_at_zero_pct": 0.078,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Judged on the slope of the old script: one line per quarter with at least 100 events, returns winsorized at 1% and 99% within the quarter.",
+    "Net: the slope minus four trades (0.60%). top_minus_bottom is the same idea in money."
+   ],
+   "batch6": {
+    "id": "A-E01",
+    "primary": {
+     "pct": 0.34,
+     "t": 1.08,
+     "net_pct": 0.14,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.289,
+     "t": 0.65,
+     "net_pct": 0.089,
+     "periods": 16,
+     "from": "2023-01"
+    },
+    "verdict": "FAIL"
+   }
+  },
+  "R7": {
+   "what": "Ten event features, equal weights, 20 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a trade",
+   "sessions": 20,
+   "primary": {
+    "pct": 0.566,
+    "t": 1.25,
+    "net_pct": -0.034,
+    "cost_at_zero_pct": 0.142,
+    "periods": 60,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.688,
+    "t": 0.84,
+    "net_pct": 0.088,
+    "cost_at_zero_pct": 0.172,
+    "periods": 16,
+    "from": "2023-01"
+   },
+   "best_year": 2008,
+   "t_without_best_year": 0.74,
+   "t_one_later": 0.91,
+   "stocks_or_trades": 126,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.452,
+     "t": 1.54,
+     "net_pct": 0.152,
+     "cost_at_zero_pct": 0.226,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.201,
+     "t": -0.43,
+     "net_pct": -0.501,
+     "cost_at_zero_pct": -0.1,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "top_minus_bottom": {
+    "primary": {
+     "pct": 0.364,
+     "t": 1.01,
+     "net_pct": -0.236,
+     "cost_at_zero_pct": 0.091,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.496,
+     "t": 0.76,
+     "net_pct": -0.104,
+     "cost_at_zero_pct": 0.124,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Judged on the slope of the old script: one line per quarter with at least 100 events, returns winsorized at 1% and 99% within the quarter.",
+    "Net: the slope minus four trades (0.60%). top_minus_bottom is the same idea in money.",
+    "The ten features of test_combined.py, unchanged. Two of them differ from a stricter reading (plain volume instead of unexplained volume, the history of universe events only). The strict reading gives t 1.45 and also fails."
+   ],
+   "batch6": {
+    "id": "A-C1",
+    "primary": {
+     "pct": 0.613,
+     "t": 1.71,
+     "net_pct": 0.413,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 1.24,
+     "t": 1.9,
+     "net_pct": 1.04,
+     "periods": 16,
+     "from": "2023-01"
+    },
+    "verdict": "FAIL"
+   }
+  },
+  "R8": {
+   "what": "More drift on crowded reporting days, 20 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a trade",
+   "sessions": 20,
+   "primary": {
+    "pct": 0.558,
+    "t": 0.63,
+    "net_pct": -0.042,
+    "cost_at_zero_pct": 0.14,
+    "periods": 60,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.504,
+    "t": 0.49,
+    "net_pct": -0.096,
+    "cost_at_zero_pct": 0.126,
+    "periods": 16,
+    "from": "2023-01"
+   },
+   "best_year": 2009,
+   "t_without_best_year": -0.58,
+   "t_one_later": 1.06,
+   "stocks_or_trades": 125,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.364,
+     "t": 1.06,
+     "net_pct": 0.064,
+     "cost_at_zero_pct": 0.182,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.578,
+     "t": -0.98,
+     "net_pct": -0.878,
+     "cost_at_zero_pct": -0.289,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "top_minus_bottom": {
+    "primary": {
+     "pct": 0.271,
+     "t": 1.0,
+     "net_pct": -0.329,
+     "cost_at_zero_pct": 0.068,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.183,
+     "t": 0.7,
+     "net_pct": -0.417,
+     "cost_at_zero_pct": 0.046,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Judged on the slope of the old script: one line per quarter with at least 100 events, returns winsorized at 1% and 99% within the quarter.",
+    "Net: the slope minus four trades (0.60%). top_minus_bottom is the same idea in money.",
+    "Crowd = all rows of events.parquet on that session. All of them are universe stocks here. Counting every US company gives t 0.77.",
+    "The slope of a product of two ranks is not a return, so net is only a rough guide."
+   ],
+   "batch6": {
+    "id": "A-S5",
+    "primary": {
+     "pct": 1.173,
+     "t": 2.04,
+     "net_pct": 0.973,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.67,
+     "t": 0.49,
+     "net_pct": 0.47,
+     "periods": 16,
+     "from": "2023-01"
+    },
+    "verdict": "LEAD"
+   }
+  },
+  "R9": {
+   "what": "Insider purchases without a yearly pattern, 60 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.265,
+    "t": 1.31,
+    "net_pct": 0.046,
+    "cost_at_zero_pct": 0.182,
+    "periods": 168,
+    "from": "2009-01"
+   },
+   "confirm": {
+    "pct": -0.098,
+    "t": -0.23,
+    "net_pct": -0.309,
+    "cost_at_zero_pct": -0.069,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2009,
+   "t_without_best_year": 0.52,
+   "t_one_later": 0.49,
+   "stocks_or_trades": 18.265,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.221,
+     "t": 0.68,
+     "net_pct": 0.002,
+     "cost_at_zero_pct": 0.152,
+     "periods": 168,
+     "from": "2009-01"
+    },
+    "confirm": {
+     "pct": -0.228,
+     "t": -0.29,
+     "net_pct": -0.439,
+     "cost_at_zero_pct": -0.162,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Every month with at least one day with 5 stocks counts. Every trade is charged, the daily reset to equal amounts too.",
+    "Events from January 2009, as in batch 6: before that the table has only late reports."
+   ],
+   "batch6": {
+    "id": "C3",
+    "primary": {
+     "pct": -0.128,
+     "t": -0.59,
+     "net_pct": -0.201,
+     "periods": 168,
+     "from": "2009-01"
+    },
+    "confirm": {
+     "pct": -0.103,
+     "t": -0.25,
+     "net_pct": -0.176,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "FAIL"
+   }
+  },
+  "R10": {
+   "what": "The bot's job with 14 signals, 5 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a trade",
+   "sessions": 5,
+   "primary": {
+    "pct": 0.437,
+    "t": 2.95,
+    "net_pct": -0.163,
+    "cost_at_zero_pct": 0.109,
+    "periods": 52,
+    "from": "2010-01"
+   },
+   "confirm": {
+    "pct": -0.026,
+    "t": -0.07,
+    "net_pct": -0.626,
+    "cost_at_zero_pct": -0.007,
+    "periods": 16,
+    "from": "2023-01"
+   },
+   "best_year": 2016,
+   "t_without_best_year": 2.34,
+   "t_one_later": 1.8,
+   "stocks_or_trades": 138,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.173,
+     "t": 1.11,
+     "net_pct": -0.127,
+     "cost_at_zero_pct": 0.087,
+     "periods": 52,
+     "from": "2010-01"
+    },
+    "confirm": {
+     "pct": -0.501,
+     "t": -1.42,
+     "net_pct": -0.801,
+     "cost_at_zero_pct": -0.25,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Penalty: the rank correlation of each of the last 24 training months, averaged. Result on plain returns, quarters from 2010."
+   ],
+   "batch6": {
+    "id": "D3",
+    "primary": {
+     "pct": 0.45,
+     "t": 2.63,
+     "net_pct": 0.25,
+     "periods": 52,
+     "from": "2010-01"
+    },
+    "confirm": {
+     "pct": -0.259,
+     "t": -1.09,
+     "net_pct": -0.459,
+     "periods": 16,
+     "from": "2023-01"
+    },
+    "verdict": "FAIL"
+   }
+  },
+  "R11": {
+   "what": "The bot's shipped model, 5 sessions",
+   "expected": "+",
+   "verdict": "FAIL",
+   "unit": "% a trade",
+   "sessions": 5,
+   "primary": {
+    "pct": -0.272,
+    "t": -1.71,
+    "net_pct": -0.872,
+    "cost_at_zero_pct": -0.068,
+    "periods": 60,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.798,
+    "t": 2.44,
+    "net_pct": 0.198,
+    "cost_at_zero_pct": 0.2,
+    "periods": 16,
+    "from": "2023-01"
+   },
+   "best_year": 2021,
+   "t_without_best_year": -1.97,
+   "t_one_later": -1.1,
+   "stocks_or_trades": 125,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.164,
+     "t": -1.85,
+     "net_pct": -0.464,
+     "cost_at_zero_pct": -0.082,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.308,
+     "t": -1.28,
+     "net_pct": -0.608,
+     "cost_at_zero_pct": -0.154,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "slope": {
+    "primary": {
+     "pct": -0.328,
+     "t": -1.79,
+     "net_pct": -0.928,
+     "cost_at_zero_pct": -0.082,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.974,
+     "t": 2.29,
+     "net_pct": 0.374,
+     "cost_at_zero_pct": 0.243,
+     "periods": 16,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "Judged on the real top minus bottom fifth, as the page says, winsorized within the quarter. The slope, which batch 6 printed, is in 'slope'.",
+    "SMCI is one of the 72 stocks of the bot and has 56 events here. Without it: batch7_checks.py."
+   ],
+   "batch6": {
+    "id": "A-AUDIT",
+    "primary": {
+     "pct": -0.415,
+     "t": -2.37,
+     "net_pct": -0.615,
+     "periods": 60,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": 0.551,
+     "t": 2.13,
+     "net_pct": 0.351,
+     "periods": 16,
+     "from": "2023-01"
+    },
+    "verdict": "FAIL"
+   }
+  },
+  "B1": {
+   "what": "Companies that issue shares",
+   "expected": "-",
+   "verdict": "INFO",
+   "unit": "% a month",
+   "primary": {
+    "pct": -0.341,
+    "t": -1.72,
+    "net_pct": 0.24,
+    "cost_at_zero_pct": 0.505,
+    "periods": 133,
+    "from": "2011-12"
+   },
+   "confirm": {
+    "pct": -0.336,
+    "t": -0.71,
+    "net_pct": 0.242,
+    "cost_at_zero_pct": 0.535,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2021,
+   "t_without_best_year": -0.98,
+   "t_one_later": -2.02,
+   "stocks_or_trades": 189,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.004,
+     "t": -0.02,
+     "net_pct": -0.048,
+     "cost_at_zero_pct": -0.013,
+     "periods": 133,
+     "from": "2011-12"
+    },
+    "confirm": {
+     "pct": -0.372,
+     "t": -0.59,
+     "net_pct": -0.413,
+     "cost_at_zero_pct": -1.355,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count."
+   ],
+   "batch6": {
+    "id": "B1",
+    "primary": {
+     "pct": -0.471,
+     "t": -2.34,
+     "net_pct": 0.443,
+     "periods": 151,
+     "from": "2010-06"
+    },
+    "confirm": {
+     "pct": -0.502,
+     "t": -0.83,
+     "net_pct": 0.475,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "LEAD"
+   }
+  },
+  "size": {
+   "what": "Dollar volume over 252 sessions, high minus low",
+   "expected": "+",
+   "verdict": "INFO",
+   "unit": "% a month",
+   "primary": {
+    "pct": -0.138,
+    "t": -0.81,
+    "net_pct": -0.218,
+    "cost_at_zero_pct": -0.262,
+    "periods": 180,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.005,
+    "t": 0.02,
+    "net_pct": -0.063,
+    "cost_at_zero_pct": 0.011,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2008,
+   "t_without_best_year": -1.67,
+   "t_one_later": -0.9,
+   "stocks_or_trades": 169,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.226,
+     "t": -1.08,
+     "net_pct": -0.266,
+     "cost_at_zero_pct": -0.844,
+     "periods": 180,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.65,
+     "t": -1.39,
+     "net_pct": -0.683,
+     "cost_at_zero_pct": -2.989,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count."
+   ],
+   "batch6": {
+    "id": "size",
+    "primary": {
+     "pct": 0.018,
+     "t": 0.13,
+     "net_pct": 0.003,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": 0.612,
+     "t": 1.16,
+     "net_pct": 0.595,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "control book"
+   }
+  },
+  "momentum": {
+   "what": "mom_12_1, high minus low",
+   "expected": "+",
+   "verdict": "INFO",
+   "unit": "% a month",
+   "primary": {
+    "pct": 0.232,
+    "t": 0.71,
+    "net_pct": 0.045,
+    "cost_at_zero_pct": 0.187,
+    "periods": 180,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": 0.53,
+    "t": 0.93,
+    "net_pct": 0.352,
+    "cost_at_zero_pct": 0.447,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2015,
+   "t_without_best_year": 0.28,
+   "t_one_later": 0.06,
+   "stocks_or_trades": 164,
+   "long_vs_spy": {
+    "primary": {
+     "pct": -0.069,
+     "t": -0.28,
+     "net_pct": -0.16,
+     "cost_at_zero_pct": -0.114,
+     "periods": 180,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.778,
+     "t": -1.42,
+     "net_pct": -0.865,
+     "cost_at_zero_pct": -1.336,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count."
+   ],
+   "batch6": {
+    "id": "momentum",
+    "primary": {
+     "pct": 0.708,
+     "t": 2.01,
+     "net_pct": 0.653,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": 0.583,
+     "t": 0.7,
+     "net_pct": 0.528,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "control book"
+   }
+  },
+  "volatility": {
+   "what": "idio_vol_60d, high minus low",
+   "expected": "-",
+   "verdict": "INFO",
+   "unit": "% a month",
+   "primary": {
+    "pct": -0.362,
+    "t": -1.32,
+    "net_pct": 0.191,
+    "cost_at_zero_pct": 0.318,
+    "periods": 180,
+    "from": "2008-01"
+   },
+   "confirm": {
+    "pct": -0.629,
+    "t": -0.9,
+    "net_pct": 0.468,
+    "cost_at_zero_pct": 0.587,
+    "periods": 47,
+    "from": "2023-01"
+   },
+   "best_year": 2021,
+   "t_without_best_year": -0.76,
+   "t_one_later": -1.68,
+   "stocks_or_trades": 164,
+   "long_vs_spy": {
+    "primary": {
+     "pct": 0.084,
+     "t": 0.52,
+     "net_pct": 0.007,
+     "cost_at_zero_pct": 0.164,
+     "periods": 180,
+     "from": "2008-01"
+    },
+    "confirm": {
+     "pct": -0.095,
+     "t": -0.2,
+     "net_pct": -0.166,
+     "cost_at_zero_pct": -0.202,
+     "periods": 47,
+     "from": "2023-01"
+    }
+   },
+   "choices": [
+    "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before January 2008. The count may fall below 300 again later.",
+    "A month with fewer than 20 stocks a side holds nothing and does not count."
+   ],
+   "batch6": {
+    "id": "volatility",
+    "primary": {
+     "pct": -0.734,
+     "t": -2.71,
+     "net_pct": 0.686,
+     "periods": 204,
+     "from": "2006-01"
+    },
+    "confirm": {
+     "pct": -0.441,
+     "t": -0.5,
+     "net_pct": 0.39,
+     "periods": 47,
+     "from": "2023-01"
+    },
+    "verdict": "control book"
+   }
+  }
+ }
+}

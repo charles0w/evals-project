@@ -1,0 +1,236 @@
+--- a/build_eightk.py
++++ b/build_eightk.py
+@@ -35,11 +35,26 @@
+  ('MTCH', '0000891103', None, '2015-11-19'), ('SSYS', '0000915735', None, '2012-12-01'), ('GSM', '0001383571', None, '2015-12-23'), ('SATS', '0001415404', None, '2026-06-30'),
+  ('MRK', '0000064978', None, '2009-11-03'), ('HR', '0000899749', None, '2022-07-20'), ('KNX', '0000929452', None, '2017-09-08'),
+  ('DD', '0000029915', None, '2017-08-31'),
++ # ---- batch 7 (stocks ranked 1,001 to 3,000). Absent from the symbol -> CIK table: found by dated ticker in secmaster, prices on insiders' trade days fit
++ *[(s, c, None, None) for s, c in dict(ADVM='0001501756', AKRO='0001744659', AMRK='0001591588', BFIN='0001303942', BRY='0001705873', CLSD='0001539029',
++   GORV='0001721741', IAS='0001842718', INFA='0001868778', MRUS='0001651311', NBN='0000811831', PINC='0001577916', PRO='0001392972', SOND='0001819395',
++   TRML='0001827506', VMEO='0001837686', WOW='0001701051', ZYXI='0000846475', SONN='0001106838').items()],
++ # batch 7: predecessors under another ticker, or the earlier holder of the ticker (insiders' prices equal the panel's price on the trade day)
++ ('AIOT', '0000049615', None, '2019-10-04'), ('AKTS', '0001584754', None, '2026-01-01'), ('ARIS', '0001865187', None, '2025-10-16'),
++ ('BLMH', '0001451512', None, '2024-01-17'), ('GBLI', '0001263813', None, '2010-07-02'), ('ITG', '0000920424', None, '2019-04-01'),
++ ('KG', '0001412100', None, '2025-05-28'), ('KNDI', '0001316517', None, '2024-04-20'), ('MLCI', '0000893739', None, '2025-09-13'),
++ ('MPU', '0001036848', None, '2024-10-01'), ('NWBI', '0001042064', None, '2009-11-12'), ('OTTR', '0000075129', None, '2009-07-02'),
++ ('SBRA', '0000904978', None, '2010-11-15'), ('SMC', '0001549922', None, '2024-08-09'), ('TE', '0001844224', None, '2024-01-03'),
++ # batch 7: tracking stocks of a parent, treated as BATRA is by the rule below: the parent's filings until the split-off
++ ('LILA', '0001570585', None, '2017-12-29'), ('LILAK', '0001570585', None, '2017-12-29'), ('LLYVA', '0001560385', None, '2025-11-19'), ('LLYVK', '0001560385', None, '2025-11-19'),
+ ]
+ # the company now behind the symbol counts only from this day; before it the series belongs to the entries above (or, for GOLD and ARTC, to nobody with 8-Ks)
+ START = {'MRK': '2009-11-03', 'HR': '2022-07-20', 'KNX': '2017-09-08', 'GOLD': '2025-12-02', 'ARTC': '2026-01-08', 'PARA': '2026-09-01',
+-         'SATS': '2026-07-01', 'SUPN': '2026-11-15', 'DD': '2017-08-31', 'CADE': '2021-10-29', 'MTCH': '2020-07-01'}
+-NOT = {('DD', '0000030554')}   # old DuPont: the DD series before 2017 is Dow Chemical's
++         'SATS': '2026-07-01', 'SUPN': '2026-11-15', 'DD': '2017-08-31', 'CADE': '2021-10-29', 'MTCH': '2020-07-01',
++         'AKTS': '2026-01-01', 'ARIS': '2025-10-16', 'ITG': '2026-07-01'}                     # batch 7
++NOT = {('DD', '0000030554'),   # old DuPont: the DD series before 2017 is Dow Chemical's
++       # batch 7: the source files Southern Company under SONN; the ticker rule takes Kellogg (K) for Liberty Live and a fund for Texas Pacific Land
++       ('SONN', '0000092122'), ('LLYVA', '0000055067'), ('LLYVK', '0000055067'), ('TPL', '0000919567')}
+ 
+ def db(path=':memory:', ro=False):
+     import duckdb
+@@ -66,7 +81,7 @@
+     pred = pred[[k not in NOT for k in zip(pred.symbol, pred.cik)]]
+     man = pd.DataFrame(MANUAL, columns=['symbol', 'cik', 'a', 'b']).merge(m[['n', 'symbol']], on='symbol')
+     own = c.sql('select n,symbol,cik from main').df(); hand = {x[:2] for x in MANUAL}
+-    own = own[[(k not in hand) or k[0] == 'MTCH' for k in zip(own.symbol, own.cik)]]; own['a'] = own.symbol.map(START)
++    own = own[[((k not in hand) or k[0] == 'MTCH') and k not in NOT for k in zip(own.symbol, own.cik)]]; own['a'] = own.symbol.map(START)
+     L = pd.concat([own, pred, man], ignore_index=True)
+     L['a'] = pd.to_datetime(L.a).fillna(pd.Timestamp('1990-01-01')); L['b'] = pd.to_datetime(L.b).fillna(pd.Timestamp('2100-01-01'))
+     L = L.drop_duplicates(['n', 'cik', 'a'])[['n', 'symbol', 'cik', 'a', 'b']]; c.register('L', L); c.sql("create table links as select * from L")
+@@ -82,7 +97,7 @@
+         where e.acc=fl.acc and fl.zb<>'edgar_feed_stated_offset'""")
+     # fiscal period ends, each with the day it was on record: 10-Q/10-K filing date, or 100 days after the period for the EPS table
+     c.sql(f"""create table q as select n,p,min(a) a,bool_or(k) k10 from (select m.n,try_cast(nullif(s.report_date,'') as date) p,try_cast(nullif(s.filing_date,'') as date) a,true k
+-        from '{H}stock_sec_filing.parquet' s join (select distinct n,symbol from links) m using(symbol) where form_type in ('10-Q','10-K','10-KT','10-QT','10-K405')
++        from '{H}stock_sec_filing.parquet' s join (select distinct n,symbol from links) m using(symbol) where form_type in ('10-Q','10-K','10-KT','10-QT','10-K405') and not (symbol='SONN' and s.cik='0000092122')
+         union all select m.n,cast(report_date as date),cast(report_date as date)+100,false from '{H}stock_tailing_eps.parquet' join (select distinct n,symbol from links) m using(symbol))
+         where p is not null and a>p group by all""")
+     y = d.astype('datetime64[Y]').astype(int)+1970
+--- a/build_accounts.py
++++ b/build_accounts.py
+@@ -15,6 +15,7 @@
+ 
+ S = os.environ["SIGNAL_WORK"] + "/"
+ B, H, W = S + "b6/data/", S + "hfdata/", S + "b6/work/accounts/"
++SPLITS = S + "b6/work/panel/hfclean/stock_split_events.parquet"   # batch 7: the cleaned split list the panel's prices follow
+ NY = "at time zone 'America/New_York'"
+ STALE = pd.Timedelta(days=400)                       # a level older than this is unknown
+ FORMS = "'10-K','10-Q','10-KT','10-QT','10-K/A','10-Q/A','20-F','20-F/A','40-F','40-F/A','6-K','S-1','S-1/A','10-12B','10-12B/A'"
+@@ -28,6 +29,18 @@
+ NO_FIN = ["gross_profitability", "operating_profitability", "accruals", "d_margin", "f_score", "f_score_partial", "cash_flow_yield"]
+ SCALE = 300                                          # a ratio of two years beyond this is a unit error, not growth
+ nan = float("nan")
++# Batch 7. symbol -> (filer behind the price column before the date, date). Today's ticker holder is another SEC filer, and the rule in
++# cik_map does not find the one before it. Settled by owner.py: prices insiders reported to have paid lie inside the column's range of the
++# same day for this filer, and not (or there are none) for today's. REAX, UROY and PBT: same company under a new number, no insider prices.
++OWNER = {"AKTS": ("0001584754", "2026-01-01"), "APO": ("0001411494", "2022-01-01"), "ARIS": ("0001865187", "2025-10-16"), "B": ("0000009984", "2025-05-09"),
++         "BH": ("0000093859", "2018-04-30"), "CAAS": ("0001157762", "2025-09-01"), "CBAT": ("0001117171", "2026-07-01"), "GSM": ("0001383571", "2015-12-24"),
++         "HR": ("0000899749", "2022-07-20"), "ITG": ("0000920424", "2020-01-01"), "KNDI": ("0001316517", "2024-04-01"), "KNX": ("0000929452", "2017-09-08"), "MTCH": ("0001575189", "2020-07-01"),
++         "OTTR": ("0000075129", "2009-07-01"), "PBT": ("0000319654", "2026-11-25"), "REAX": ("0001862461", "2026-08-24"), "SBGI": ("0000912752", "2023-06-01"),
++         "SOHU": ("0001104188", "2018-06-01"), "SONN": ("0001106838", "2100-01-01"), "SSYS": ("0000915735", "2012-12-01"), "SUPN": ("0001356576", "2026-11-04"),
++         "UROY": ("0001711570", "2026-07-28")}
++WRONG_SPLIT = {("MTCH", 2020), ("GORO", 2026)}           # splits of the later owner of the ticker; the column before them is not adjusted for them
++# No filer found by the rule at all (left the source's filing index): the filer with this name / that held the ticker in the SEC list.
++NO_FILER = {"BFIN": "0001303942", "CLSD": "0001539029", "SOND": "0001819395", "SPNS": "0000885740", "OCFT": "0001780531", "BEDU": "0001696355"}
+ 
+ 
+ def session_of(ts, dates):
+@@ -75,9 +88,12 @@
+             g, p1 = by_t[s], pd.Timestamp(end[s])
+             g = g[(g.a <= p1) & (g.b >= p1 - pd.Timedelta(days=150))]
+             if len(g): k = g.cik[(g.b - g.a).idxmax()]
++        k = k or NO_FILER.get(s)
+         if k is None:
+             continue
+         out[s] = [(k, None)]
++        if s in OWNER:
++            out[s].append((OWNER[s][0], pd.Timestamp(OWNER[s][1]))); continue
+         for _ in range(2):
+             g = by_c.get(out[s][-1][0])
+             if g is None:
+@@ -245,6 +261,7 @@
+     start = {sym[n]: dates[np.flatnonzero(np.isfinite(C[:, n]))[0]] for n in use}
+     end = {sym[n]: dates[np.flatnonzero(np.isfinite(C[:, n]))[-1]] for n in use}
+     cmap, pred = cik_map(c, [sym[n] for n in use], start, end)
++    if only is None: pd.DataFrame([(s, i, k, d if i else None) for s, v in cmap.items() for i, (k, d) in enumerate(v)], columns=["symbol", "rank", "cik", "until"]).to_parquet(W + "filers.parquet", index=False)   # read by build_calls.py
+     if verbose: print("symbols", len(use), "with CIK", len(cmap), "older filers", len(pred))
+     c.register("ck", pd.DataFrame({"cik": sorted({k for v in cmap.values() for k, _ in v})}))
+     c.register("sy", pd.DataFrame({"symbol": [sym[n] for n in use]}))
+@@ -269,11 +286,11 @@
+     fil["pe"] = pd.to_datetime(fil.pe)
+     ann = c.sql(f"""select cik, (announced_at {NY}) a from '{B}ecal/data/announcements/part-00000.parquet' join ck using(cik)
+         where form='8-K' and (announced_at {NY}) <= timestamp '{cutoff}' order by a""").df()
+-    spl = c.sql(f"select symbol, cast(report_date as date) d, split_factor f from '{H}stock_split_events.parquet' join sy using(symbol) order by 2").df()
++    spl = c.sql(f"select symbol, cast(report_date as date) d, split_factor f from '{SPLITS}' join sy using(symbol) order by 2").df()
+     # vendor tables; a filing date without a trustworthy clock counts as public at the end of that day
+-    old = c.sql(f"""select symbol, try_cast(nullif(report_date,'') as date) pe, min(cast(filing_date as timestamp) + to_seconds(86399)) t
++    old = c.sql(f"""select symbol, cik, try_cast(nullif(report_date,'') as date) pe, min(cast(filing_date as timestamp) + to_seconds(86399)) t
+         from '{H}stock_sec_filing.parquet' join sy using(symbol)
+-        where form_type in ({MAIN}) and nullif(report_date,'') is not null group by 1, 2 having t <= timestamp '{cutoff}' order by t""").df()
++        where form_type in ({MAIN}) and nullif(report_date,'') is not null group by all having t <= timestamp '{cutoff}' order by t""").df()
+     eps = c.sql(f"select symbol, cast(report_date as date) d, nullif(eps::double, 0) v from '{H}stock_tailing_eps.parquet' join sy using(symbol) where report_date >= '2000' order by 2").df()
+     shs = c.sql(f"select symbol, cast(report_date as date) d, shares_outstanding::double v from '{H}stock_shares_outstanding.parquet' join sy using(symbol) where report_date >= '2002' and shares_outstanding > 0 order by 2").df()
+     G = {k: dict(tuple(x.groupby(key))) for k, x, key in (("w", wide, "cik"), ("f", fil, "cik"), ("a", ann, "cik"), ("s", spl, "symbol"), ("o", old, "symbol"), ("e", eps, "symbol"), ("h", shs, "symbol"))}
+@@ -286,13 +303,14 @@
+         s0, levels, events = sym[n], [], {}
+         g = G["s"].get(s0)
+         splits = [] if g is None else [(pd.Timestamp(d), *(lambda r: (float(r), is_split(r)))(Fraction(f.split(":")[0]) / Fraction(f.split(":")[1])))
+-                                       for d, f in zip(g.d, g.f) if float(f.split(":")[0]) > 0 and float(f.split(":")[1]) > 0]
++                                       for d, f in zip(g.d, g.f) if (s0, pd.Timestamp(d).year) not in WRONG_SPLIT and float(f.split(":")[0]) > 0 and float(f.split(":")[1]) > 0]
+         def pick(kind, tcol):                             # an older filer counts only until the new one first files
+             got, until = [], None
+-            for k, _ in cmap.get(s0, []):
++            for i, (k, _) in enumerate(cmap.get(s0, [])):
+                 x = G[kind].get(k)
+                 if x is None: continue
+-                if until is not None: x = x[x[tcol] < until]
++                if s0 in OWNER: x = x[(x[tcol] >= OWNER[s0][1]) == (i == 0)]
++                elif until is not None: x = x[x[tcol] < until]
+                 if len(x): got.append(x); until = x[tcol].min()
+             return pd.concat(got[::-1]).sort_values(tcol, kind="stable") if got else None
+         near = lambda q, days, x: nan if x is None or not len(x[0]) else (lambda i: x[1][i] if abs(x[0][i] - q) <= np.timedelta64(days, "D") else nan)(int(np.abs(x[0] - q).argmin()))
+@@ -318,10 +336,11 @@
+                 log.append((s0, an, form, pe, t, r))
+         # --- vendor numbers (today's version)
+         o = G["o"].get(s0)
++        if o is not None and s0 in OWNER: o = o[(o.t < OWNER[s0][1]) == (o.cik == OWNER[s0][0])]
+         if o is not None:
+             filed = [(pe, t, True) for pe, t in zip(o.pe, o.t)]
+             if len(cmap.get(s0, [])) > 1 and E is not None:   # an older filer's filings are not in that index: use its earnings 8-K
+-                first = min(x[0] for x in filed)
++                first = min((x[0] for x in filed), default=pd.Timestamp(OWNER.get(s0, ("", "2100-01-01"))[1]))
+                 for q in E[0]:
+                     q = pd.Timestamp(q); r = release(ann_t, q + pd.Timedelta(days=7), q + pd.Timedelta(days=75))
+                     if q < first - pd.Timedelta(days=25) and r != q + pd.Timedelta(days=75): filed.append((q, r, False))
+--- a/build_calls.py
++++ b/build_calls.py
+@@ -262,7 +262,8 @@
+     c.execute("set threads=1; set memory_limit='2GB'")
+     f = c.execute(f"select symbol, mode(cik) cik, mode(company_name) v from '{FILINGS}' group by 1").df()
+     t = pd.DataFrame(json.load(open(TICKERS)).values())
+-    t["cik"] = t.cik_str.astype(str).str.zfill(10)
++    t = t[t.cik_str.notna()]
++    t["cik"] = t.cik_str.astype("int64").astype(str).str.zfill(10)    # batch 7: the column is read as 1748824.0 because funds have none
+     h = c.execute(f"select value, arg_max(cik, valid_to) cik from '{SECM}' where kind = 'ticker' group by 1").df()
+     cik = {**dict(zip(h.value, h.cik)), **dict(zip(t.ticker, t.cik)), **dict(zip(f.symbol, f.cik))}
+     m = c.execute(f"select cik, value v from '{SECM}' where kind in ('name', 'former_name')").df()
+@@ -316,7 +317,8 @@
+     _, sy, mem = panel()
+     sym = pq.read_table(RAW, columns=["symbol"]).column(0).to_pandas()
+     span = sym.groupby(sym).agg(lambda x: (x.index[0], x.index[-1]))
+-    todo = [s for s in sorted(set(sy[mem.any(0)])) if s in span.index]
++    done = set(pd.read_parquet(W / "parts/b6_reuse.parquet", columns=["symbol"]).symbol)   # batch 7: same script, same raw file, already extracted in batch 6
++    todo = [s for s in sorted(set(sy[mem.any(0)])) if s in span.index and s not in done]
+     (W / "parts").mkdir(exist_ok=True)
+     for i in range(0, len(todo), size)[::step]:
+         out = W / f"parts/part_{i // size:03d}.parquet"
+@@ -344,11 +346,20 @@
+ # $4.77 in January 2010 (US Airways, not AMR), PLD $59.50 in April 2008 (AMB), JCI $47.90 in July 2016 (Tyco), DD rose 35% from January
+ # 2008 to June 2014 (Dow Chemical, not DuPont), B cost $33.50 in January 2008 (Barnes Group, not Barrick). Before the date only calls that
+ # match the name in ALIAS count. AA, BKR and PARA are the opposite: the review calls the old owner "another company", the price is its own.
+-OTHER_BEFORE = {"AAL": "2013-12-09", "PLD": "2011-06-03", "JCI": "2016-09-06", "DD": "2017-09-01", "B": "2025-05-09"}
++# Batch 7 adds the small companies that took the name of a bigger one they bought or joined (owner.py in work/accounts: prices insiders paid
++# match the small one): II-VI, Eldorado, Bridge Bancorp, iStar, HRG, BancorpSouth, Bonanza Creek, Cedar Fair.
++OTHER_BEFORE = {"COHR": "2022-09-08", "CZR": "2020-07-20", "DCOM": "2021-02-01", "SAFE": "2023-03-31", "SPB": "2018-07-13", "CADE": "2021-10-29",
++                "CIVI": "2021-11-01", "FUN": "2024-07-01", "AAL": "2013-12-09", "PLD": "2011-06-03", "JCI": "2016-09-06", "DD": "2017-09-01", "B": "2025-05-09"}
+ SAME_SHARE = {"AA": "2016-11-01", "BKR": "2017-07-03", "PARA": "2025-08-07"}
+ # Names used on calls that the SEC names do not show: old names of the same share, brands, names with figures.
+ ALIAS = {"AA": r"Alcoa", "AAL": r"US Airways", "B": r"Barnes Group", "BKR": r"Baker Hughes", "DD": r"Dow Chemical", "JCI": r"Tyco",
+          "PARA": r"CBS|Viacom|Paramount", "PLD": r"AMB Property",
++         "COHR": r"II-? ?VI", "CZR": r"Eldorado", "DCOM": r"Bridge Bancorp", "SAFE": r"i ?Star", "SPB": r"HRG|Harbinger", "CIVI": r"Bonanza Creek", "FUN": r"Cedar Fair",
++         # batch 7: names and brands used on calls of companies that are new here, read off the list of dropped calls (drops7.py)
++         "AAMI": r"OMAM", "AD": r"U\.?S\.? ?Cellular", "AGM": r"Farmer Mac", "AMWL": r"Amwell", "ASHGY": r"Ashtead", "BMWKY": r"BMW", "BRCC": r"Black Rifle",
++         "CNXN": r"Connection", "ELP": r"COPEL", "EXLS": r"EXL", "FNB": r"F\.N\.B", "GOTU": r"Gao ?Tu", "KSPI": r"Kaspi", "NBP": r"I-? ?Mab", "OMAB": r"OMA\b|Centro Norte",
++         "RPC": r"P10", "TBBB": r"Tiendas|Tres B|3B", "TBRG": r"CPSI", "TOWN": r"Towne ?Bank", "TSEM": r"Tower ?Jazz", "UFCS": r"UFG", "VLRS": r"Volaris",
++         "VVX": r"V2X", "YI": r"111", "UMBF": r"UMB",
+          "AI": r"C3", "ANGI": r"Angie.?s List", "ASR": r"ASUR|del Sureste", "ASRT": r"Depomed", "AXIA": r"Ele[ck]?trobr", "BTG": r"B2 ?Gold",
+          "CADE": r"BancorpSouth", "CART": r"Instacart", "CIB": r"Bancolombia", "CIG": r"Cemig", "DINO": r"Holly", "DXC": r"Computer Sciences|CSC",
+          "EGHT": r"8 ?x ?8", "ELF": r"e\.?l\.?f\.?", "EONGY": r"E\.? ?ON", "FERG": r"Wolseley", "FFIV": r"F5", "UVV": r"Universal Corp",
+@@ -359,13 +370,26 @@
+          "RY": r"RBC", "SBS": r"SABESP", "SID": r"CSN", "SNT": r"Magal", "TD": r"TD Bank", "TLK": r"Telkom", "TSM": r"TSMC"}
+ 
+ 
++OWNER = {"HR", "B", "KNX", "AKTS", "ARIS", "SONN", "ITG", "MTCH"}    # batch 7: before the change another company held the ticker and the price is its own
++
++
+ def own_call(d, use_turns=True):
+     """Is this a call of the company behind the price column? The source files many calls of bought or unrelated companies under a ticker.
+     1. S&P 500 calls: the verdict in data/turns (company_check). 2. Else the opening must name the company or its ticker,
+     3. or a manager must also have spoken on an accepted call in the 400 days before."""
+     cik, keys = company_names()
++    fl = pd.read_parquet(B6 / "work/accounts/filers.parquet")
++    for s, r, k in zip(fl.symbol, fl["rank"], fl.cik):
++        if not r and s not in cik: cik[s] = k                       # batch 7: left the source's filing index
+     t = duckdb.connect().execute(f"select symbol, date[:10] date, company_check v from '{TURNS}'").df()
+     verdict = {(s, x): v not in ("not_this_company", "ticker_reused") for s, x, v in zip(t.symbol, t.date, t.v)} if use_turns else {}
++    # Batch 7: the filers behind each column over time (build_accounts.py). Names of an older filer count until it was replaced.
++    older = {}
++    for s, r, k, u in zip(fl.symbol, fl["rank"], fl.cik, fl.until):
++        if r: older.setdefault(s, []).append((k, str(u + pd.Timedelta(days=0 if s in OWNER else 60))[:10]))
++    def names(s, x):
++        old = set().union(*[keys[k] for k, u in older.get(s, []) if x < u])
++        return old if s in OWNER and old else old | keys[cik.get(s, "")]
+     ok, past = [], {}
+     for s, x, head, who in zip(d.symbol, d.date, d["head"], d.managers):
+         alias = bool(s in ALIAS and re.search(rf"\b(?:{ALIAS[s]})", head, re.I))
+@@ -377,7 +401,7 @@
+         elif (s, x) in verdict:
+             v = verdict[s, x]
+         else:
+-            v = alias or named(head, keys[cik.get(s, "")]) or bool(len(s) > 2 and re.search(rf"\b{re.escape(s)}\b", head)) or known
++            v = alias or named(head, names(s, x)) or bool(len(s) > 2 and re.search(rf"\b{re.escape(s)}\b", head)) or known
+         if v:
+             seen.append((day, who))
+         ok.append(v)
+--- a/build_insider.py
++++ b/build_insider.py
+@@ -88,7 +88,7 @@
+ # ------------------------------------------------------- 2. company matching
+ def split_factor(symbols, dates):
+     """(T x N) factor: price as quoted on the day = split-adjusted price x factor."""
+-    sp = pd.read_parquet(HF / "stock_split_events.parquet")
++    sp = pd.read_parquet(ROOT / "b6/work/panel/hfclean/stock_split_events.parquet")   # batch 7: the cleaned split list
+     pos = {s: i for i, s in enumerate(symbols)}
+     f = np.ones((len(dates), len(symbols)))
+     for s, d, r in sp.itertuples(index=False):
