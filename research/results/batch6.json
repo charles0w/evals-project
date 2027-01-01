@@ -1,0 +1,2812 @@
+{
+ "B1": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.471,
+   "t": -2.34,
+   "net_pct": 0.443,
+   "periods": 151,
+   "from": "2010-06"
+  },
+  "confirm": {
+   "pct": -0.502,
+   "t": -0.83,
+   "net_pct": 0.475,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.2,
+   "t": 2.14,
+   "net_pct": 0.187,
+   "periods": 151,
+   "from": "2010-06"
+  },
+  "long_only_confirm": {
+   "pct": 0.152,
+   "t": 0.83,
+   "net_pct": 0.139,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 164,
+  "best_year": 2021,
+  "t_without_best_year": -1.47,
+  "t_one_later": -2.89,
+  "t_after_size_momentum_volatility": -2.57,
+  "verdict": "LEAD",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.34,
+    "confirm_t": -0.83
+   },
+   "team2": {
+    "primary_t": -2.49,
+    "confirm_t": -0.68
+   }
+  }
+ },
+ "B2": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.288,
+   "t": 1.23,
+   "net_pct": 0.265,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "confirm": {
+   "pct": 0.592,
+   "t": 1.27,
+   "net_pct": 0.57,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.127,
+   "t": 1.21,
+   "net_pct": 0.118,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "long_only_confirm": {
+   "pct": 0.111,
+   "t": 0.61,
+   "net_pct": 0.102,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 140,
+  "verdict": "FAIL",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.23,
+    "confirm_t": 1.27
+   },
+   "team2": {
+    "primary_t": 0.88,
+    "confirm_t": 1.11
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "B3": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.541,
+   "t": 2.6,
+   "net_pct": 0.511,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "confirm": {
+   "pct": 0.516,
+   "t": 0.94,
+   "net_pct": 0.486,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.25,
+   "t": 2.67,
+   "net_pct": 0.235,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "long_only_confirm": {
+   "pct": -0.11,
+   "t": -0.45,
+   "net_pct": -0.124,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 149,
+  "best_year": 2021,
+  "t_without_best_year": 1.61,
+  "t_one_later": 2.41,
+  "t_after_size_momentum_volatility": 2.59,
+  "verdict": "LEAD",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "Average of the known ranks when three or four are known."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.6,
+    "confirm_t": 0.94
+   },
+   "team2": {
+    "primary_t": 2.67,
+    "confirm_t": 0.79
+   }
+  }
+ },
+ "B4": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.181,
+   "t": 1.67,
+   "net_pct": 0.137,
+   "periods": 170,
+   "from": "2008-11"
+  },
+  "confirm": {
+   "pct": -0.069,
+   "t": -0.26,
+   "net_pct": -0.111,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.011,
+   "t": -0.18,
+   "net_pct": -0.032,
+   "periods": 170,
+   "from": "2008-11"
+  },
+  "long_only_confirm": {
+   "pct": -0.128,
+   "t": -0.97,
+   "net_pct": -0.148,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 171,
+  "verdict": "FAIL",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.67,
+    "confirm_t": -0.26
+   },
+   "team2": {
+    "primary_t": 1.85,
+    "confirm_t": -0.46
+   }
+  }
+ },
+ "B5": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.271,
+   "t": 2.56,
+   "net_pct": 0.219,
+   "periods": 182,
+   "from": "2007-11"
+  },
+  "confirm": {
+   "pct": 0.279,
+   "t": 1.05,
+   "net_pct": 0.228,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.033,
+   "t": 0.49,
+   "net_pct": 0.007,
+   "periods": 182,
+   "from": "2007-11"
+  },
+  "long_only_confirm": {
+   "pct": 0.061,
+   "t": 0.4,
+   "net_pct": 0.035,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 176,
+  "best_year": 2017,
+  "t_without_best_year": 2.03,
+  "t_one_later": 1.79,
+  "t_after_size_momentum_volatility": 1.69,
+  "verdict": "LEAD",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "Both ranks must be known."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.56,
+    "confirm_t": 1.05
+   },
+   "team2": {
+    "primary_t": 2.69,
+    "confirm_t": 1.11
+   }
+  }
+ },
+ "B6": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.123,
+   "t": -1.37,
+   "net_pct": 0.065,
+   "periods": 182,
+   "from": "2007-11"
+  },
+  "confirm": {
+   "pct": 0.052,
+   "t": 0.33,
+   "net_pct": -0.108,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.048,
+   "t": -0.81,
+   "net_pct": -0.077,
+   "periods": 182,
+   "from": "2007-11"
+  },
+  "long_only_confirm": {
+   "pct": -0.083,
+   "t": -0.77,
+   "net_pct": -0.112,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 175,
+  "verdict": "FAIL",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -1.37,
+    "confirm_t": 0.33
+   },
+   "team2": {
+    "primary_t": -1.51,
+    "confirm_t": 0.47
+   }
+  }
+ },
+ "B7": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.104,
+   "t": 2.38,
+   "net_pct": -0.042,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.061,
+   "t": -0.54,
+   "net_pct": -0.209,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.02,
+   "t": 0.29,
+   "net_pct": -0.064,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.056,
+   "t": -0.28,
+   "net_pct": -0.14,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 334,
+  "best_year": 2007,
+  "t_without_best_year": 1.93,
+  "t_one_later": -3.65,
+  "t_after_size_momentum_volatility": 2.69,
+  "verdict": "FAIL",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "Whole groups, not fifths: all dividend-month stocks against all others with an ex-date in the 12 months before.",
+   "One month later the stocks are just past their dividend, so the sign turns. That hurdle says little here."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.38,
+    "confirm_t": -0.54
+   },
+   "team2": {
+    "primary_t": 2.56,
+    "confirm_t": -0.34
+   }
+  }
+ },
+ "B8": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.726,
+   "t": 2.23,
+   "net_pct": 0.67,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.905,
+   "t": 1.03,
+   "net_pct": 0.849,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.095,
+   "t": 0.5,
+   "net_pct": 0.066,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.394,
+   "t": 0.66,
+   "net_pct": 0.365,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 100,
+  "best_year": 2007,
+  "t_without_best_year": 1.69,
+  "t_one_later": 2.15,
+  "t_after_size_momentum_volatility": 1.12,
+  "verdict": "LEAD",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "'The same sessions' = the last 252 sessions, the only ones the rule names."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.23,
+    "confirm_t": 1.03
+   },
+   "team2": {
+    "primary_t": 2.35,
+    "confirm_t": 1.06
+   }
+  }
+ },
+ "overnight_12m": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.211,
+   "t": 1.05,
+   "net_pct": 0.17,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.322,
+   "t": -0.36,
+   "net_pct": -0.369,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.075,
+   "t": -0.58,
+   "net_pct": -0.095,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.294,
+   "t": -0.47,
+   "net_pct": -0.317,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.05,
+    "confirm_t": -0.36
+   },
+   "team2": {
+    "primary_t": 1.46,
+    "confirm_t": -0.24
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "same_month": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.273,
+   "t": -1.62,
+   "net_pct": -0.43,
+   "periods": 167,
+   "from": "2009-02"
+  },
+  "confirm": {
+   "pct": -0.104,
+   "t": -0.2,
+   "net_pct": -0.264,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.254,
+   "t": -2.82,
+   "net_pct": -0.331,
+   "periods": 167,
+   "from": "2009-02"
+  },
+  "long_only_confirm": {
+   "pct": -0.138,
+   "t": -0.41,
+   "net_pct": -0.215,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 178,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -1.62,
+    "confirm_t": -0.2
+   },
+   "team2": {
+    "primary_t": -1.91,
+    "confirm_t": -0.1
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "reversal_1m": {
+  "expected": "-",
+  "primary": {
+   "pct": 0.081,
+   "t": 0.44,
+   "net_pct": -0.24,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.6,
+   "t": 0.96,
+   "net_pct": -0.757,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.286,
+   "t": -2.61,
+   "net_pct": -0.365,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.577,
+   "t": -1.63,
+   "net_pct": -0.656,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.44,
+    "confirm_t": 0.96
+   },
+   "team2": {
+    "primary_t": 0.7,
+    "confirm_t": 0.81
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "near_high": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.736,
+   "t": 2.26,
+   "net_pct": 0.662,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.73,
+   "t": 1.02,
+   "net_pct": 0.657,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.191,
+   "t": 1.42,
+   "net_pct": 0.143,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.154,
+   "t": 0.5,
+   "net_pct": 0.108,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2013,
+  "t_without_best_year": 1.82,
+  "t_one_later": 2.6,
+  "t_after_size_momentum_volatility": -0.55,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.26,
+    "confirm_t": 1.02
+   },
+   "team2": {
+    "primary_t": 2.23,
+    "confirm_t": 0.86
+   }
+  }
+ },
+ "idio_vol_60d": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.734,
+   "t": -2.71,
+   "net_pct": 0.686,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.441,
+   "t": -0.5,
+   "net_pct": 0.39,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.228,
+   "t": 2.02,
+   "net_pct": 0.204,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.046,
+   "t": 0.15,
+   "net_pct": 0.021,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2021,
+  "t_without_best_year": -2.32,
+  "t_one_later": -2.39,
+  "t_after_size_momentum_volatility": -2.03,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "This is the volatility book itself, so that book is left out of the last hurdle."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.71,
+    "confirm_t": -0.5
+   },
+   "team2": {
+    "primary_t": -2.12,
+    "confirm_t": -0.33
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "max5": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.69,
+   "t": -2.55,
+   "net_pct": 0.582,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.099,
+   "t": -0.1,
+   "net_pct": -0.007,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.234,
+   "t": 1.99,
+   "net_pct": 0.178,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.142,
+   "t": -0.39,
+   "net_pct": -0.198,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2021,
+  "t_without_best_year": -2.19,
+  "t_one_later": -2.46,
+  "t_after_size_momentum_volatility": -0.13,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.55,
+    "confirm_t": -0.1
+   },
+   "team2": {
+    "primary_t": -1.79,
+    "confirm_t": 0.06
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "earnings_yield": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.015,
+   "t": 0.05,
+   "net_pct": -0.012,
+   "periods": 145,
+   "from": "2010-12"
+  },
+  "confirm": {
+   "pct": 0.282,
+   "t": 0.36,
+   "net_pct": 0.256,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.067,
+   "t": -0.49,
+   "net_pct": -0.082,
+   "periods": 145,
+   "from": "2010-12"
+  },
+  "long_only_confirm": {
+   "pct": -0.082,
+   "t": -0.23,
+   "net_pct": -0.096,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 159,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.06,
+    "confirm_t": 0.36
+   },
+   "team2": {
+    "primary_t": -0.41,
+    "confirm_t": 0.25
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "f_score_partial": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.2,
+   "t": 0.91,
+   "net_pct": 0.163,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "confirm": {
+   "pct": 0.646,
+   "t": 1.59,
+   "net_pct": 0.611,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.089,
+   "t": 0.88,
+   "net_pct": 0.071,
+   "periods": 142,
+   "from": "2011-03"
+  },
+  "long_only_confirm": {
+   "pct": 0.108,
+   "t": 0.58,
+   "net_pct": 0.091,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 142,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "Many equal values: one random draw of the ties, as the rules say."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.91,
+    "confirm_t": 1.59
+   },
+   "team2": {
+    "primary_t": 0.76,
+    "confirm_t": 1.47
+   }
+  }
+ },
+ "net_buy_ratio_90d": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.054,
+   "t": -0.36,
+   "net_pct": -0.103,
+   "periods": 200,
+   "from": "2006-05"
+  },
+  "confirm": {
+   "pct": -0.174,
+   "t": -0.66,
+   "net_pct": -0.218,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.1,
+   "t": -0.95,
+   "net_pct": -0.13,
+   "periods": 200,
+   "from": "2006-05"
+  },
+  "long_only_confirm": {
+   "pct": -0.338,
+   "t": -1.62,
+   "net_pct": -0.366,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 167,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "A value counts for 260 sessions, as in Part D. Half the stocks tie at -1: another draw of the ties moves t by up to 0.7."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.36,
+    "confirm_t": -0.66
+   },
+   "team2": {
+    "primary_t": -0.51,
+    "confirm_t": -1.03
+   },
+   "why_they_differ": "Most values are equal, so the random draw of the ties matters. Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "cong_net_members_90d": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.031,
+   "t": -0.26,
+   "net_pct": -0.111,
+   "periods": 105,
+   "from": "2014-04"
+  },
+  "confirm": {
+   "pct": -0.119,
+   "t": -0.6,
+   "net_pct": -0.201,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.027,
+   "t": 0.31,
+   "net_pct": -0.012,
+   "periods": 105,
+   "from": "2014-04"
+  },
+  "long_only_confirm": {
+   "pct": -0.002,
+   "t": -0.02,
+   "net_pct": -0.045,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 136,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "A value counts for 260 sessions. Most values are 0: another draw of the ties moves t by up to 0.8."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.26,
+    "confirm_t": -0.6
+   },
+   "team2": {
+    "primary_t": -0.36,
+    "confirm_t": -0.37
+   },
+   "why_they_differ": "Most values are equal, so the random draw of the ties matters. Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "breadth_change": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.389,
+   "t": 1.36,
+   "net_pct": 0.333,
+   "periods": 109,
+   "from": "2013-12"
+  },
+  "confirm": {
+   "pct": 0.341,
+   "t": 0.5,
+   "net_pct": 0.289,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.084,
+   "t": 0.58,
+   "net_pct": 0.057,
+   "periods": 109,
+   "from": "2013-12"
+  },
+  "long_only_confirm": {
+   "pct": 0.308,
+   "t": 0.7,
+   "net_pct": 0.283,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "verdict": "info",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "A value counts for 65 sessions (quarterly filings)."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.36,
+    "confirm_t": 0.49
+   },
+   "team2": {
+    "primary_t": 1.52,
+    "confirm_t": 0.51
+   }
+  }
+ },
+ "size": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.018,
+   "t": 0.13,
+   "net_pct": 0.003,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.612,
+   "t": 1.16,
+   "net_pct": 0.595,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.16,
+   "t": -1.82,
+   "net_pct": -0.165,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.206,
+   "t": 0.6,
+   "net_pct": 0.2,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "verdict": "control book",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "No sign is registered; high minus low is shown."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.13,
+    "confirm_t": 1.16
+   },
+   "team2": {
+    "primary_t": 0.32,
+    "confirm_t": 1.12
+   }
+  }
+ },
+ "momentum": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.708,
+   "t": 2.01,
+   "net_pct": 0.653,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.583,
+   "t": 0.7,
+   "net_pct": 0.528,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.127,
+   "t": 0.73,
+   "net_pct": 0.1,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.016,
+   "t": -0.03,
+   "net_pct": -0.044,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2007,
+  "t_without_best_year": 1.58,
+  "t_one_later": 1.75,
+  "t_after_size_momentum_volatility": 0.98,
+  "verdict": "control book",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "No sign is registered; high minus low is shown."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.0,
+    "confirm_t": 0.7
+   },
+   "team2": {
+    "primary_t": 2.17,
+    "confirm_t": 0.75
+   }
+  }
+ },
+ "volatility": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.734,
+   "t": -2.71,
+   "net_pct": 0.686,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.441,
+   "t": -0.5,
+   "net_pct": 0.39,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.228,
+   "t": 2.02,
+   "net_pct": 0.204,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.046,
+   "t": 0.15,
+   "net_pct": 0.021,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2021,
+  "t_without_best_year": -2.32,
+  "t_one_later": -2.39,
+  "t_after_size_momentum_volatility": -2.03,
+  "verdict": "control book",
+  "choices": [
+   "Tradable is checked on the day of the purchase: in the universe of that day, open of at least $5 as traded.",
+   "The two sides are bought once and not reset against each other during the month ('hold without touching').",
+   "pct and t are top minus bottom. net_pct is what a trader earns who goes the EXPECTED way, after costs.",
+   "First month: the month after the first month end with at least 300 tradable stocks that have a value, not before 2006-01.",
+   "Long side: the fifth that is expected to win, against the universe's daily average.",
+   "This is the volatility book itself, so that book is left out of the last hurdle."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.71,
+    "confirm_t": -0.5
+   },
+   "team2": {
+    "primary_t": -2.12,
+    "confirm_t": -0.33
+   },
+   "why_they_differ": "Team 2 picked the universe at the month end, so every January it traded stocks that had just left it (GME in January 2021); the rule is the universe of the day of the purchase. Team 2 reset the two sides to equal size every day; the rule says hold without touching."
+  }
+ },
+ "C1": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.202,
+   "t": -0.87,
+   "net_pct": 0.023,
+   "periods": 142,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.315,
+   "t": -0.4,
+   "net_pct": 0.146,
+   "periods": 28,
+   "from": "2023-02"
+  },
+  "long_only_primary": null,
+  "long_only_confirm": null,
+  "trades_or_names": 9.2,
+  "verdict": "FAIL",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "book.py unchanged gives t -2.31 on the 71 of 142 months with 10 days or more, and no CONFIRM number at all (15 months, it asks for 24).",
+   "Nothing to buy when the expected sign is minus, so there is no long side."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.31,
+    "confirm_t": -0.25
+   },
+   "team2": {
+    "primary_t": -0.97,
+    "confirm_t": -0.4
+   },
+   "why_they_differ": "Team 1's figure comes from book.py, which drops months with fewer than 10 days in the market. The page has no such rule. Alone it turns t -0.87 into -2.31. Both teams corrected."
+  }
+ },
+ "C2": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.636,
+   "t": 2.71,
+   "net_pct": 0.318,
+   "periods": 144,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.829,
+   "t": -1.71,
+   "net_pct": -1.19,
+   "periods": 37,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.305,
+   "t": 1.26,
+   "net_pct": 0.034,
+   "periods": 110,
+   "from": "2008-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.367,
+   "t": -0.59,
+   "net_pct": -0.682,
+   "periods": 29,
+   "from": "2023-01"
+  },
+  "trades_or_names": 14.7,
+  "best_year": 2022,
+  "t_without_best_year": 2.02,
+  "t_one_later": 2.85,
+  "t_after_size_momentum_volatility": 2.42,
+  "verdict": "FAIL",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "One signed book: bought and shorted stocks in equal amounts, each against the average stock.",
+   "The three reports share calendar month, weekday and week of the month. This year's day is the same one; a holiday moves it to the next session.",
+   "Companies that have already reported are kept, because the page does not exclude them."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.78,
+    "confirm_t": -1.59
+   },
+   "team2": {
+    "primary_t": 2.71,
+    "confirm_t": -1.71
+   }
+  }
+ },
+ "C3": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.128,
+   "t": -0.59,
+   "net_pct": -0.201,
+   "periods": 168,
+   "from": "2009-01"
+  },
+  "confirm": {
+   "pct": -0.103,
+   "t": -0.25,
+   "net_pct": -0.176,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.128,
+   "t": -0.59,
+   "net_pct": -0.201,
+   "periods": 168,
+   "from": "2009-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.103,
+   "t": -0.25,
+   "net_pct": -0.176,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 12.7,
+  "verdict": "FAIL",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "From January 2009: before that the table has only late reports (phase1.json)."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.6,
+    "confirm_t": -0.25
+   },
+   "team2": {
+    "primary_t": -0.16,
+    "confirm_t": -0.39
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it."
+  }
+ },
+ "C3_placebo": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.062,
+   "t": -0.24,
+   "net_pct": -0.135,
+   "periods": 162,
+   "from": "2009-07"
+  },
+  "confirm": {
+   "pct": 0.158,
+   "t": 0.24,
+   "net_pct": 0.086,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.062,
+   "t": -0.24,
+   "net_pct": -0.135,
+   "periods": 162,
+   "from": "2009-07"
+  },
+  "long_only_confirm": {
+   "pct": 0.158,
+   "t": 0.24,
+   "net_pct": 0.086,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 11.9,
+  "verdict": "placebo",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "The C3 events moved 126 sessions later. Should show nothing."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.27,
+    "confirm_t": 0.24
+   },
+   "team2": {
+    "primary_t": 0.25,
+    "confirm_t": 0.3
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it."
+  }
+ },
+ "C4": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.008,
+   "t": 0.04,
+   "net_pct": -0.342,
+   "periods": 114,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.11,
+   "t": 0.24,
+   "net_pct": -0.242,
+   "periods": 27,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.008,
+   "t": 0.04,
+   "net_pct": -0.342,
+   "periods": 114,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.11,
+   "t": 0.24,
+   "net_pct": -0.242,
+   "periods": 27,
+   "from": "2023-01"
+  },
+  "trades_or_names": 63.9,
+  "verdict": "FAIL",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "A quarter of the rows of expected_report in each calendar quarter, by expected date; equal dates at random, once."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.07,
+    "confirm_t": 0.5
+   },
+   "team2": {
+    "primary_t": -0.11,
+    "confirm_t": -0.11
+   },
+   "why_they_differ": "Team 1's figure comes from book.py, which drops months with fewer than 10 days in the market. The page has no such rule. Another random draw among equal dates does the rest."
+  }
+ },
+ "cluster": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.146,
+   "t": -0.6,
+   "net_pct": -0.238,
+   "periods": 196,
+   "from": "2006-06"
+  },
+  "confirm": {
+   "pct": 0.672,
+   "t": 0.89,
+   "net_pct": 0.583,
+   "periods": 46,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.146,
+   "t": -0.6,
+   "net_pct": -0.238,
+   "periods": 196,
+   "from": "2006-06"
+  },
+  "long_only_confirm": {
+   "pct": 0.672,
+   "t": 0.89,
+   "net_pct": 0.583,
+   "periods": 46,
+   "from": "2023-01"
+  },
+  "trades_or_names": 10.8,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.6,
+    "confirm_t": 0.78
+   },
+   "team2": {
+    "primary_t": 0.16,
+    "confirm_t": 0.89
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it. The $5 floor at the open of the day instead of the close before does the rest."
+  }
+ },
+ "ceo_cfo_buy_usd": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.11,
+   "t": 0.72,
+   "net_pct": 0.043,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.161,
+   "t": -0.39,
+   "net_pct": -0.228,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.11,
+   "t": 0.72,
+   "net_pct": 0.043,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.161,
+   "t": -0.39,
+   "net_pct": -0.228,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 29.1,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.72,
+    "confirm_t": -0.39
+   },
+   "team2": {
+    "primary_t": 0.72,
+    "confirm_t": -0.22
+   }
+  }
+ },
+ "cong_buy_usd": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.144,
+   "t": 1.86,
+   "net_pct": 0.093,
+   "periods": 108,
+   "from": "2014-01"
+  },
+  "confirm": {
+   "pct": -0.014,
+   "t": -0.15,
+   "net_pct": -0.066,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.144,
+   "t": 1.86,
+   "net_pct": 0.093,
+   "periods": 108,
+   "from": "2014-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.014,
+   "t": -0.15,
+   "net_pct": -0.066,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 238.7,
+  "best_year": 2014,
+  "t_without_best_year": 1.32,
+  "t_one_later": 2.06,
+  "t_after_size_momentum_volatility": 0.65,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "From the first month with a book (January 2014). From May 2015, the first month with 300 stocks, t is 1.61."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.86,
+    "confirm_t": -0.15
+   },
+   "team2": {
+    "primary_t": 1.9,
+    "confirm_t": -0.12
+   }
+  }
+ },
+ "exec_leaves": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.207,
+   "t": -1.94,
+   "net_pct": 0.144,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": -0.421,
+   "t": -2.24,
+   "net_pct": 0.36,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": null,
+  "long_only_confirm": null,
+  "trades_or_names": 54.9,
+  "best_year": 2008,
+  "t_without_best_year": -1.79,
+  "t_one_later": -1.36,
+  "t_after_size_momentum_volatility": -1.68,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "Nothing to buy when the expected sign is minus, so there is no long side."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -1.94,
+    "confirm_t": -2.24
+   },
+   "team2": {
+    "primary_t": -1.64,
+    "confirm_t": -2.38
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it."
+  }
+ },
+ "buyback_announced": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.355,
+   "t": 3.19,
+   "net_pct": 0.29,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.33,
+   "t": 1.21,
+   "net_pct": 0.262,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.355,
+   "t": 3.19,
+   "net_pct": 0.29,
+   "periods": 204,
+   "from": "2006-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.33,
+   "t": 1.21,
+   "net_pct": 0.262,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 52.7,
+  "best_year": 2021,
+  "t_without_best_year": 2.87,
+  "t_one_later": 2.27,
+  "t_after_size_momentum_volatility": 2.87,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 3.19,
+    "confirm_t": 1.21
+   },
+   "team2": {
+    "primary_t": 2.92,
+    "confirm_t": 1.19
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it. Selling gives team 2 t 3.37. The $5 floor and membership on the day itself, not the evening before, give 3.19."
+  }
+ },
+ "impairment": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.337,
+   "t": -1.23,
+   "net_pct": 0.255,
+   "periods": 174,
+   "from": "2006-01"
+  },
+  "confirm": {
+   "pct": 0.322,
+   "t": 0.49,
+   "net_pct": -0.404,
+   "periods": 30,
+   "from": "2023-01"
+  },
+  "long_only_primary": null,
+  "long_only_confirm": null,
+  "trades_or_names": 8.8,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "Nothing to buy when the expected sign is minus, so there is no long side."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -1.57,
+    "confirm_t": 1.14
+   },
+   "team2": {
+    "primary_t": -1.03,
+    "confirm_t": 0.41
+   },
+   "why_they_differ": "Team 1's figure comes from book.py, which drops months with fewer than 10 days in the market. The page has no such rule. The $5 floor at the open does the rest."
+  }
+ },
+ "analyst_sue": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.125,
+   "t": 0.64,
+   "net_pct": 0.054,
+   "periods": 72,
+   "from": "2017-01"
+  },
+  "confirm": {
+   "pct": -0.03,
+   "t": -0.08,
+   "net_pct": -0.102,
+   "periods": 22,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.125,
+   "t": 0.64,
+   "net_pct": 0.054,
+   "periods": 72,
+   "from": "2017-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.03,
+   "t": -0.08,
+   "net_pct": -0.102,
+   "periods": 22,
+   "from": "2023-01"
+  },
+  "trades_or_names": 172.9,
+  "verdict": "info",
+  "choices": [
+   "A stock is held only while it is in the universe (member, open of at least $5 as traded), as in book.py.",
+   "Every month with at least one day in the market counts. The universe's return is that of the whole month.",
+   "pct and t are the book itself; net_pct is what a trader earns who goes the EXPECTED way, after the cost of every trade.",
+   "Rare events never reach 300 stocks a month, so PRIMARY starts with the first month in which the book exists.",
+   "At or above 80% of the values of the 91 days before. The table runs from 2017 to mid-2024."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.56,
+    "confirm_t": -0.15
+   },
+   "team2": {
+    "primary_t": 1.22,
+    "confirm_t": -0.17
+   },
+   "why_they_differ": "Team 2 kept a stock that left the universe for the rest of its K sessions; book.py sells it."
+  }
+ },
+ "spy_day_before_fed": {
+  "expected": "+",
+  "unit": "% per day",
+  "primary": {
+   "pct": 0.258,
+   "t": 2.43,
+   "net_pct": 0.158,
+   "periods": 135,
+   "from": "2006-01"
+  },
+  "long_only_primary": {
+   "pct": 0.258,
+   "t": 2.43,
+   "net_pct": 0.158,
+   "periods": 135,
+   "from": "2006-01"
+  },
+  "t_close_to_close_primary": 0.5,
+  "best_year": 2008,
+  "t_without_best_year": 1.89,
+  "t_one_later": -0.0,
+  "t_after_size_momentum_volatility": null,
+  "confirm": {
+   "pct": 0.041,
+   "t": 0.23,
+   "net_pct": -0.059,
+   "periods": 31,
+   "from": "2023-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.041,
+   "t": 0.23,
+   "net_pct": -0.059,
+   "periods": 31,
+   "from": "2023-01"
+  },
+  "t_close_to_close_confirm": -0.07,
+  "trades_or_names": 1,
+  "verdict": "info",
+  "choices": [
+   "Percent per DAY, from the open of the day to the next open, minus the average of all other days; ordinary two-group t.",
+   "From close to close the Fed day has t 0.50: the gain sits in the night before the decision.",
+   "The three control books are books of stocks held for months, so that last hurdle is left empty here."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.43,
+    "confirm_t": 0.23
+   },
+   "team2": {
+    "primary_t": 2.43,
+    "confirm_t": 0.23
+   }
+  }
+ },
+ "spy_turn_of_month": {
+  "expected": "+",
+  "unit": "% per day",
+  "primary": {
+   "pct": 0.004,
+   "t": 0.07,
+   "net_pct": -0.021,
+   "periods": 816,
+   "from": "2006-01"
+  },
+  "long_only_primary": {
+   "pct": 0.004,
+   "t": 0.07,
+   "net_pct": -0.021,
+   "periods": 816,
+   "from": "2006-01"
+  },
+  "t_close_to_close_primary": 0.25,
+  "confirm": {
+   "pct": 0.004,
+   "t": 0.05,
+   "net_pct": -0.021,
+   "periods": 188,
+   "from": "2023-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.004,
+   "t": 0.05,
+   "net_pct": -0.021,
+   "periods": 188,
+   "from": "2023-01"
+  },
+  "t_close_to_close_confirm": 0.2,
+  "trades_or_names": 1,
+  "verdict": "info",
+  "choices": [
+   "Percent per DAY, from the open of the day to the next open, minus the average of all other days; ordinary two-group t.",
+   "From close to close the Fed day has t 0.50: the gain sits in the night before the decision.",
+   "The three control books are books of stocks held for months, so that last hurdle is left empty here."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.07,
+    "confirm_t": 0.05
+   },
+   "team2": {
+    "primary_t": 0.07,
+    "confirm_t": 0.05
+   }
+  }
+ },
+ "D1": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.474,
+   "t": 1.74,
+   "net_pct": 0.403,
+   "periods": 132,
+   "from": "2012-01"
+  },
+  "confirm": {
+   "pct": 0.76,
+   "t": 1.2,
+   "net_pct": 0.69,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.196,
+   "t": 1.51,
+   "net_pct": 0.161,
+   "periods": 132,
+   "from": "2012-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.123,
+   "t": 0.45,
+   "net_pct": 0.089,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2021,
+  "t_without_best_year": 1.12,
+  "t_one_later": 1.5,
+  "t_after_size_momentum_volatility": -0.1,
+  "verdict": "FAIL",
+  "choices": [
+   "Ranks among members with a close of at least $5 as traded at the month end; the book then asks the same of the open on the day of the purchase.",
+   "Training rows are stocks that could be bought: in the universe on the day of the purchase.",
+   "Months are named by when the book is held: training January 2006 to November, December left out, first book January 2012.",
+   "Penalty: the rank correlation of each of the last 24 training months, averaged; then refitted on all training months."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.74,
+    "confirm_t": 1.2
+   },
+   "team2": {
+    "primary_t": 1.77,
+    "confirm_t": 1.22
+   }
+  }
+ },
+ "D2": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.344,
+   "t": 1.44,
+   "net_pct": 0.239,
+   "periods": 132,
+   "from": "2012-01"
+  },
+  "confirm": {
+   "pct": 0.288,
+   "t": 0.48,
+   "net_pct": 0.184,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.091,
+   "t": 0.82,
+   "net_pct": 0.037,
+   "periods": 132,
+   "from": "2012-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.006,
+   "t": -0.02,
+   "net_pct": -0.061,
+   "periods": 47,
+   "from": "2023-01"
+  },
+  "trades_or_names": 193,
+  "best_year": 2021,
+  "t_without_best_year": 0.79,
+  "t_one_later": 0.69,
+  "t_after_size_momentum_volatility": 0.04,
+  "verdict": "FAIL",
+  "choices": [
+   "Same inputs, rows and months as D1.",
+   "Fragile: 0.6% more training rows (stocks about to leave the universe in January) move t from 1.44 to 1.83."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.44,
+    "confirm_t": 0.48
+   },
+   "team2": {
+    "primary_t": 1.85,
+    "confirm_t": 0.65
+   },
+   "why_they_differ": "0.6% of the training rows: team 2 also trained on stocks that had left the universe on the day of the purchase. Same code on both row sets gives exactly both results."
+  }
+ },
+ "D3": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.45,
+   "t": 2.63,
+   "net_pct": 0.25,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "long_only_primary": {
+   "pct": 0.307,
+   "t": 2.69,
+   "net_pct": 0.207,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "trades_or_names": 160,
+  "best_year": 2021,
+  "t_without_best_year": 2.09,
+  "t_one_later": 1.49,
+  "t_after_size_momentum_volatility": 2.6,
+  "confirm": {
+   "pct": -0.259,
+   "t": -1.09,
+   "net_pct": -0.459,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.101,
+   "t": -0.55,
+   "net_pct": -0.201,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "mom_12_1, mom_6_1 and near_high keep their definition from the signal table, computed at the last close before entry.",
+   "Two other readings also fail: the bot's own momentum windows give t 3.04 and CONFIRM -0.09%; the last month-end row gives t 2.62 and CONFIRM +0.01%, below zero after costs.",
+   "Training target winsorized on the training rows; the result is on plain returns. Percent per trade of 5 sessions, quarters with at least 100 events.",
+   "Long side: top fifth minus the average stock of the universe over the same sessions, no beta."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 3.04,
+    "confirm_t": -0.33
+   },
+   "team2": {
+    "primary_t": 2.59,
+    "confirm_t": -1.05
+   },
+   "why_they_differ": "Momentum: team 1 used the bot's windows (21 to 273 and 147 sessions), team 2 the windows of the signal table (21 to 252 and 126). The page uses one name for one signal, so the table's definition stands."
+  }
+ },
+ "D3_20_sessions": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.214,
+   "t": 0.44,
+   "net_pct": 0.014,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "long_only_primary": {
+   "pct": 0.283,
+   "t": 1.02,
+   "net_pct": 0.183,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "trades_or_names": 160,
+  "best_year": 2016,
+  "t_without_best_year": -0.15,
+  "t_one_later": 0.05,
+  "t_after_size_momentum_volatility": 0.75,
+  "confirm": {
+   "pct": -0.571,
+   "t": -1.13,
+   "net_pct": -0.771,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "long_only_confirm": {
+   "pct": -0.093,
+   "t": -0.24,
+   "net_pct": -0.193,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "reported as well",
+  "choices": [
+   "mom_12_1, mom_6_1 and near_high keep their definition from the signal table, computed at the last close before entry.",
+   "Two other readings also fail: the bot's own momentum windows give t 3.04 and CONFIRM -0.09%; the last month-end row gives t 2.62 and CONFIRM +0.01%, below zero after costs.",
+   "Training target winsorized on the training rows; the result is on plain returns. Percent per trade of 5 sessions, quarters with at least 100 events.",
+   "Long side: top fifth minus the average stock of the universe over the same sessions, no beta."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.04,
+    "confirm_t": -0.04
+   },
+   "team2": {
+    "primary_t": 0.47,
+    "confirm_t": -1.05
+   },
+   "why_they_differ": "Same cause as D3."
+  }
+ },
+ "A-E01": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.34,
+   "t": 1.08,
+   "net_pct": 0.14,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.289,
+   "t": 0.65,
+   "net_pct": 0.089,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.324,
+   "t": 2.0,
+   "net_pct": 0.224,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.318,
+   "t": 1.08,
+   "net_pct": 0.218,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.08,
+    "confirm_t": 0.65
+   },
+   "team2": {
+    "primary_t": 1.08,
+    "confirm_t": 0.65
+   }
+  }
+ },
+ "A-E02": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.085,
+   "t": -0.37,
+   "net_pct": -0.285,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.016,
+   "t": -0.05,
+   "net_pct": -0.216,
+   "periods": 15,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.37,
+    "confirm_t": -0.05
+   },
+   "team2": {
+    "primary_t": -0.28,
+    "confirm_t": -0.07
+   }
+  }
+ },
+ "A-E04": {
+  "expected": "-",
+  "primary": {
+   "pct": 0.023,
+   "t": 0.37,
+   "net_pct": -0.223,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.054,
+   "t": 0.51,
+   "net_pct": -0.254,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.37,
+    "confirm_t": 0.51
+   },
+   "team2": {
+    "primary_t": 0.54,
+    "confirm_t": 0.51
+   }
+  }
+ },
+ "A-E07": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.013,
+   "t": -0.07,
+   "net_pct": -0.213,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.197,
+   "t": -0.4,
+   "net_pct": -0.397,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.07,
+    "confirm_t": -0.4
+   },
+   "team2": null
+  }
+ },
+ "A-E03": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.262,
+   "t": -1.16,
+   "net_pct": 0.062,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.019,
+   "t": -0.05,
+   "net_pct": -0.181,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -1.16,
+    "confirm_t": -0.05
+   },
+   "team2": null
+  }
+ },
+ "A-E08": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.299,
+   "t": 1.27,
+   "net_pct": 0.099,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.501,
+   "t": 1.34,
+   "net_pct": 0.301,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.27,
+    "confirm_t": 1.34
+   },
+   "team2": null
+  }
+ },
+ "A-N01": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.073,
+   "t": 1.62,
+   "net_pct": -0.127,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.015,
+   "t": -0.19,
+   "net_pct": -0.215,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.62,
+    "confirm_t": -0.19
+   },
+   "team2": null
+  }
+ },
+ "A-N02": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.091,
+   "t": 1.01,
+   "net_pct": -0.109,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.029,
+   "t": -0.15,
+   "net_pct": -0.229,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.01,
+    "confirm_t": -0.15
+   },
+   "team2": null
+  }
+ },
+ "A-S1": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.368,
+   "t": 1.68,
+   "net_pct": 0.168,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.372,
+   "t": 0.89,
+   "net_pct": 0.172,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": 0.195,
+   "t": 1.62,
+   "net_pct": 0.095,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.322,
+   "t": 1.58,
+   "net_pct": 0.222,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.68,
+    "confirm_t": 0.89
+   },
+   "team2": null
+  }
+ },
+ "A-S2": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.712,
+   "t": -3.3,
+   "net_pct": 0.512,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.19,
+   "t": 0.57,
+   "net_pct": -0.39,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "best_year": 2009,
+  "t_without_best_year": -2.83,
+  "t_one_later": -2.31,
+  "t_after_size_momentum_volatility": -3.52,
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -3.3,
+    "confirm_t": 0.57
+   },
+   "team2": null
+  }
+ },
+ "A-S3": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.331,
+   "t": -0.44,
+   "net_pct": -0.531,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.375,
+   "t": -0.44,
+   "net_pct": -0.575,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.44,
+    "confirm_t": -0.44
+   },
+   "team2": null
+  }
+ },
+ "A-S4": {
+  "expected": "-",
+  "primary": {
+   "pct": -0.123,
+   "t": -0.81,
+   "net_pct": -0.077,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.111,
+   "t": -0.54,
+   "net_pct": -0.089,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.81,
+    "confirm_t": -0.54
+   },
+   "team2": null
+  }
+ },
+ "A-S5": {
+  "expected": "+",
+  "primary": {
+   "pct": 1.173,
+   "t": 2.04,
+   "net_pct": 0.973,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.67,
+   "t": 0.49,
+   "net_pct": 0.47,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "best_year": 2022,
+  "t_without_best_year": 1.34,
+  "t_one_later": 1.79,
+  "t_after_size_momentum_volatility": 1.37,
+  "verdict": "LEAD",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 2.04,
+    "confirm_t": 0.49
+   },
+   "team2": null
+  }
+ },
+ "A-S6": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.106,
+   "t": 0.8,
+   "net_pct": -0.094,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.349,
+   "t": 1.74,
+   "net_pct": 0.149,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.8,
+    "confirm_t": 1.74
+   },
+   "team2": null
+  }
+ },
+ "A-C1": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.613,
+   "t": 1.71,
+   "net_pct": 0.413,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 1.24,
+   "t": 1.9,
+   "net_pct": 1.04,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 1.71,
+    "confirm_t": 1.9
+   },
+   "team2": null
+  }
+ },
+ "A-C2": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.385,
+   "t": 0.83,
+   "net_pct": 0.185,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "confirm": {
+   "pct": 1.133,
+   "t": 1.26,
+   "net_pct": 0.933,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.83,
+    "confirm_t": 1.26
+   },
+   "team2": null
+  }
+ },
+ "A-C3": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.193,
+   "t": 0.44,
+   "net_pct": -0.007,
+   "periods": 52,
+   "from": "2010-01"
+  },
+  "confirm": {
+   "pct": 0.806,
+   "t": 1.03,
+   "net_pct": 0.606,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.44,
+    "confirm_t": 1.03
+   },
+   "team2": null
+  }
+ },
+ "A-E05": {
+  "expected": "+",
+  "primary": {
+   "pct": -2.297,
+   "t": -2.3,
+   "net_pct": -2.497,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -1.588,
+   "t": -0.82,
+   "net_pct": -1.788,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.3,
+    "confirm_t": -0.82
+   },
+   "team2": null
+  }
+ },
+ "A-E06": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.111,
+   "t": -0.67,
+   "net_pct": -0.311,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": -0.17,
+   "t": -0.46,
+   "net_pct": -0.37,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -0.67,
+    "confirm_t": -0.46
+   },
+   "team2": null
+  }
+ },
+ "A-N03": {
+  "expected": "+",
+  "primary": {
+   "pct": 0.052,
+   "t": 0.32,
+   "net_pct": -0.148,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.197,
+   "t": 0.75,
+   "net_pct": -0.003,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": 0.32,
+    "confirm_t": 0.75
+   },
+   "team2": null
+  }
+ },
+ "A-N04": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.548,
+   "t": -2.42,
+   "net_pct": -0.748,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.02,
+   "t": 0.06,
+   "net_pct": -0.18,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.42,
+    "confirm_t": 0.06
+   },
+   "team2": null
+  }
+ },
+ "A-AUDIT": {
+  "expected": "+",
+  "primary": {
+   "pct": -0.5,
+   "t": -2.37,
+   "net_pct": -0.7,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "confirm": {
+   "pct": 0.71,
+   "t": 2.53,
+   "net_pct": 0.51,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "long_only_primary": {
+   "pct": -0.09,
+   "t": -0.91,
+   "net_pct": -0.19,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "real_fifths_primary": {
+   "pct": -0.415,
+   "t": -2.37,
+   "net_pct": -0.615,
+   "periods": 60,
+   "from": "2008-01"
+  },
+  "long_only_confirm": {
+   "pct": 0.076,
+   "t": 0.58,
+   "net_pct": -0.024,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "real_fifths_confirm": {
+   "pct": 0.551,
+   "t": 2.13,
+   "net_pct": 0.351,
+   "periods": 16,
+   "from": "2023-01"
+  },
+  "verdict": "FAIL",
+  "choices": [
+   "The old scripts, unchanged, on the new panel and events; the coefficient is the script's own, in % per trade at its own horizon.",
+   "Net: the coefficient in the expected direction minus 0.20%. Only a rough guide where the coefficient is an interaction or has controls.",
+   "PRIMARY as in those scripts: from 2008, from 2010 for C2 and C3.",
+   "The old script measures the slope over the rank of the score. real_fifths is the top minus the bottom fifth itself, returns winsorized at 1% and 99% as in PROTOCOL.md.",
+   "Not out of sample after 2022: the shipped model was trained on about three years up to mid-2026."
+  ],
+  "teams": {
+   "team1": {
+    "primary_t": -2.37,
+    "confirm_t": 2.53
+   },
+   "team2": {
+    "primary_t": -2.37,
+    "confirm_t": 2.13
+   },
+   "why_they_differ": "Team 1 reports the old script's slope over the rank, team 2 the fifths themselves with winsorized returns. Both are in the file; PRIMARY t is -2.37 in both."
+  }
+ }
+}

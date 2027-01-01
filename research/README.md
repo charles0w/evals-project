@@ -105,6 +105,55 @@ The bot's model predicts five sessions ahead, but its paper trades can run for 2
 
 Two people built this without seeing each other's numbers. Model score, entry price, expiry and volatility matched on all 37,083 trades they both had. Two small differences in reading the rules explain every gap between them.
 
+## Batch 6: new data, the right dates, one combined model
+
+Three things were new: every insider trade, company filing and earnings call since about 2005 with the time it became public; the right earnings dates; and a model that uses all signals at once. Fifteen new tests and 22 reruns in the 1,000 most traded US stocks. [Rules](PROTOCOL-batch6.md), fixed first. [Numbers](results/batch6.json). [What two attackers found](results/batch6_attacks.json).
+
+**Nothing passed.** A pass needed t = 3.3 before 2023, the same sign after, and a profit after costs. Five reached "lead" (t = 2.0), which means worth watching and nothing more:
+
+| Lead | To 2022, % a month | t | 2023-2026 | t | What the attackers found |
+|---|---|---|---|---|---|
+| B3: four account figures together | +0.54 | 2.6 | +0.52 | 0.9 | Holds, but most of it was earned in 2021-22 |
+| B5: positive, specific earnings calls | +0.27 | 2.6 | +0.28 | 1.1 | Holds in the smaller stocks only, where costs eat most of it |
+| B1: companies that issue shares do worse | -0.47 | -2.3 | -0.50 | -0.8 | All of it comes from 2021-22. Contained in B3 |
+| B8: momentum divided by risk | +0.73 | 2.2 | +0.91 | 1.0 | Is ordinary momentum. Lost 45% in its worst year |
+| S5: more drift on crowded reporting days | +1.17* | 2.0 | +0.67* | 0.5 | Falls below 2 when either of two data faults is repaired |
+
+\* Slope, not a return. In money, the top fifth beats the bottom fifth by 0.3% a trade before costs.
+
+- **Buying only the good side did not beat SPY** for any of the four books: between 0.00% and 0.04% a month after costs up to 2022, and less than SPY after that for three of them. The gains need short positions in about 150 stocks.
+- **The combined models found nothing new.** A ridge model and boosted trees on 36 signals have t = 1.7 and 1.4. After taking out size, momentum and volatility, both are zero.
+- **Retraining the bot's model did not fix it.** With 14 signals and a fresh fit every January it worked until 2022 (t = 2.6) and then pointed the wrong way (-1.1).
+- **The bot's own model looks worse on the right dates.** In 2008-2022, its favorites lost to its least favorites with t = -2.4 (it was -1.4 on the old dates).
+- **The wrong dates hid things. They did not invent a winner.** The surprise signal E01 is still missing (plain t 1.0 before, 1.1 now). Fading past winners (S2) grew from -2.6 to -3.3 but still flips after 2022.
+- **The nearest miss is buybacks.** Stocks that announce one beat the average by 0.36% a month for 60 sessions (t = 3.2, then 1.2). It was listed as information only, so it cannot pass here. Batch 7 tests it on other stocks.
+- **How much of this is luck?** With 57 results, the best one reaches t = 3.3 by luck alone in 4% to 9% of runs. But luck gives two results above 2, and we have 14. Something is there, mostly a few known effects seen from several sides, and too small to live on.
+
+Two teams built every new test without seeing each other's numbers, and a referee found the line of code behind every gap. One verdict changed (C1, late reporters, from lead to fail).
+
+## Batch 8: when to hold the market instead of which stock
+
+Six rules that people often report success with, each with its usual settings, on funds and 20 to 30 years of prices. [Rules](PROTOCOL-batch8.md), fixed first. [Numbers](results/batch8.json). The gain is what remains after taking out the market's own return and costs.
+
+| | Rule | To 2022, % a month | t | 2023-2026 | t | |
+|---|---|---|---|---|---|---|
+| T1 | Hold SPY only above its 10-month average | +0.25 | 1.9 | -0.20 | -0.7 | FAIL |
+| T2 | 12-month trend on stocks, bonds, gold, commodities | +0.11 | 1.2 | +0.15 | 0.9 | FAIL |
+| T3 | Hold the strongest of stocks, bonds, gold | -0.03 | -0.1 | +0.35 | 0.6 | FAIL |
+| T4 | Weights by calmness ("risk parity") | +0.05 | 1.1 | +0.08 | 0.8 | FAIL |
+| **T5** | **Buy SPY after a two-day dip in an uptrend, sell on the bounce** | **+0.31** | **3.4** | **+0.20** | **1.2** | **PASS** |
+| T6 | Hold SPY only overnight | -0.42 | -3.2 | -0.55 | -1.7 | FAIL, costs |
+
+**T5 is the first rule here to pass, and it is smaller than it looks.** It was published in 2008, tuned on the years before. In 1996-2008 a trade earned 0.65% more than the same number of ordinary days. Since 2009 it earns 0.24% more (152 trades, t = 1.8), and for 2010-2022 alone the monthly figure has a t of only 0.8.
+
+In its favor: it is above zero in every period and on all five US stock funds (they move together, so that is not five proofs), it works when bought a few hours later, and random days do as well only 1% of the time. [Checks](results/batch8_checks.json), chosen after the result.
+
+It trades about nine times a year and is in the market 11% of the time. So it cannot replace SPY, which earned more. It may be a small extra, and it is cheap enough to try on paper. It would take about 55 trades, or six years, to confirm.
+
+T1 did what its fans say: the worst fall was 24% instead of 55%. It did not earn more for it.
+
+Two people computed all six separately. Every number agrees.
+
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan. If you want a second opinion on the core idea, rerun E01 on data that includes delisted companies.
@@ -129,7 +178,7 @@ We have now looked at everything up to 2026, so only calls logged from 2027 on c
 ## How far to trust this
 
 - **"We did not find drift" is not "there is no drift".** The data leaves out delisted companies. That flatters buy-and-hold results, but it can *hide* a best-minus-worst effect, because the worst companies are the ones missing. A reviewer added four failed low-surprise stocks per quarter to the main test, and it rose from +0.3% to between +0.7% and +0.9%. This should be rerun on data that includes delisted companies before anyone calls the idea dead.
-- **Dates before 2023 are inferred** from SEC filings and are off by more than a day about 9% of the time. That adds noise and hides small effects.
+- **Many dates before 2023 were wrong in batches 1 to 4.** They were inferred from SEC filings. I first wrote that 9% are off by more than a day. The exact filing times say 24%, mostly a week late. Batch 6 runs the event tests again on the right dates. The table above shows the old numbers.
 - **The surprise measure is year over year**, not against analyst forecasts. About 18% of the newest quarter's earnings are recorded as exactly 0.00, which looks like a placeholder. Dropping them does not change E01.
 - **Every test except the O01 pilot was rebuilt blind** by a second agent. That led to about 20 corrections, listed in the results files. First-run numbers are kept there for E01 to E08 and N01 to N04. A final reviewer then rebuilt E01 and the model audit from scratch and matched them exactly. Two changed a verdict: a price filter that peeked at future splits (E03, FAIL to WEAK) and a sign error that briefly made the composite look like a lead (C1, WEAK to FAIL).
 - **One check in the protocol was badly designed.** It asked for random dates for the same stock. Drawn from the whole sample, those dates often fall *before* the print, which leaks the future and produced a false +0.4%. The table above uses only later dates.

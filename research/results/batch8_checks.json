@@ -1,0 +1,267 @@
+{
+ "SPY": {
+  "usual_session_%": 0.043,
+  "next_open": {
+   "1996-2008": {
+    "trades": 90,
+    "return_%": 0.79,
+    "above_usual_%": 0.65,
+    "t": 3.43,
+    "winners_%": 78
+   },
+   "2009-2022": {
+    "trades": 107,
+    "return_%": 0.38,
+    "above_usual_%": 0.23,
+    "t": 1.3,
+    "winners_%": 72
+   },
+   "2023-2026": {
+    "trades": 45,
+    "return_%": 0.41,
+    "above_usual_%": 0.28,
+    "t": 1.53,
+    "winners_%": 73
+   },
+   "2009-2026": {
+    "trades": 152,
+    "return_%": 0.39,
+    "above_usual_%": 0.24,
+    "t": 1.81,
+    "winners_%": 72
+   }
+  },
+  "next_close": {
+   "1996-2008": {
+    "trades": 90,
+    "return_%": 0.66,
+    "above_usual_%": 0.51,
+    "t": 2.87,
+    "winners_%": 69
+   },
+   "2009-2022": {
+    "trades": 107,
+    "return_%": 0.33,
+    "above_usual_%": 0.18,
+    "t": 1.0,
+    "winners_%": 69
+   },
+   "2023-2026": {
+    "trades": 45,
+    "return_%": 0.44,
+    "above_usual_%": 0.31,
+    "t": 1.41,
+    "winners_%": 78
+   },
+   "2009-2026": {
+    "trades": 152,
+    "return_%": 0.36,
+    "above_usual_%": 0.22,
+    "t": 1.55,
+    "winners_%": 72
+   }
+  },
+  "luck_2009_2026": {
+   "random_days_%": 0.12,
+   "share_of_random_sets_as_good": 0.01
+  }
+ },
+ "QQQ": {
+  "usual_session_%": 0.055,
+  "next_open": {
+   "1996-2008": {
+    "trades": 55,
+    "return_%": 0.59,
+    "above_usual_%": 0.38,
+    "t": 1.21,
+    "winners_%": 64
+   },
+   "2009-2022": {
+    "trades": 118,
+    "return_%": 0.38,
+    "above_usual_%": 0.17,
+    "t": 1.05,
+    "winners_%": 65
+   },
+   "2023-2026": {
+    "trades": 39,
+    "return_%": 0.71,
+    "above_usual_%": 0.53,
+    "t": 1.9,
+    "winners_%": 79
+   },
+   "2009-2026": {
+    "trades": 157,
+    "return_%": 0.46,
+    "above_usual_%": 0.26,
+    "t": 1.85,
+    "winners_%": 69
+   }
+  }
+ },
+ "IWM": {
+  "usual_session_%": 0.031,
+  "next_open": {
+   "1996-2008": {
+    "trades": 54,
+    "return_%": 0.61,
+    "above_usual_%": 0.5,
+    "t": 2.12,
+    "winners_%": 78
+   },
+   "2009-2022": {
+    "trades": 99,
+    "return_%": 0.32,
+    "above_usual_%": 0.19,
+    "t": 0.77,
+    "winners_%": 71
+   },
+   "2023-2026": {
+    "trades": 34,
+    "return_%": 0.87,
+    "above_usual_%": 0.77,
+    "t": 2.44,
+    "winners_%": 82
+   },
+   "2009-2026": {
+    "trades": 133,
+    "return_%": 0.46,
+    "above_usual_%": 0.34,
+    "t": 1.66,
+    "winners_%": 74
+   }
+  }
+ },
+ "MDY": {
+  "usual_session_%": 0.036,
+  "next_open": {
+   "1996-2008": {
+    "trades": 100,
+    "return_%": 0.38,
+    "above_usual_%": 0.23,
+    "t": 1.15,
+    "winners_%": 66
+   },
+   "2009-2022": {
+    "trades": 113,
+    "return_%": 0.43,
+    "above_usual_%": 0.3,
+    "t": 1.39,
+    "winners_%": 75
+   },
+   "2023-2026": {
+    "trades": 34,
+    "return_%": 0.53,
+    "above_usual_%": 0.39,
+    "t": 1.1,
+    "winners_%": 71
+   },
+   "2009-2026": {
+    "trades": 147,
+    "return_%": 0.45,
+    "above_usual_%": 0.32,
+    "t": 1.74,
+    "winners_%": 74
+   }
+  }
+ },
+ "DIA": {
+  "usual_session_%": 0.03,
+  "next_open": {
+   "1996-2008": {
+    "trades": 64,
+    "return_%": 0.23,
+    "above_usual_%": 0.11,
+    "t": 0.52,
+    "winners_%": 66
+   },
+   "2009-2022": {
+    "trades": 118,
+    "return_%": 0.3,
+    "above_usual_%": 0.19,
+    "t": 1.3,
+    "winners_%": 70
+   },
+   "2023-2026": {
+    "trades": 43,
+    "return_%": 0.49,
+    "above_usual_%": 0.38,
+    "t": 1.7,
+    "winners_%": 72
+   },
+   "2009-2026": {
+    "trades": 161,
+    "return_%": 0.35,
+    "above_usual_%": 0.24,
+    "t": 1.96,
+    "winners_%": 71
+   }
+  }
+ },
+ "TLT": {
+  "usual_session_%": 0.013,
+  "next_open": {
+   "1996-2008": {
+    "trades": 36,
+    "return_%": 0.34,
+    "above_usual_%": 0.29,
+    "t": 1.32,
+    "winners_%": 72
+   },
+   "2009-2022": {
+    "trades": 74,
+    "return_%": 0.2,
+    "above_usual_%": 0.15,
+    "t": 0.88,
+    "winners_%": 58
+   },
+   "2023-2026": {
+    "trades": 10,
+    "return_%": 0.0,
+    "above_usual_%": -0.05,
+    "t": -0.23,
+    "winners_%": 60
+   },
+   "2009-2026": {
+    "trades": 84,
+    "return_%": 0.18,
+    "above_usual_%": 0.13,
+    "t": 0.82,
+    "winners_%": 58
+   }
+  }
+ },
+ "GLD": {
+  "usual_session_%": 0.053,
+  "next_open": {
+   "1996-2008": {
+    "trades": 26,
+    "return_%": -0.01,
+    "above_usual_%": -0.25,
+    "t": -0.35,
+    "winners_%": 65
+   },
+   "2009-2022": {
+    "trades": 84,
+    "return_%": 0.32,
+    "above_usual_%": 0.1,
+    "t": 0.54,
+    "winners_%": 64
+   },
+   "2023-2026": {
+    "trades": 30,
+    "return_%": 0.54,
+    "above_usual_%": 0.31,
+    "t": 0.59,
+    "winners_%": 70
+   },
+   "2009-2026": {
+    "trades": 114,
+    "return_%": 0.38,
+    "above_usual_%": 0.16,
+    "t": 0.8,
+    "winners_%": 66
+   }
+  }
+ }
+}

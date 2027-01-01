@@ -1,0 +1,358 @@
+{
+ "T1": {
+  "primary": {
+   "pct": 0.254,
+   "t": 1.94,
+   "beta": 0.49,
+   "months": 314,
+   "from": "1996-11"
+  },
+  "confirm": {
+   "pct": -0.197,
+   "t": -0.72,
+   "beta": 0.65,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": 0.256,
+    "t": 1.96,
+    "beta": 0.49,
+    "months": 314,
+    "from": "1996-11"
+   },
+   "confirm": {
+    "pct": -0.195,
+    "t": -0.72,
+    "beta": 0.65,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [
+   2.67,
+   2.33
+  ],
+  "whole_period": {
+   "return_and_volatility_%": [
+    8.8,
+    13.1
+   ],
+   "comparison": [
+    10.0,
+    19.3
+   ],
+   "comparison_same_amount": [
+    8.5,
+    14.9
+   ],
+   "average_held": 0.77,
+   "worst_fall_%": -24.2,
+   "worst_fall_comparison_same_amount_%": -44.9,
+   "worst_fall_comparison_%": -55.2,
+   "value_traded_per_year": 1.4
+  },
+  "verdict": "FAIL"
+ },
+ "T2": {
+  "primary": {
+   "pct": 0.11,
+   "t": 1.18,
+   "beta": 0.59,
+   "months": 190,
+   "from": "2007-03"
+  },
+  "confirm": {
+   "pct": 0.149,
+   "t": 0.93,
+   "beta": 0.65,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": 0.113,
+    "t": 1.21,
+    "beta": 0.59,
+    "months": 190,
+    "from": "2007-03"
+   },
+   "confirm": {
+    "pct": 0.151,
+    "t": 0.94,
+    "beta": 0.65,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [
+   0.37,
+   1.17
+  ],
+  "whole_period": {
+   "return_and_volatility_%": [
+    6.3,
+    7.5
+   ],
+   "comparison": [
+    6.9,
+    10.1
+   ],
+   "comparison_same_amount": [
+    5.0,
+    6.3
+   ],
+   "average_held": 0.62,
+   "worst_fall_%": -18.7,
+   "worst_fall_comparison_same_amount_%": -17.8,
+   "worst_fall_comparison_%": -27.7,
+   "value_traded_per_year": 1.5
+  },
+  "verdict": "FAIL"
+ },
+ "T3": {
+  "primary": {
+   "pct": -0.028,
+   "t": -0.1,
+   "beta": 1.07,
+   "months": 205,
+   "from": "2005-12"
+  },
+  "confirm": {
+   "pct": 0.345,
+   "t": 0.64,
+   "beta": 1.15,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": -0.021,
+    "t": -0.08,
+    "beta": 1.07,
+    "months": 205,
+    "from": "2005-12"
+   },
+   "confirm": {
+    "pct": 0.354,
+    "t": 0.66,
+    "beta": 1.15,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [
+   0.23,
+   -0.43
+  ],
+  "whole_period": {
+   "return_and_volatility_%": [
+    8.7,
+    18.0
+   ],
+   "comparison": [
+    8.5,
+    9.9
+   ],
+   "comparison_same_amount": [
+    8.2,
+    9.5
+   ],
+   "average_held": 0.96,
+   "worst_fall_%": -32.8,
+   "worst_fall_comparison_same_amount_%": -22.1,
+   "worst_fall_comparison_%": -23.0,
+   "value_traded_per_year": 4.7
+  },
+  "verdict": "FAIL"
+ },
+ "T4": {
+  "primary": {
+   "pct": 0.046,
+   "t": 1.09,
+   "beta": 0.96,
+   "months": 214,
+   "from": "2005-03"
+  },
+  "confirm": {
+   "pct": 0.076,
+   "t": 0.82,
+   "beta": 0.89,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": 0.048,
+    "t": 1.13,
+    "beta": 0.96,
+    "months": 214,
+    "from": "2005-03"
+   },
+   "confirm": {
+    "pct": 0.078,
+    "t": 0.84,
+    "beta": 0.89,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [
+   0.82,
+   0.84
+  ],
+  "whole_period": {
+   "return_and_volatility_%": [
+    8.9,
+    9.1
+   ],
+   "comparison": [
+    8.6,
+    9.8
+   ],
+   "comparison_same_amount": [
+    8.6,
+    9.8
+   ],
+   "average_held": 1.0,
+   "worst_fall_%": -22.3,
+   "worst_fall_comparison_same_amount_%": -23.0,
+   "worst_fall_comparison_%": -23.0,
+   "value_traded_per_year": 1.0
+  },
+  "verdict": "FAIL"
+ },
+ "T5": {
+  "primary": {
+   "pct": 0.307,
+   "t": 3.41,
+   "beta": 0.06,
+   "months": 313,
+   "from": "1996-12"
+  },
+  "confirm": {
+   "pct": 0.203,
+   "t": 1.2,
+   "beta": 0.12,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": 0.333,
+    "t": 3.68,
+    "beta": 0.06,
+    "months": 313,
+    "from": "1996-12"
+   },
+   "confirm": {
+    "pct": 0.246,
+    "t": 1.44,
+    "beta": 0.11,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [
+   2.46,
+   3.72
+  ],
+  "whole_period": {
+   "return_and_volatility_%": [
+    6.5,
+    6.7
+   ],
+   "comparison": [
+    9.7,
+    19.4
+   ],
+   "comparison_same_amount": [
+    3.3,
+    2.1
+   ],
+   "average_held": 0.11,
+   "worst_fall_%": -14.9,
+   "worst_fall_comparison_same_amount_%": -6.1,
+   "worst_fall_comparison_%": -55.2,
+   "value_traded_per_year": 16.2
+  },
+  "before_and_after_publication": {
+   "1996-12 to 2008-12": {
+    "pct": 0.457,
+    "t": 3.48,
+    "beta": 0.04,
+    "months": 145,
+    "from": "1996-12"
+   },
+   "2009-01 to 2022-12": {
+    "pct": 0.152,
+    "t": 1.23,
+    "beta": 0.08,
+    "months": 168,
+    "from": "2009-01"
+   },
+   "2009-01 to 2026-11": {
+    "pct": 0.166,
+    "t": 1.6,
+    "beta": 0.09,
+    "months": 215,
+    "from": "2009-01"
+   }
+  },
+  "verdict": "PASS"
+ },
+ "T6": {
+  "primary": {
+   "pct": -0.415,
+   "t": -3.18,
+   "beta": 0.33,
+   "months": 323,
+   "from": "1996-02"
+  },
+  "confirm": {
+   "pct": -0.554,
+   "t": -1.68,
+   "beta": 0.35,
+   "months": 47,
+   "from": "2023-01"
+  },
+  "before_costs": {
+   "primary": {
+    "pct": 0.425,
+    "t": 3.22,
+    "beta": 0.34,
+    "months": 323,
+    "from": "1996-02"
+   },
+   "confirm": {
+    "pct": 0.285,
+    "t": 0.85,
+    "beta": 0.35,
+    "months": 47,
+    "from": "2023-01"
+   }
+  },
+  "t_other_settings": [],
+  "whole_period": {
+   "return_and_volatility_%": [
+    -0.4,
+    11.0
+   ],
+   "comparison": [
+    10.1,
+    19.2
+   ],
+   "comparison_same_amount": [
+    6.7,
+    9.6
+   ],
+   "average_held": 0.5,
+   "worst_fall_%": -72.1,
+   "worst_fall_comparison_same_amount_%": -30.6,
+   "worst_fall_comparison_%": -55.2,
+   "value_traded_per_year": 504.0
+  },
+  "verdict": "FAIL"
+ }
+}
