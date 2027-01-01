@@ -7,6 +7,7 @@
 
 Run: SIGNAL_DATA_DIR=... SIGNAL_OUT_DIR=<first version> python panel2.py <b6 folder> <new folder>
 """
+import os
 import sys
 from pathlib import Path
 
@@ -34,7 +35,8 @@ def twins(P):
 
 
 def main(b6, new):
-    sys.path.insert(0, str(Path(b6) / "work/prices"))
+    os.environ.setdefault("SIGNAL_WORK", str(Path(b6).parent))
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "features"))
     import build_prices as bp                               # its repairs were checked by hand
     P, dv = bp.read_raw()
     raw = {c: P[c].copy() for c in ("TRC", "TRO")}
