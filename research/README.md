@@ -101,6 +101,8 @@ The bot's model predicts five sessions ahead, but its paper trades can run for 2
 
 **How many paper trades would prove the model works?** More than we will ever have. The counts run from 15,000 to 360,000 trades, and the bot's 72 names give about 165 a year. They also swing widely with small changes in definition, so do not rank the shapes by them. The paper account shows that the machinery works. It cannot show that the model does.
 
+**Run again on the right earnings dates** (see batch 6: a quarter of the dates before 2023 were wrong): the same answer. Selling after 5 sessions gets t 1.4 in 2008-2022, and nothing else gets above zero. [Numbers](results/batch4_right_dates.json).
+
 Two people built this without seeing each other's numbers. Model score, entry price, expiry and volatility matched on all 37,083 trades they both had. Two small differences in reading the rules explain every gap between them.
 
 ## What to do with the bot
