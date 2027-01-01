@@ -40,3 +40,13 @@ Descriptive. Average S0 result, in % of the stock price and of the premium, with
 - Two people write it separately from this page. On a fake Alpaca that serves made-up prices, they must agree on every trade.
 - When the fake prices come from batch 4's formula, the program must return batch 4's results for the same trades.
 - The job only reads. It cannot place orders, and it publishes totals, never the downloaded prices.
+
+## Added on January 1, 2027, after building and before any real price was downloaded
+
+The rules above are unchanged. These notes make them exact.
+
+- **The builders were not fully blind.** One of them accidentally saw part of the other's code while checking a running job. Their results from before that moment are byte for byte the same as after it, and the two builds agree on every trade.
+- **Two limits of the rules.** A lead that comes from one quarter alone cannot reach t = 3.1, so "leaving out any one quarter" adds nothing. And +0.160% above is +0.161% when rounded properly.
+- **One extra total, which cannot change the answer.** If option prices jump for a single day and come back, today's rule sells at bad moments and the 5-session exit gets a false lead. At jumps of up to 20% that passes t = 3.1 in about 12 of 100 fair markets, against 1 of 100 without jumps. The job also reports the lead when both exits happen one session after the signal, which removes that effect. If the main test passes and this total is near zero, treat the result as not passed.
+- **Left-out trades.** A renamed stock keeps its old ticker in old options, so a few trades will count as "no contract".
+- The program is `research/real_options.py` in [ai-trading-bot](https://github.com/charles0w/ai-trading-bot), and [`batch5_trades.py`](batch5_trades.py) makes its list of trades.
