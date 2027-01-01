@@ -2,7 +2,9 @@ name: CI
 
 # A CI gate that practices what the knowledge base preaches
 # (knowledge-base/two-tool-stack.md: "a CI gate + a platform").
-# Dependency-free: the toolkit is standard-library only, so is its test suite.
+# The test job installs nothing: the toolkit and harness are standard library only,
+# so their tests are too. research/ needs the "research" extra and local price data, so
+# it is only compiled here, never run.
 
 on:
   push:
@@ -10,13 +12,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04      # ubuntu-latest (26.04) has no Python 3.9 build
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.12"]
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
 
@@ -28,10 +33,49 @@ jobs:
       - name: Run tests (stdlib unittest, offline)
         run: python -m unittest discover -s toolkit/tests -v
 
-      - name: Byte-compile toolkit + harness (syntax gate)
-        run: python -m compileall -q toolkit harness
+      - name: Byte-compile toolkit + harness + research (syntax gate)
+        run: python -m compileall -q toolkit harness research
 
       - name: PROOF harness smoke (mock judge, no keys)
         run: |
           python harness/proof_harness.py validate --mock
           python harness/proof_harness.py passk --mock --k 5
+
+      # Real scores from a local Qwen 2.5 7B run, replayed without calling a model.
+      # The golden labels were written by an AI model (Claude), not a person, so this
+      # catches a change in the labels, threshold or statistics. It does not show that
+      # the judge is right.
+      - name: Report cached judge scores against the golden labels
+        run: python harness/proof_harness.py validate --scores harness/results/qwen2.5-7b_synthetic_v1.jsonl
+
+      # validate reports and exits 0 however bad the numbers are, so the bar from
+      # harness/README.md (kappa >= 0.6, no false passes) is enforced here.
+      - name: Gate on cached judge scores
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "harness")
+          import proof_harness as h, proof_stats as st
+          items = h.load_golden()
+          rows = h.load_scores("harness/results/qwen2.5-7b_synthetic_v1.jsonl", items)
+          labels = [it["human_pass"] for it in items]
+          judged = [rows[(it["id"], 0)]["score"] >= h.DEFAULT_THRESHOLD for it in items]
+          kappa, fp = st.cohen_kappa(labels, judged), st.confusion(labels, judged)["fp"]
+          print(f"kappa {kappa:.2f} (need 0.60), false passes {fp} (need 0)")
+          sys.exit(1 if kappa < 0.6 or fp > 0 else 0)
+          PY
+
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+
+      # Import from another directory, so the installed copy is tested and not the checkout.
+      - name: Install and import with no dependencies
+        run: |
+          python -m pip install .
+          cd /tmp && python -c "import ceo_report, deepeval_metric; print(ceo_report.wilson_ci(8, 10))"

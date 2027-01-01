@@ -1,0 +1,106 @@
+{
+  "E01": {
+    "primary": 1.02,
+    "confirm": 0.36
+  },
+  "E02": {
+    "primary": -0.65,
+    "confirm": -0.75
+  },
+  "E04": {
+    "primary": 0.37,
+    "confirm": 0.44
+  },
+  "E07": {
+    "primary": 0.91,
+    "confirm": -0.83
+  },
+  "E03": {
+    "primary": -1.66,
+    "confirm": -0.17
+  },
+  "E08": {
+    "primary": 1.42,
+    "confirm": 1.26
+  },
+  "N01": {
+    "primary": 0.65,
+    "confirm": 0.53
+  },
+  "N02": {
+    "primary": 0.45,
+    "confirm": -0.62
+  },
+  "E05": {
+    "primary": -2.19,
+    "confirm": -0.62
+  },
+  "E06": {
+    "primary": 0.41,
+    "confirm": -0.32
+  },
+  "N03": {
+    "primary": -0.56,
+    "confirm": 0.92
+  },
+  "N04": {
+    "primary": -1.32,
+    "confirm": -0.38
+  },
+  "D01": {
+    "primary": 0.84,
+    "confirm": 1.49
+  },
+  "D02": {
+    "primary": -0.76,
+    "confirm": -1.52
+  },
+  "D03": {
+    "primary": 0.83,
+    "confirm": 0.89
+  },
+  "D04": {
+    "primary": -0.17,
+    "confirm": 0.09
+  },
+  "M01": {
+    "primary": 1.16,
+    "confirm": -2.12
+  },
+  "S1": {
+    "primary": 1.12,
+    "confirm": 0.59
+  },
+  "S2": {
+    "primary": -2.55,
+    "confirm": 0.9
+  },
+  "S3": {
+    "primary": -0.14,
+    "confirm": -0.53
+  },
+  "S4": {
+    "primary": 1.06,
+    "confirm": 0.63
+  },
+  "S5": {
+    "primary": 0.2,
+    "confirm": 1.0
+  },
+  "S6": {
+    "primary": 0.25,
+    "confirm": 1.49
+  },
+  "C1": {
+    "primary": 1.95,
+    "confirm": 1.69
+  },
+  "C2": {
+    "primary": 0.75,
+    "confirm": 1.41
+  },
+  "C3": {
+    "primary": 0.45,
+    "confirm": 1.25
+  }
+}

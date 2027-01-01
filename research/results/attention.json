@@ -1,0 +1,683 @@
+[
+ {
+  "id": "E03",
+  "queue_id": "E03_LOTTERY_UNWIND",
+  "name": "Lottery-stock unwind after the print",
+  "sign": "negative",
+  "horizon": 5,
+  "primary": {
+   "coef_pct": -0.403,
+   "t": -2.12,
+   "periods": 60,
+   "n": 48341
+  },
+  "confirm": {
+   "coef_pct": -0.059,
+   "t": -0.2,
+   "periods": 16,
+   "n": 15075
+  },
+  "verdict": "WEAK",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.403,
+     "t": -2.12,
+     "periods": 60,
+     "n": 48341
+    },
+    "confirm": {
+     "coef_pct": -0.059,
+     "t": -0.2,
+     "periods": 16,
+     "n": 15075
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.575,
+     "t": -1.86,
+     "periods": 60,
+     "n": 48341
+    },
+    "confirm": {
+     "coef_pct": -0.519,
+     "t": -1.32,
+     "periods": 16,
+     "n": 15075
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.625,
+     "t": -1.22,
+     "periods": 60,
+     "n": 48341
+    },
+    "confirm": {
+     "coef_pct": -0.549,
+     "t": -0.54,
+     "periods": 16,
+     "n": 15070
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.946,
+     "t": -1.01,
+     "periods": 60,
+     "n": 48341
+    },
+    "confirm": {
+     "coef_pct": -0.133,
+     "t": -0.06,
+     "periods": 15,
+     "n": 14209
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.09,
+    "t": 0.23,
+    "periods": 60,
+    "n": 3443
+   },
+   "confirm": {
+    "coef_pct": 0.637,
+    "t": 0.56,
+    "periods": 16,
+    "n": 1115
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.286,
+    "t": -1.38,
+    "periods": 60,
+    "n": 42066
+   },
+   "confirm": {
+    "coef_pct": -0.175,
+    "t": -0.47,
+    "periods": 16,
+    "n": 12377
+   }
+  },
+  "secondary": {
+   "entry at open of t+1, same exit": {
+    "primary": {
+     "coef_pct": -0.733,
+     "t": -3.49,
+     "periods": 60,
+     "n": 48341
+    },
+    "confirm": {
+     "coef_pct": -0.649,
+     "t": -1.46,
+     "periods": 16,
+     "n": 15075
+    },
+    "sign": "negative"
+   },
+   "MAX5 rank without controls": {
+    "primary": {
+     "coef_pct": -0.145,
+     "t": -0.91,
+     "periods": 60,
+     "n": 48356
+    },
+    "confirm": {
+     "coef_pct": -0.845,
+     "t": -2.67,
+     "periods": 16,
+     "n": 15077
+    },
+    "sign": "negative"
+   },
+   "correlation of MAX5 rank and volatility rank": 0.874
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of t+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of t+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: the announcement date is the session it rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "'Liquid stocks' means the protocol's top-1,000 universe on the as-of session.",
+   "12-1 momentum is the total return from the close of t-252 to the close of t-21, ranked in the universe on t.",
+   "20-day realized volatility is the standard deviation of daily total returns over the 20 sessions ending t-6, ranked in the universe on t-6, so it has the same as-of date as MAX5.",
+   "None of the four specs needs shares outstanding or a monthly cross-section, so neither is used.",
+   "MAX5 uses total returns over the 21 sessions t-26 to t-6, at least 15 valid, with no outlier filter.",
+   "Primary regression: y5 on MAX5 rank, volatility rank and momentum rank.",
+   "Early-entry version moves only the start of the label (open of t+1) and keeps the exit at the close of t+6."
+  ],
+  "first_run": {
+   "primary": {
+    "coef_pct": -0.393,
+    "t": -1.95,
+    "periods": 60,
+    "n": 48236
+   },
+   "confirm": {
+    "coef_pct": -0.044,
+    "t": -0.15,
+    "periods": 16,
+    "n": 15115
+   },
+   "verdict": "FAIL"
+  }
+ },
+ {
+  "id": "E08",
+  "queue_id": "E08_UNEXPLAINED_VOLUME",
+  "name": "Unexplained announcement volume (main effect)",
+  "sign": "positive",
+  "horizon": 20,
+  "primary": {
+   "coef_pct": 0.305,
+   "t": 1.45,
+   "periods": 60,
+   "n": 48352
+  },
+  "confirm": {
+   "coef_pct": 0.555,
+   "t": 1.48,
+   "periods": 16,
+   "n": 15072
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.091,
+     "t": 0.91,
+     "periods": 60,
+     "n": 48352
+    },
+    "confirm": {
+     "coef_pct": 0.4,
+     "t": 2.33,
+     "periods": 16,
+     "n": 15077
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.296,
+     "t": 1.77,
+     "periods": 60,
+     "n": 48352
+    },
+    "confirm": {
+     "coef_pct": 0.636,
+     "t": 1.76,
+     "periods": 16,
+     "n": 15077
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.305,
+     "t": 1.45,
+     "periods": 60,
+     "n": 48352
+    },
+    "confirm": {
+     "coef_pct": 0.555,
+     "t": 1.48,
+     "periods": 16,
+     "n": 15072
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.277,
+     "t": 0.92,
+     "periods": 60,
+     "n": 48352
+    },
+    "confirm": {
+     "coef_pct": -0.099,
+     "t": -0.16,
+     "periods": 15,
+     "n": 14211
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.317,
+    "t": 0.6,
+    "periods": 60,
+    "n": 3444
+   },
+   "confirm": {
+    "coef_pct": 0.293,
+    "t": 0.37,
+    "periods": 16,
+    "n": 1115
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.236,
+    "t": 0.99,
+    "periods": 60,
+    "n": 42077
+   },
+   "confirm": {
+    "coef_pct": 0.549,
+    "t": 1.46,
+    "periods": 16,
+    "n": 12373
+   }
+  },
+  "secondary": {
+   "interaction with sign(SUE)": {
+    "primary": {
+     "coef_pct": 0.006,
+     "t": 0.04,
+     "periods": 60,
+     "n": 48097
+    },
+    "confirm": {
+     "coef_pct": -0.149,
+     "t": -1.05,
+     "periods": 16,
+     "n": 15045
+    },
+    "sign": "positive"
+   },
+   "share of abnormal volume variance explained by the move": 0.305
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of t+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of t+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: the announcement date is the session it rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "'Liquid stocks' means the protocol's top-1,000 universe on the as-of session.",
+   "None of the four specs needs shares outstanding or a monthly cross-section, so neither is used.",
+   "CORRECTED: the announcement return uses price closes, as E02 defines it; core.add_ear includes dividends.",
+   "Mean volume needs both t and t+1, and at least 40 of the 55 sessions t-60 to t-6.",
+   "'Past events only' is an expanding window: every universe event from an earlier calendar quarter, back to 2005.",
+   "The score is percentile-ranked against announcements in the prior 91 calendar days, as in E01. PROTOCOL.md ranks every score that is not a flag, so the coefficient is top-to-bottom, not per standard deviation.",
+   "Main effect is univariate: y20 on the ranked score, no controls, because the spec names none."
+  ],
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.255,
+    "t": 1.21,
+    "periods": 60,
+    "n": 48247
+   },
+   "confirm": {
+    "coef_pct": 0.572,
+    "t": 1.45,
+    "periods": 16,
+    "n": 15112
+   },
+   "verdict": "FAIL"
+  }
+ },
+ {
+  "id": "N01",
+  "queue_id": "N01_GAP_HELD_VOL_MOM",
+  "name": "NEW: gap that holds, on heavy volume, in the direction of residual momentum",
+  "sign": "positive",
+  "horizon": 10,
+  "primary": {
+   "coef_pct": 0.034,
+   "t": 0.63,
+   "periods": 60,
+   "n": 47972
+  },
+  "confirm": {
+   "coef_pct": 0.037,
+   "t": 1.08,
+   "periods": 16,
+   "n": 15044
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.024,
+     "t": 0.52,
+     "periods": 60,
+     "n": 47972
+    },
+    "confirm": {
+     "coef_pct": 0.011,
+     "t": 0.22,
+     "periods": 16,
+     "n": 15044
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.034,
+     "t": 0.63,
+     "periods": 60,
+     "n": 47972
+    },
+    "confirm": {
+     "coef_pct": 0.037,
+     "t": 1.08,
+     "periods": 16,
+     "n": 15044
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.04,
+     "t": 0.66,
+     "periods": 60,
+     "n": 47972
+    },
+    "confirm": {
+     "coef_pct": 0.117,
+     "t": 1.87,
+     "periods": 16,
+     "n": 15039
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.039,
+     "t": 0.42,
+     "periods": 60,
+     "n": 47972
+    },
+    "confirm": {
+     "coef_pct": -0.009,
+     "t": -0.06,
+     "periods": 15,
+     "n": 14181
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": 0.106,
+    "t": 1.06,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -0.075,
+    "t": -0.27,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.001,
+    "t": -0.02,
+    "periods": 60,
+    "n": 41734
+   },
+   "confirm": {
+    "coef_pct": -0.05,
+    "t": -1.41,
+    "periods": 16,
+    "n": 12355
+   }
+  },
+  "secondary": {
+   "10-day return in the gap direction by number of agreeing flags": {
+    "primary, 0 flags": {
+     "mean_pct": 0.143,
+     "t": 0.92,
+     "n": 2689
+    },
+    "primary, 1 flags": {
+     "mean_pct": 0.093,
+     "t": 1.17,
+     "n": 8270
+    },
+    "primary, 2 flags": {
+     "mean_pct": 0.04,
+     "t": 0.52,
+     "n": 11387
+    },
+    "primary, 3 flags": {
+     "mean_pct": 0.075,
+     "t": 0.54,
+     "n": 5271
+    },
+    "confirm, 0 flags": {
+     "mean_pct": -0.115,
+     "t": -0.66,
+     "n": 1591
+    },
+    "confirm, 1 flags": {
+     "mean_pct": -0.117,
+     "t": -1.21,
+     "n": 4073
+    },
+    "confirm, 2 flags": {
+     "mean_pct": 0.098,
+     "t": 0.67,
+     "n": 4473
+    },
+    "confirm, 3 flags": {
+     "mean_pct": 0.35,
+     "t": 1.45,
+     "n": 1908
+    }
+   },
+   "share of events with G = 0": 0.385
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of t+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of t+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: the announcement date is the session it rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "'Liquid stocks' means the protocol's top-1,000 universe on the as-of session.",
+   "12-1 momentum is the total return from the close of t-252 to the close of t-21, ranked in the universe on t.",
+   "None of the four specs needs shares outstanding or a monthly cross-section, so neither is used.",
+   "CORRECTED: the announcement return uses price closes, as E02 defines it; core.add_ear includes dividends.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, so many events had no SUE and were dropped.",
+   "CORRECTED: an announcement without a beta still counts in the prior-91-day windows.",
+   "Both t and t+1 are compared with the same 60-day mean volume (t-60 to t-1), so the announcement session cannot inflate the base for t+1. s is t+1 only when its volume is strictly higher.",
+   "CORRECTED: GAP is open/close - 1 on prices, as the formula says; the first run used the total-return index.",
+   "The 60-day stdev of daily returns covers t-60 to t-1.",
+   "The V1 median is over all universe events in the prior 91 calendar days, including those with G = 0.",
+   "Sector return compounds core.sector_ex_self over t-251 to t-21, at least 200 valid days; events without a sector return are dropped.",
+   "The spec defines the score, so it is not re-ranked. G = 0 gives a score of 0 and the event stays in the sample. The coefficient is per score point; the full range (-1.5 to +1.5) is three points."
+  ],
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.039,
+    "t": 0.66,
+    "periods": 60,
+    "n": 46507
+   },
+   "confirm": {
+    "coef_pct": -0.008,
+    "t": -0.21,
+    "periods": 16,
+    "n": 13995
+   },
+   "verdict": "FAIL"
+  },
+  "zero_eps_blanked": {
+   "primary": {
+    "coef_pct": 0.038,
+    "t": 0.71,
+    "periods": 60,
+    "n": 47812
+   },
+   "confirm": {
+    "coef_pct": 0.042,
+    "t": 1.24,
+    "periods": 16,
+    "n": 14847
+   }
+  }
+ },
+ {
+  "id": "N02",
+  "queue_id": "N02_GOOD_NEWS_NOT_LOTTERY",
+  "name": "NEW: veto good-news longs in lottery-like stocks",
+  "sign": "positive",
+  "horizon": 5,
+  "primary": {
+   "coef_pct": 0.04,
+   "t": 0.48,
+   "periods": 60,
+   "n": 15469
+  },
+  "confirm": {
+   "coef_pct": -0.113,
+   "t": -0.92,
+   "periods": 16,
+   "n": 4680
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.04,
+     "t": 0.48,
+     "periods": 60,
+     "n": 15469
+    },
+    "confirm": {
+     "coef_pct": -0.113,
+     "t": -0.92,
+     "periods": 16,
+     "n": 4680
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.084,
+     "t": 0.97,
+     "periods": 60,
+     "n": 15469
+    },
+    "confirm": {
+     "coef_pct": -0.249,
+     "t": -0.98,
+     "periods": 16,
+     "n": 4680
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.136,
+     "t": 0.79,
+     "periods": 60,
+     "n": 15469
+    },
+    "confirm": {
+     "coef_pct": -0.001,
+     "t": -0.0,
+     "periods": 16,
+     "n": 4679
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.239,
+     "t": 0.88,
+     "periods": 60,
+     "n": 15469
+    },
+    "confirm": {
+     "coef_pct": -0.154,
+     "t": -0.68,
+     "periods": 15,
+     "n": 4385
+    }
+   }
+  },
+  "bot72": {
+   "primary": {
+    "coef_pct": -0.193,
+    "t": -0.35,
+    "periods": 50,
+    "n": 1155
+   },
+   "confirm": {
+    "coef_pct": 0.427,
+    "t": 0.46,
+    "periods": 14,
+    "n": 354
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.047,
+    "t": 0.4,
+    "periods": 60,
+    "n": 13475
+   },
+   "confirm": {
+    "coef_pct": 0.001,
+    "t": 0.01,
+    "periods": 16,
+    "n": 3756
+   }
+  },
+  "secondary": {
+   "placebo, primary": {
+    "coef_pct": 0.213,
+    "t": 4.9,
+    "periods": 60
+   },
+   "earnings minus placebo, primary": {
+    "coef_pct": -0.173,
+    "t": -1.93,
+    "periods": 60
+   },
+   "placebo, confirm": {
+    "coef_pct": 0.136,
+    "t": 1.14,
+    "periods": 16
+   },
+   "earnings minus placebo, confirm": {
+    "coef_pct": -0.249,
+    "t": -2.79,
+    "periods": 16
+   }
+  },
+  "interpretation_choices": [
+   "CORRECTED: the $5 floor uses the open of t+2 as it traded, with later splits undone (PROTOCOL.md: 'price at least $5 at entry'). the first version of core.event_frame used the close of t+1 adjusted for FUTURE splits, which is look-ahead.",
+   "CORRECTED: the announcement date is the session it rolls to (E01), for the quarter, the sample split and the 91 days.",
+   "'Liquid stocks' means the protocol's top-1,000 universe on the as-of session.",
+   "20-day realized volatility is the standard deviation of daily total returns over the 20 sessions ending t-6, ranked in the universe on t-6, so it has the same as-of date as MAX5.",
+   "None of the four specs needs shares outstanding or a monthly cross-section, so neither is used.",
+   "CORRECTED: the announcement return uses price closes, as E02 defines it; core.add_ear includes dividends.",
+   "CORRECTED: SUE uses every quarter with EPS on file (E01: 'previous 8 seasonal changes'). the first version of core.event_frame saw only quarters whose announcement date is known, so many events had no SUE and were dropped.",
+   "Sector control is a full set of sector dummies, applied by demeaning the regressors within quarter and sector (identical coefficients). Missing sector is its own group. Beta is raw, volatility is ranked.",
+   "Placebo: each kept event moves to a random session t+28 to t+50 such that neither the MAX5 window nor the label window contains an announcement; MAX5, volatility and label are recomputed there, beta is kept. Coefficients are averaged over 10 draws.",
+   "The spec says the earnings difference must exceed the placebo difference, so a PASS or WEAK is cut to FAIL if the PRIMARY placebo coefficient is at least as large."
+  ],
+  "placebo_beaten": false,
+  "first_run": {
+   "primary": {
+    "coef_pct": 0.056,
+    "t": 0.6,
+    "periods": 60,
+    "n": 15017
+   },
+   "confirm": {
+    "coef_pct": -0.014,
+    "t": -0.13,
+    "periods": 16,
+    "n": 4358
+   },
+   "verdict": "FAIL"
+  },
+  "zero_eps_blanked": {
+   "primary": {
+    "coef_pct": 0.025,
+    "t": 0.3,
+    "periods": 60,
+    "n": 15424
+   },
+   "confirm": {
+    "coef_pct": -0.125,
+    "t": -1.07,
+    "periods": 16,
+    "n": 4654
+   }
+  }
+ }
+]

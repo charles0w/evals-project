@@ -1,0 +1,840 @@
+[
+ {
+  "id": "S1_LATE_HOLD",
+  "name": "SUE, late hold (d+7 to d+21)",
+  "sign": "positive",
+  "label": "s1_y15",
+  "regressors": [
+   "sue_r"
+  ],
+  "coefficient": "sue_r",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": 0.246,
+   "t": 0.95,
+   "periods": 60,
+   "n": 48098,
+   "controls": {}
+  },
+  "confirm": {
+   "coef_pct": 0.217,
+   "t": 0.56,
+   "periods": 16,
+   "n": 15045,
+   "controls": {}
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.224,
+     "t": 1.93,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.189,
+     "t": 1.17,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.345,
+     "t": 1.75,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.13,
+     "t": 0.42,
+     "periods": 16,
+     "n": 15047
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.177,
+     "t": 0.6,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.294,
+     "t": 0.75,
+     "periods": 16,
+     "n": 15010
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.292,
+     "t": 0.55,
+     "periods": 60,
+     "n": 48097
+    },
+    "confirm": {
+     "coef_pct": 1.827,
+     "t": 2.23,
+     "periods": 15,
+     "n": 14171
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": 0.394,
+    "t": 0.94,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -0.947,
+    "t": -1.17,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.263,
+    "t": 1.06,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": 0.26,
+    "t": 0.55,
+    "periods": 16,
+    "n": 12355
+   }
+  },
+  "descriptive": {
+   "inside_window_d2_d6": {
+    "primary": {
+     "coef_pct": 0.064,
+     "t": 0.72,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.088,
+     "t": -0.86,
+     "periods": 16,
+     "n": 15050
+    }
+   }
+  },
+  "choices": [
+   "Open of d+7 to close of d+21 is 15 sessions; same beta-times-SPY adjustment as the standard label",
+   "No controls: the spec names only the SUE rank",
+   "Horizons 5/10/20/60 keep the d+7 entry and hold H sessions; the verdict uses 15"
+  ]
+ },
+ {
+  "id": "S2_RUN_FADE",
+  "name": "Pre-earnings run-up fades",
+  "sign": "negative",
+  "label": "y5",
+  "regressors": [
+   "run_r",
+   "sue_r",
+   "ear_r"
+  ],
+  "coefficient": "run_r",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": -0.578,
+   "t": -2.62,
+   "periods": 60,
+   "n": 48088,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.225,
+     "t": 3.14
+    },
+    "ear_r": {
+     "coef_pct": -0.015,
+     "t": -0.14
+    }
+   }
+  },
+  "confirm": {
+   "coef_pct": 0.292,
+   "t": 1.07,
+   "periods": 16,
+   "n": 15048,
+   "controls": {
+    "sue_r": {
+     "coef_pct": -0.203,
+     "t": -2.23
+    },
+    "ear_r": {
+     "coef_pct": -0.102,
+     "t": -0.3
+    }
+   }
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.578,
+     "t": -2.62,
+     "periods": 60,
+     "n": 48088
+    },
+    "confirm": {
+     "coef_pct": 0.292,
+     "t": 1.07,
+     "periods": 16,
+     "n": 15048
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.48,
+     "t": -1.11,
+     "periods": 60,
+     "n": 48088
+    },
+    "confirm": {
+     "coef_pct": 0.554,
+     "t": 1.65,
+     "periods": 16,
+     "n": 15048
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.549,
+     "t": -0.68,
+     "periods": 60,
+     "n": 48088
+    },
+    "confirm": {
+     "coef_pct": 0.201,
+     "t": 0.54,
+     "periods": 16,
+     "n": 15043
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.522,
+     "t": -0.41,
+     "periods": 60,
+     "n": 48088
+    },
+    "confirm": {
+     "coef_pct": 0.926,
+     "t": 0.79,
+     "periods": 15,
+     "n": 14180
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": -0.586,
+    "t": -1.67,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": 0.597,
+    "t": 1.07,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.622,
+    "t": -2.77,
+    "periods": 60,
+    "n": 41850
+   },
+   "confirm": {
+    "coef_pct": 0.326,
+    "t": 1.13,
+    "periods": 16,
+    "n": 12359
+   }
+  },
+  "descriptive": {},
+  "choices": [
+   "RUN = total return from the close of d-252 to the close of d-6, minus SPY's total return over the same window (no beta)"
+  ]
+ },
+ {
+  "id": "S3_NEAR_HIGH",
+  "name": "SUE x nearness to 52-week high",
+  "sign": "positive",
+  "label": "y20",
+  "regressors": [
+   "sue_x_near",
+   "sue_r",
+   "near_r"
+  ],
+  "coefficient": "sue_x_near",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": -0.092,
+   "t": -0.13,
+   "periods": 60,
+   "n": 48098,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.259,
+     "t": 1.13
+    },
+    "near_r": {
+     "coef_pct": 0.102,
+     "t": 0.14
+    }
+   }
+  },
+  "confirm": {
+   "coef_pct": -0.495,
+   "t": -0.61,
+   "periods": 16,
+   "n": 15045,
+   "controls": {
+    "sue_r": {
+     "coef_pct": -0.037,
+     "t": -0.1
+    },
+    "near_r": {
+     "coef_pct": 0.734,
+     "t": 1.24
+    }
+   }
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.497,
+     "t": 1.64,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.104,
+     "t": 0.46,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.114,
+     "t": -0.24,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.209,
+     "t": 0.71,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.092,
+     "t": -0.13,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.495,
+     "t": -0.61,
+     "periods": 16,
+     "n": 15045
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.179,
+     "t": 0.13,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.351,
+     "t": 0.15,
+     "periods": 15,
+     "n": 14182
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": -0.663,
+    "t": -0.52,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": -7.088,
+    "t": -1.78,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.449,
+    "t": -0.6,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": -0.778,
+    "t": -0.8,
+    "periods": 16,
+    "n": 12355
+   }
+  },
+  "descriptive": {},
+  "choices": [
+   "'Previous 252 sessions' counted back from d: sessions d-252 to d-1, so NEAR is at most 1",
+   "Split-adjusted closes without dividends; at least 200 of the 252 closes required"
+  ]
+ },
+ {
+  "id": "S4_PREV_REVERSAL",
+  "name": "Previous-quarter reaction reverses",
+  "sign": "negative",
+  "label": "y10",
+  "regressors": [
+   "prev_ear_r",
+   "sue_r"
+  ],
+  "coefficient": "prev_ear_r",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": 0.139,
+   "t": 0.91,
+   "periods": 60,
+   "n": 47529,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.227,
+     "t": 1.28
+    }
+   }
+  },
+  "confirm": {
+   "coef_pct": 0.111,
+   "t": 0.8,
+   "periods": 16,
+   "n": 14824,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.029,
+     "t": 0.12
+    }
+   }
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": -0.023,
+     "t": -0.23,
+     "periods": 60,
+     "n": 47529
+    },
+    "confirm": {
+     "coef_pct": 0.039,
+     "t": 0.67,
+     "periods": 16,
+     "n": 14824
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.139,
+     "t": 0.91,
+     "periods": 60,
+     "n": 47529
+    },
+    "confirm": {
+     "coef_pct": 0.111,
+     "t": 0.8,
+     "periods": 16,
+     "n": 14824
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.217,
+     "t": 0.9,
+     "periods": 60,
+     "n": 47529
+    },
+    "confirm": {
+     "coef_pct": 0.005,
+     "t": 0.03,
+     "periods": 16,
+     "n": 14819
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.265,
+     "t": 0.87,
+     "periods": 60,
+     "n": 47529
+    },
+    "confirm": {
+     "coef_pct": 0.868,
+     "t": 1.95,
+     "periods": 15,
+     "n": 13964
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": -0.321,
+    "t": -0.84,
+    "periods": 60,
+    "n": 3385
+   },
+   "confirm": {
+    "coef_pct": 0.459,
+    "t": 0.76,
+    "periods": 16,
+    "n": 1100
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.195,
+    "t": 1.31,
+    "periods": 60,
+    "n": 41332
+   },
+   "confirm": {
+    "coef_pct": -0.019,
+    "t": -0.12,
+    "periods": 16,
+    "n": 12174
+   }
+  },
+  "descriptive": {},
+  "choices": [
+   "Previous announcement = same firm's event for the quarter ending 60 to 120 days earlier; if that quarter is missing from the data the event is dropped, not matched to an older one",
+   "The previous event need not have been in the universe; its EAR uses its own beta"
+  ]
+ },
+ {
+  "id": "S5_CROWDED_DAY",
+  "name": "SUE x crowded announcement day",
+  "sign": "positive",
+  "label": "y20",
+  "regressors": [
+   "sue_x_n",
+   "sue_r",
+   "n_r"
+  ],
+  "coefficient": "sue_x_n",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": 0.13,
+   "t": 0.17,
+   "periods": 60,
+   "n": 48098,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.315,
+     "t": 0.9
+    },
+    "n_r": {
+     "coef_pct": -0.448,
+     "t": -1.39
+    }
+   }
+  },
+  "confirm": {
+   "coef_pct": 1.309,
+   "t": 1.77,
+   "periods": 16,
+   "n": 15045,
+   "controls": {
+    "sue_r": {
+     "coef_pct": 0.109,
+     "t": 0.21
+    },
+    "n_r": {
+     "coef_pct": 0.628,
+     "t": 1.75
+    }
+   }
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.452,
+     "t": 2.24,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.678,
+     "t": 1.34,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": 0.768,
+     "t": 2.43,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 1.093,
+     "t": 1.24,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": 0.13,
+     "t": 0.17,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 1.309,
+     "t": 1.77,
+     "periods": 16,
+     "n": 15045
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": -0.234,
+     "t": -0.3,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.014,
+     "t": -0.01,
+     "periods": 15,
+     "n": 14182
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": -1.821,
+    "t": -1.33,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": 2.316,
+    "t": 0.54,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": -0.299,
+    "t": -0.34,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": 0.989,
+    "t": 0.91,
+    "periods": 16,
+    "n": 12355
+   }
+  },
+  "descriptive": {},
+  "choices": [
+   "Count = all events.parquet rows on session t, members or not",
+   "NRANK follows the batch rule: percentile against universe announcements in the prior 91 calendar days, so it is weighted by event, not by session"
+  ]
+ },
+ {
+  "id": "S6_OVERNIGHT",
+  "name": "SUE, overnight minus intraday",
+  "sign": "positive",
+  "label": "s6_y5",
+  "regressors": [
+   "sue_r"
+  ],
+  "coefficient": "sue_r",
+  "hurdle": 2.9,
+  "primary": {
+   "coef_pct": 0.028,
+   "t": 0.35,
+   "periods": 60,
+   "n": 48098,
+   "controls": {}
+  },
+  "confirm": {
+   "coef_pct": 0.286,
+   "t": 1.86,
+   "periods": 16,
+   "n": 15050,
+   "controls": {}
+  },
+  "verdict": "FAIL",
+  "horizons": {
+   "5": {
+    "primary": {
+     "coef_pct": 0.028,
+     "t": 0.35,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.286,
+     "t": 1.86,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "10": {
+    "primary": {
+     "coef_pct": -0.286,
+     "t": -2.1,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.319,
+     "t": 0.82,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "20": {
+    "primary": {
+     "coef_pct": -0.424,
+     "t": -1.77,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.573,
+     "t": 0.74,
+     "periods": 16,
+     "n": 15044
+    }
+   },
+   "60": {
+    "primary": {
+     "coef_pct": 0.547,
+     "t": 0.83,
+     "periods": 60,
+     "n": 48096
+    },
+    "confirm": {
+     "coef_pct": -0.451,
+     "t": -0.67,
+     "periods": 15,
+     "n": 14182
+    }
+   }
+  },
+  "bot72": {
+   "min_events_per_quarter": 30,
+   "primary": {
+    "coef_pct": -0.758,
+    "t": -2.79,
+    "periods": 60,
+    "n": 3429
+   },
+   "confirm": {
+    "coef_pct": 0.283,
+    "t": 0.8,
+    "periods": 16,
+    "n": 1114
+   }
+  },
+  "ex_technology": {
+   "primary": {
+    "coef_pct": 0.001,
+    "t": 0.01,
+    "periods": 60,
+    "n": 41858
+   },
+   "confirm": {
+    "coef_pct": 0.127,
+    "t": 0.95,
+    "periods": 16,
+    "n": 12359
+   }
+  },
+  "descriptive": {
+   "overnight_leg": {
+    "primary": {
+     "coef_pct": 0.076,
+     "t": 1.1,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.167,
+     "t": 2.39,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "intraday_leg": {
+    "primary": {
+     "coef_pct": 0.035,
+     "t": 0.45,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": -0.132,
+     "t": -1.3,
+     "periods": 16,
+     "n": 15050
+    }
+   },
+   "sessions_d3_to_d6_only": {
+    "primary": {
+     "coef_pct": 0.003,
+     "t": 0.05,
+     "periods": 60,
+     "n": 48098
+    },
+    "confirm": {
+     "coef_pct": 0.254,
+     "t": 2.81,
+     "periods": 16,
+     "n": 15050
+    }
+   }
+  },
+  "choices": [
+   "Overnight of session s = close of s-1 to open of s, so the first one (close d+1 to open d+2) comes before the standard entry; the d+3 to d+6 version is reported beside it",
+   "SPY's overnight and intraday returns are subtracted one for one, with no beta",
+   "Dividends fall in the overnight leg; horizon H sums sessions d+2 to d+1+H"
+  ]
+ }
+]

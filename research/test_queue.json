@@ -1,0 +1,301 @@
+[
+  {
+    "id": "E01_SUE_BENCH",
+    "name": "Seasonal SUE, timing-safe entry (the benchmark every other event signal must beat)",
+    "hypothesis": "Higher SUE predicts higher beta-adjusted return after entry. Expected top-minus-bottom size in large caps is 0 to 0.8 pp over 20 days and 0 to 0.26 pp over 5 days, gross. Failing to find it is a plausible outcome.",
+    "expected_sign": "positive",
+    "formula": "d = announcement date, rolled to the next session if it is a non-trading day. SUE = (EPS_q - EPS_{q-4}) / stdev(previous 8 seasonal changes, min 4), as first reported. Score = percentile rank of SUE against announcements in the prior 91 calendar days. Entry = open of d+2, which is safe whether the print was before the open or after the close. Label y_H = stock return from open[d+2] to close[d+1+H] minus beta x SPY return over the same window; beta from days -250 to -30; do NOT subtract an estimated alpha. Primary H = 20; also report 5, 10 and 60. Repeat with a sector-ex-self benchmark.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 20,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "The careful replications disagree. One S&P 500 study finds +0.78 pp over days 1-20 and +0.26 pp over days 1-5. Another S&P 500 cut finds about zero (-0.01% beta-adjusted). A 2023-26 sample finds +2.0 pp over 60 days above $10B, but the skeptic's post-hoc cut shows most of the mega-cap spread disappears without Technology. Our longer history is the best available tie-breaker. Report ex-Technology and ex-semiconductor cuts.",
+    "sources": [
+      "https://github.com/leeyawnnn/earnings_surprise_analyzer",
+      "https://raw.githubusercontent.com/AhmadRehman1/PEAD-Event-Study/main/results_sp500_10y_ff/results_summary.md",
+      "https://github.com/guptagaurav-info/earnings-drift-out-of-sample",
+      "https://github.com/thiennhoangg1/pead-event-study"
+    ]
+  },
+  {
+    "id": "E02_SUE_EAR_AGREE",
+    "name": "SUE and announcement-return agreement",
+    "hypothesis": "When SUE and the announcement reaction are both extreme in the same direction, returns after entry continue in that direction by MORE than SUE alone predicts. The increment over E01 is the test, not the raw spread.",
+    "expected_sign": "positive",
+    "formula": "EAR = close[d+1]/close[d-1] - 1 minus beta x SPY over the same days. Rank SUE and EAR into quintiles on the prior 91 days of events. Score = +1 if both >= 4, -1 if both <= 2, else 0. Entry and label as E01. Primary H = 60, also 5, 10 and 20. Regress y on SUE rank, EAR rank and Score; the coefficient on Score is primary. Use events before 2023 only for the verdict.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 60,
+    "prior_strength": "weak",
+    "novelty": "replication",
+    "rationale": "The recomputed 2023-26 file gives +3.99 pp (t=2.67) above $10B for the strict 5/5 minus 1/1 version, but the gain over SUE alone is only +2.02 pp with t=1.85. The softer version falls to +0.25 pp (t=0.13) above $100B. The idea was selected on 2023-26 data, so that period cannot confirm it.",
+    "sources": [
+      "https://raw.githubusercontent.com/guptagaurav-info/earnings-drift-out-of-sample/main/reports/events.csv",
+      "https://github.com/guptagaurav-info/earnings-drift-out-of-sample",
+      "https://github.com/thiennhoangg1/pead-event-study"
+    ]
+  },
+  {
+    "id": "E03_LOTTERY_UNWIND",
+    "name": "Lottery-stock unwind after the print",
+    "hypothesis": "Stocks with lottery-like pre-print behaviour underperform in the 5 days after the announcement, whatever the sign of the news.",
+    "expected_sign": "negative",
+    "formula": "MAX5 = mean of the 5 highest daily returns over days d-26 to d-6. Score = percentile rank of MAX5 among all liquid stocks on day d-6. Entry and label as E01, H = 5. Control for 20-day realized volatility and 12-1 momentum. Run a second version with label starting at open[d+1] to see how much is lost by entering late.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 5,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "This is the academic result that best matches the bot's window: an 80 bp reversal of the lottery spread in the 5 days after earnings (JFE 2020, gross, whole market, read as abstract). Expect far less in 72 large caps. MAX is about 90% correlated with idiosyncratic volatility, so it must add value beyond realized volatility, which the model already has.",
+    "sources": [
+      "https://econpapers.repec.org/RePEc:eee:jfinec:v:138:y:2020:i:3:p:789-817",
+      "https://works.bepress.com/jared-egginton/7"
+    ]
+  },
+  {
+    "id": "E04_BIG_MISS",
+    "name": "Large-miss downside drift, tested as its own leg",
+    "hypothesis": "Bottom-quintile surprises keep underperforming over the next 5 days, and this leg is larger in size than the top-quintile leg.",
+    "expected_sign": "negative",
+    "formula": "Miss = 1 if SUE is in the bottom quintile of the prior 91 days of events, else 0. Beat = 1 if top quintile. Regress y_5 on Miss and Beat with the average event as the base. Primary test: coefficient on Miss < 0. Secondary: |Miss| > |Beat|. Report the S&P 100-like largest names separately. Entry and label as E01.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 5,
+    "prior_strength": "weak",
+    "novelty": "replication",
+    "rationale": "In 161,243 US events above $1B the miss leg is about -0.20% at 5 days relative to the average event, and the beat leg about +0.07%. That study used analyst consensus, so SUE is a substitute and this is a new test. Evidence against: in S&P 500/400 names from 2016 to 2026 the worst-surprise decile OUTPERFORMED over 20 days. The bot is 93% 'up', so it has barely sampled this leg.",
+    "sources": [
+      "https://raw.githubusercontent.com/ceta-research/backtests/main/earnings-surprise/results/earnings_surprise_NYSE_NASDAQ_AMEX.json",
+      "https://github.com/thiennhoangg1/pead-event-study",
+      "https://github.com/8W9aG/open-familyoffice/issues/3848"
+    ]
+  },
+  {
+    "id": "E05_SUE_HISTORY",
+    "name": "Multi-quarter SUE history",
+    "hypothesis": "A regularised combination of the last 12 SUE values predicts post-entry return better than the latest SUE alone.",
+    "expected_sign": "positive",
+    "formula": "Features: cross-sectional ranks of SUE_q ... SUE_{q-11}. Fit an elastic net on y_20, expanding window, refit yearly, with a 20-day embargo, on all liquid US stocks. Score = out-of-sample fitted value. Baselines to beat: SUE_q alone and a streak count of same-sign SUEs. Primary metric: rank IC of Score minus rank IC of SUE_q. Penalty chosen inside the training window only.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 20,
+    "prior_strength": "weak",
+    "novelty": "replication",
+    "rationale": "A 2025 Finance Research Letters paper reports that longer surprise histories improve prediction when the single latest surprise has weakened. The skeptic confirmed the method but not the Sharpe figures or the large-cap claim, and found no replication or net result. It is cheap to test and needs no new data.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S1544612325020057",
+      "https://econpapers.repec.org/article/eeefinlet/v_3a86_3ay_3a2025_3ai_3ape_3as1544612325020057.htm"
+    ]
+  },
+  {
+    "id": "E06_LATER_PEERS",
+    "name": "Confirmation by peers that report AFTER the firm",
+    "hypothesis": "When same-industry firms reporting after firm i react in the same direction as firm i did, firm i's drift continues in that direction.",
+    "expected_sign": "positive",
+    "formula": "For firm i, take same-industry firms j (ex-self, liquid, at least 2) whose announcement dates d_j fall in d_i+1 to d_i+5, so every EAR_j is complete by the close of d_i+6. PeerEAR = mean EAR_j. Score = sign(EAR_i) x PeerEAR / cross-sectional stdev of PeerEAR. Entry = open of d_i+7. Label = sign(EAR_i) x beta-adjusted return over the next 10 days. Control for the industry's own return over d_i+1 to d_i+6. Never use peers that reported on or before d_i.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 10,
+    "prior_strength": "weak",
+    "novelty": "combination",
+    "rationale": "Kovacs (2016) studies subsequent peers and finds an effect only in industries with positive information transfer; no magnitude was available. The skeptic flagged that using earlier peers is a different effect with the opposite sign that has since faded. This version matches the source. It is a hold-or-exit rule for open trades more than an entry signal.",
+    "sources": [
+      "https://ideas.repec.org/a/wly/coacre/v33y2016i4p1549-1575.html",
+      "https://econpapers.repec.org/RePEc:eee:jbfina:v:60:y:2015:i:c:p:153-167"
+    ]
+  },
+  {
+    "id": "E07_SECTOR_RELATIVE_SUE",
+    "name": "Within-sector SUE in the five named sectors",
+    "hypothesis": "SUE ranked inside its sector predicts 10-day sector-relative return in Industrials, Consumer Cyclical, Energy, Technology and Financials, and more strongly than in the other sectors.",
+    "expected_sign": "positive",
+    "formula": "SUE_sec = percentile rank of SUE among same-sector announcements in the prior 91 days, minus 0.5. C = 1 for the five named sectors, fixed now and never re-picked. Score = SUE_sec x C. Label = stock return minus equal-weight sector return excluding the stock, open[d+2] to close[d+11]. Primary: coefficient on Score in a regression that also includes SUE_sec. Mandatory cut: repeat without Technology.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 10,
+    "prior_strength": "weak",
+    "novelty": "replication",
+    "rationale": "One self-published point-in-time S&P 500 study (snippet) reports +2.2%/yr net when entered at the announcement, carried by these sectors. The reported deflated probability is 90%, below the usual 95% bar, and it is a single author counted once here. In a separate file, removing Technology cut the $50B+ 60-day spread from +2.6 pp to +1.1 pp.",
+    "sources": [
+      "https://quanterlab.com/research/post-earnings-drift-by-sector-walked-220-times-under-two-anchors-dead-at-the-for",
+      "https://github.com/guptagaurav-info/earnings-drift-out-of-sample"
+    ]
+  },
+  {
+    "id": "E08_UNEXPLAINED_VOLUME",
+    "name": "Unexplained announcement volume (main effect)",
+    "hypothesis": "Announcement volume beyond what the size of the price move explains predicts higher later returns, regardless of the sign of the news.",
+    "expected_sign": "positive",
+    "formula": "AVOL = log(mean volume over d and d+1) - log(mean volume over d-60 to d-6), minus the same quantity for the median liquid stock. Each quarter, on past events only, regress AVOL on max(EAR,0) and |min(EAR,0)|. Score = residual / regression stdev. Entry and label as E01, H = 20. Secondary, reported but not used for the verdict: interaction with sign(SUE).",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 20,
+    "prior_strength": "weak",
+    "novelty": "replication",
+    "rationale": "Garfinkel and Sokobin (2006, abstract) report returns strictly increasing in unexplained volume over a longer horizon. A modern 6,044-event study on 125 tickers finds nothing at 5, 10 or 20 days (corrected p > 0.33). Testing the main effect also tells us whether volume deserves a place in the new interaction N01.",
+    "sources": [
+      "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1475-679X.2006.00193.x",
+      "https://github.com/Noviath61/pead-project"
+    ]
+  },
+  {
+    "id": "N01_GAP_HELD_VOL_MOM",
+    "name": "NEW: gap that holds, on heavy volume, in the direction of residual momentum",
+    "hypothesis": "An earnings gap continues only when three things agree: the regular session extends the gap, turnover is unusually high, and prior sector-relative momentum points the same way. A gap failing all three shows no continuation or reverses.",
+    "expected_sign": "positive",
+    "formula": "Reaction session s = whichever of d and d+1 has the higher volume relative to its 60-day mean (known by the close of d+1). GAP = open[s]/close[s-1]-1; DAY = close[s]/open[s]-1; both minus SPY over the same segment. G = sign(GAP), set to 0 if |GAP| < 0.5 x 60-day stdev of daily returns. H1 = 1 if sign(DAY)=G. V1 = 1 if volume[s] / 60-day mean is above the median of events in the prior 91 days. M1 = 1 if sign(sector-relative return from d-252 to d-21) = G. Score = G x (H1+V1+M1-1.5). Entry = open[d+2]; label as E01, H = 10. Primary: Score coefficient after controlling for G, EAR rank, SUE rank and 12-1 momentum. No re-weighting of the three flags.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 10,
+    "prior_strength": "weak",
+    "novelty": "new",
+    "rationale": "Mechanism: heavy turnover marks news-driven trading, which continues in large caps at one month, while light-turnover moves reverse. A held gap means regular-session investors did not fade the overnight price. Momentum agreement suggests the news extends a known trend that investors price slowly. Counter-evidence is real: reaction size alone does not predict drift in large caps, and one paper finds overnight gains after bad news too, offset intraday.",
+    "sources": [
+      "https://alphaarchitect.com/2022/06/short-term-momentum/",
+      "https://github.com/leeyawnnn/earnings_surprise_analyzer",
+      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3293638",
+      "https://github.com/thiennhoangg1/pead-event-study"
+    ]
+  },
+  {
+    "id": "N02_GOOD_NEWS_NOT_LOTTERY",
+    "name": "NEW: veto good-news longs in lottery-like stocks",
+    "hypothesis": "Among positive reactions, low-MAX stocks outperform high-MAX stocks over the next 5 days, because the lottery unwind works against any under-reaction to good news.",
+    "expected_sign": "positive",
+    "formula": "Keep events with SUE > 0 and EAR > 0. MAX5 as in E03, measured over d-26 to d-6. Score = 1 if MAX5 is below the liquid-universe median, 0 if above. Entry and label as E01, H = 5. Primary: mean y_5 difference (Score 1 minus Score 0), controlling for beta, 20-day realized volatility and sector. Placebo: the same split on random non-earnings dates; the earnings-date difference must exceed the placebo difference.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 5,
+    "prior_strength": "weak",
+    "novelty": "new",
+    "rationale": "This targets the bot's actual behaviour, which is buying calls after good prints. Two papers describe speculative run-up before earnings unwinding within 5 days after: lottery stocks (-80 bp) and the top 1% of past winners (-1.86%, sample ending 2005). Neither tests this conditional split. The placebo separates an earnings effect from the ordinary low-MAX effect.",
+    "sources": [
+      "https://econpapers.repec.org/RePEc:eee:jfinec:v:138:y:2020:i:3:p:789-817",
+      "https://link.springer.com/article/10.1007/s11142-009-9104-9"
+    ]
+  },
+  {
+    "id": "N03_SUE_X_PERSISTENCE",
+    "name": "NEW: SUE scaled by the firm's own surprise persistence",
+    "hypothesis": "SUE predicts drift only for firms whose earnings changes are persistent. Where persistence is near zero there is nothing to under-react to.",
+    "expected_sign": "positive",
+    "formula": "For each firm, rho_i = lag-1 autocorrelation of seasonal EPS changes over the previous 16 quarters (min 12), ending at q-1. Shrink it: rho* = 0.5 x rho_i + 0.5 x sector mean rho, fixed weights. Score = (SUE rank - 0.5) x (rho* rank - 0.5). Entry and label as E01, H = 20. Primary: coefficient on Score controlling for SUE rank and rho* rank. Diagnostic to run first: average rho by calendar year.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 20,
+    "prior_strength": "weak",
+    "novelty": "new",
+    "rationale": "The classic explanation of PEAD is that investors under-weight the autocorrelation of earnings changes. One paper attributes the decline of PEAD to falling persistence of earnings news (seen only as title and cited description). If that is right, the remaining drift should sit in persistent firms. The multi-quarter SUE paper points the same way. Firm-level rho is noisy, hence the shrinkage.",
+    "sources": [
+      "https://business.columbia.edu/sites/default/files-efs/imce-uploads/CEASA/Events%20Page/PEAD_Declined_over_time.pdf",
+      "https://www.sciencedirect.com/science/article/abs/pii/S1544612325020057"
+    ]
+  },
+  {
+    "id": "N04_REACTION_STREAK",
+    "name": "NEW: current reaction confirmed by the previous three announcement reactions",
+    "hypothesis": "A reaction in the same direction as the sum of the prior three announcement returns continues. A reaction against that history does not.",
+    "expected_sign": "positive",
+    "formula": "PAST3 = sum of EAR over the previous three announcements, each divided by the stock's 60-day daily stdev before that print. NOW = current EAR scaled the same way. Score = sign(NOW) x PAST3, winsorised at 1%/99%. Label = sign(NOW) x y_20 with E01 entry. Primary: coefficient on Score, controlling for |NOW|, SUE rank and 12-1 momentum computed with all announcement windows removed.",
+    "event_or_cross_section": "earnings_event",
+    "holding_days": 20,
+    "prior_strength": "weak",
+    "novelty": "new",
+    "rationale": "This tests a live contradiction. A 2025 large-cap study finds announcement returns summed over 12 months predict higher returns, while Milian (2015) finds high prior announcement returns are followed by LOWER returns at the next print in optionable stocks. Averaging several prints should cut single-print noise. A negative result would support the overreaction view and argue against following streaks.",
+    "sources": [
+      "https://www.tandfonline.com/doi/full/10.1080/0015198X.2025.2562790",
+      "https://econpapers.repec.org/RePEc:bla:joares:v:53:y:2015:i:1:p:175-220"
+    ]
+  },
+  {
+    "id": "D01_EAR12",
+    "name": "12-month announcement-return momentum",
+    "hypothesis": "The sum of abnormal returns around the last four announcements predicts higher returns over the next month in large caps, beyond ordinary momentum.",
+    "expected_sign": "positive",
+    "formula": "EAR12 = sum of (stock return - sector-ex-self return) over days within +/-2 sessions of every announcement in the past 252 sessions, using only completed windows. MOM_ex = 12-1 return with those windows removed. Universe = top 1,000 US stocks by trailing dollar volume, point in time. Score = percentile rank of EAR12, evaluated every 21 sessions. Label = 21-day sector-relative return. Primary: coefficient on Score controlling for MOM_ex rank.",
+    "event_or_cross_section": "daily_cross_section",
+    "holding_days": 21,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "Gerard and Jehl (Financial Analysts Journal 2025) report that the announcement component of momentum predicts returns in large-cap segments of the US, Europe and Japan, with 36% lower turnover than standard momentum. The exact US alpha was not confirmed, and the authors work for an asset manager. It uses four prints where the bot uses one.",
+    "sources": [
+      "https://www.tandfonline.com/doi/full/10.1080/0015198X.2025.2562790",
+      "https://rpc.cfainstitute.org/research/financial-analysts-journal/2025/many-facets-of-stock-momentum",
+      "https://alphaarchitect.com/stock-specific-momentum/"
+    ]
+  },
+  {
+    "id": "D02_TURNOVER_MOM",
+    "name": "Turnover-conditioned one-month return",
+    "hypothesis": "Last month's return continues when turnover was high and reverses when it was low, so the interaction is positive.",
+    "expected_sign": "positive",
+    "formula": "R21 = sector-relative return over the last 21 sessions. TO = mean of volume / shares outstanding over the same sessions, with volume and shares on the same split basis. Score = z(R21) x z(TO), z-scores cross-sectional and clipped at +/-3, top 1,000 stocks by dollar volume. Label = next 21-day sector-relative return. Primary: coefficient on Score with both main effects included. Verdict sample: 2019 onward, after the paper's data ends.",
+    "event_or_cross_section": "daily_cross_section",
+    "holding_days": 21,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "One of the better-supported large-cap signals in the sweeps: +0.62%/month (t=3.01) in large caps from 1963 to 2018, with the authors stating it survives trading costs. No post-2018 test was found, so 2019-2026 is a real out-of-sample check that we can run today.",
+    "sources": [
+      "https://alphaarchitect.com/2022/06/short-term-momentum/",
+      "https://econpapers.repec.org/RePEc:oup:rfinst:v:35:y:2022:i:3:p:1480-1526."
+    ]
+  },
+  {
+    "id": "D03_RESIDUAL_MOM",
+    "name": "Residual momentum as a replacement for raw 12-1 and 6-1",
+    "hypothesis": "Momentum measured on market- and sector-hedged residuals predicts next-month sector-relative return at least as well as raw 12-1, with smaller crashes.",
+    "expected_sign": "positive",
+    "formula": "Each month, regress the stock's last 36 monthly excess returns on the market excess return and its sector-ex-self excess return. Score = sum of residuals over months t-12 to t-2 divided by their stdev, percentile ranked. Label = next 21-day sector-relative return, top 1,000 stocks by dollar volume. Primary: rank IC > 0. Secondary: IC and worst-month loss compared with raw 12-1. If it wins, swap it in; do not add it alongside.",
+    "event_or_cross_section": "daily_cross_section",
+    "holding_days": 21,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "Published work reports about twice the risk-adjusted profit of raw momentum, including in the top 10% by market cap, but the evidence is before 2010 and gross. Critics argue part of it is factor momentum. This fixes a known weakness of the current model, which has no sector-relative feature. It is not presented as a new edge.",
+    "sources": [
+      "https://econpapers.repec.org/RePEc:eee:empfin:v:18:y:2011:i:3:p:506-521",
+      "https://quantpedia.com/strategies/residual-momentum-factor",
+      "https://www.aeaweb.org/conference/2023/program/paper/8Ah8THYY"
+    ]
+  },
+  {
+    "id": "D04_SHORT_TERM_COMPOSITE",
+    "name": "Four-part short-term composite with turnover control",
+    "hypothesis": "An equal-weight composite of industry-relative reversal, industry momentum, same-month seasonality and low idiosyncratic volatility predicts next-month return in large caps.",
+    "expected_sign": "positive",
+    "formula": "Monthly z-scores, clipped at +/-3: (a) -(21-day stock return - sector-ex-self return); (b) 21-day sector return; (c) stock's mean sector-relative return in the same calendar month over the prior 5-10 years; (d) -stdev of 21 daily residuals versus market and sector. Score = simple average, no fitting. Label = next 21-day return minus universe mean, top 1,000 stocks. Also simulate the source's rule: buy the top 10%, hold until a stock leaves the top 50%, charged at 5, 10 and 25 bp per trade. Verdict sample: 2022 onward.",
+    "event_or_cross_section": "daily_cross_section",
+    "holding_days": 21,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "Blitz et al. report net six-factor alpha above 6%/yr at 25 bp per trade for their five-signal composite in global large and mid caps, with data ending December 2021. We lack the fifth input, analyst revisions, so expect less. The authors' firm sells such strategies. In the bot it would be used to time or skip entries.",
+    "sources": [
+      "https://robeco.com/en-us/insights/2022/05/beyond-fama-french-alpha-from-short-term-signals",
+      "https://rpc.cfainstitute.org/research/financial-analysts-journal/2023/beyond-fama-french-factors-alpha-from-short-term-signals",
+      "https://alphaarchitect.com/2023/09/alpha-from-short-term-signals-may-survive-market-frictions/"
+    ]
+  },
+  {
+    "id": "M01_VOL_SCALED_EXPOSURE",
+    "name": "Volatility-scaled exposure for a mostly-long book",
+    "hypothesis": "Scaling long exposure down when recent volatility is high improves the Sharpe ratio and cuts the worst drawdown versus constant exposure. This is a risk rule and makes no claim to stock-picking skill.",
+    "expected_sign": "positive",
+    "formula": "sigma_t = annualised EWMA stdev of SPY daily returns, half-life 20 days, lagged one day. w_t = min(1.5, 10% / sigma_t). Scaled return = w_t x (SPY return - T-bill return). Primary metric: Sharpe(scaled) - Sharpe(constant exposure rescaled to equal volatility), block bootstrap by month. Secondary: maximum drawdown and worst 5-day loss. Then apply the same w_t to simulated bot trades.",
+    "event_or_cross_section": "market_timing",
+    "holding_days": 1,
+    "prior_strength": "moderate",
+    "novelty": "replication",
+    "rationale": "Man Group authors report US equity Sharpe rising from 0.40 to 0.48-0.51 with scaling. A test of 103 equity strategies finds real-time volatility-managed versions generally do not beat unmanaged ones. The bot is 93% long, so index risk is likely most of its risk. Adopt it for drawdown control if the drawdown result holds, even if the Sharpe gain does not.",
+    "sources": [
+      "https://alphaarchitect.com/2019/05/volatility-targeting-improves-risk-adjusted-returns/",
+      "https://www.lehigh.edu/~xuy219/research/COWY.pdf"
+    ]
+  },
+  {
+    "id": "O01_POST_PRINT_IV_RICHNESS",
+    "name": "Post-print implied volatility versus the stock's own post-print history",
+    "hypothesis": "The richer the ATM implied volatility at entry relative to the same stock's usual post-earnings volatility, the worse the delta-adjusted return of a long call over the next 5 days.",
+    "expected_sign": "negative",
+    "formula": "HV_post = median over the last 8-12 prints of annualised realized volatility on days d+2 to d+6. Score = ln(ATM IV on entry day / HV_post). Entry snapshot = first available from d+1 to d+5. Exit value = Black-Scholes price of the same strike and expiry at the 5th later session using that day's ATM IV. Label = (exit value - entry mid - entry delta x change in stock price) / entry mid. Report at mid, half spread and full spread. Also report mean IV change after entry, and whether it varies with |EAR| / 20-day volatility.",
+    "event_or_cross_section": "options_snapshot",
+    "holding_days": 5,
+    "prior_strength": "weak",
+    "novelty": "combination",
+    "rationale": "Two inputs are combined. A paper finds option traders overestimate volatility after recent earnings, more so after big surprises (abstract, no magnitude). An ACL 2025 paper finds a stock's own past post-earnings volatility beats transcript models at forecasting it. Our snapshots cover only about two earnings seasons, so treat this as a pilot: report the estimate and interval, and make no pass or fail call yet.",
+    "sources": [
+      "https://ideas.repec.org/a/eee/empfin/v40y2017icp220-235.html",
+      "https://pure.psu.edu/en/publications/earnings-announcements-and-option-returns/",
+      "https://aclanthology.org/2025.findings-acl.946",
+      "https://github.com/erictao947/earnings-vol-study"
+    ]
+  }
+]

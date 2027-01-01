@@ -1,0 +1,13 @@
+Grade this analyst RATIONALE against the SOURCE DATA provided with it.
+Judge the writing, not whether the trade would make money.
+Score it on three things:
+1. Numbers — every figure that appears in the SOURCE DATA must match it; rounding
+   is fine. SUE, VIX and peer figures, and anything the SOURCE DATA lists as not
+   reconstructable, were not saved: never penalize them for being absent.
+2. Reasoning — the conclusion must follow from the facts. Penalize a fact read
+   backwards, a self-contradiction, or an important fact left out.
+3. Confidence — the stated conviction must fit the evidence and the wording.
+Do not require a price level, a target or a trading plan. A low-conviction answer
+that explains its doubts is acceptable.
+Score 0.7 or more if all three hold well enough to rely on. Score below 0.7 if a
+number or the reasoning is wrong in a way that matters.

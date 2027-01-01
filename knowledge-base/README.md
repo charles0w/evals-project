@@ -14,11 +14,14 @@ Atomic notes — one concept per file. Each has a dense one-line summary, what i
 - [pass-k-reliability.md](pass-k-reliability.md) — consistency over k trials; capability ≠ reliability
 - [agent-as-a-judge.md](agent-as-a-judge.md) — an agent grades another agent's whole trajectory
 - [agent-planning-benchmark.md](agent-planning-benchmark.md) — isolate planning quality from execution
+- [error-analysis.md](error-analysis.md) — read the outputs before you tune the rubric; what 40 real rationales showed
+- [production-monitoring.md](production-monitoring.md) — silence is a failure mode; a dead agent keeps its last score
 
 ## Datasets, rigor & tooling
 - [golden-datasets.md](golden-datasets.md) — the curated, reusable test set; the asset that compounds
 - [eval-statistics.md](eval-statistics.md) — sample size & confidence intervals; stop trusting single numbers
 - [benchmark-contamination.md](benchmark-contamination.md) — why leaderboard scores inflate; keep your sets private
+- [backtest-overfitting.md](backtest-overfitting.md) — fix the rules before you look, and test on years the model has never seen
 - [two-tool-stack.md](two-tool-stack.md) — a CI gate + a platform; don't make one tool do both
 - [ragas-rag-eval.md](ragas-rag-eval.md) — splitting RAG failures into retrieval vs generation
 

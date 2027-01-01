@@ -1,0 +1,38 @@
+{
+  "events": 48098,
+  "quarters": 60,
+  "shuffled_labels": {
+    "t_mean": -0.03,
+    "t_sd": 1.05,
+    "share_abs_t_over_2.8": 0.0
+  },
+  "planted_0.50pct_recovered": 0.49,
+  "20_sessions_ending_2_before_print": [
+    1.35,
+    6.07
+  ],
+  "announcement_reaction": [
+    2.25,
+    15.29
+  ],
+  "5_sessions_after_entry": [
+    0.06,
+    0.72
+  ],
+  "20_sessions_after_entry": [
+    0.29,
+    0.82
+  ],
+  "60_sessions_after_entry": [
+    0.56,
+    1.12
+  ],
+  "placebo_random_later_dates": {
+    "mean_pct": 0.15,
+    "mean_t": 0.9,
+    "range_pct": [
+      0.05,
+      0.33
+    ]
+  }
+}
