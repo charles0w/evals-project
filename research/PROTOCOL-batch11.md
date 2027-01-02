@@ -54,6 +54,7 @@ Ten ideas were proposed by three scouts. A skeptic dropped seven. The reasons ar
 - **Series B, TLT:** buy at the open of T-4, sell at the close of T, every month. Window return as in X1, minus 0.04%, minus the cash of sessions T-3 to T.
 - **Month return** of each series: its total return from the last close of the month before to the close of T, minus the cash of all sessions of the month.
 - **Judged number:** regress the window return on the month return, one pair a month. The intercept is what the last five sessions earn beyond holding the same bond all month.
+  *Note on the wording, added after the run: this is what is left after taking out how the bond moved that month. It is not the five sessions minus the month.*
 - **Periods:** A PRIMARY from February 1990 (395 months). B PRIMARY from August 2002 (245). CONFIRM (47). Years the paper did not use: January 2019 to November 2026 (95).
 
 **PASS** needs all of these:

@@ -10,7 +10,7 @@ Eleven batches of tests, December 2026 and January 2027. The question: is there 
 |---|---|---|---|
 | **Companies that announce a share buyback**, next 60 sessions, stocks ranked 1,001 to 3,000 | +0.80% a month against similar stocks (t = 4.2) | +0.53% (t = 1.9) | About half of it goes: 2008-2012 was unusually good on few stocks, and companies that no longer trade are missing. Since 2023 a small account that bought them would most likely have trailed SPY |
 | **Buying SPY after a two-day dip** in a rising market | +0.31% a month (t = 3.4) | +0.20% (t = 1.2) | Most of it was earned before the rule was published in 2008. Nine trades a year |
-| **Long Treasury bonds (TLT) in the last five sessions of each month** | +0.27% a month beyond holding it all month (t = 3.0) | +0.26% (t = 1.2) | Already published, so this is a known result repeated. TLT alone since 2019 is not proof (t = 1.7). About $250 to $380 a year on $10,000 |
+| **Long Treasury bonds (TLT) in the last five sessions of each month** | +0.27% a month after taking out the bond's own move that month (t = 3.0) | +0.26% (t = 1.2) | Already published, so this is a known result repeated. TLT alone since 2019 is not proof (t = 1.7). About $250 to $380 a year on $10,000 |
 
 - **The bot's own model has no skill we could find outside the years it was trained on.** On companies it had never seen, its favorites lost to its least favorites in 2008-2022 (t = -1.7) and won in 2023-2026 (t = 2.4), which is when it was trained.
 - **The bot's core idea does not pay for its costs.** In large companies we could not find it. In smaller ones there is a hint until 2022 (t = 2.1). Since 2023 it cannot be told from zero, and in smaller companies costs are larger than what is left.
@@ -256,7 +256,7 @@ Two people computed it separately. All verdicts agree, and no result differs by 
 
 ## Batch 10: should the bot buy only cheap options?
 
-An option is cheap here when the market expects less movement than the stock has really shown over the past year. The bot pays the spread anyway, so picking the cheaper options would cost nothing extra. We bought a call and a put of each stock on real prices since February 2024 and hedged the stock's moves, so only the price of the option counts. [Rules](PROTOCOL-batch10.md), fixed before one price was seen, with three stricter ones added while building. It ran once, on January 2, 2027. [Totals](results/batch10.json).
+An option is cheap here when the market expects less movement than the stock has really shown over the past year. The bot pays the spread anyway, so picking the cheaper options would cost nothing extra. We bought a call and a put of each stock on real prices since February 2024 and hedged the stock's moves, so only the price of the option counts. [Rules](PROTOCOL-batch10.md), fixed before one price was seen. Three more were added while building, also before any price was seen: two make a yes harder, and one lets a question be asked again if there was too little data. It ran once, on January 2, 2027. [Totals](results/batch10.json).
 
 | | Question | Result | t | Needed | |
 |---|---|---|---|---|---|
@@ -265,9 +265,9 @@ An option is cheap here when the market expects less movement than the stock has
 
 **Nothing changes in the bot.**
 
-- **W1 stays open, and it does not look promising.** Only 27% of the 22,702 pairs had at least 10 trades a day in both options on all the days we need. Within the bot's own 72 stocks, where trading is busier and 101 weeks count, the cheaper half earned 0.04% a week more than the dearer half, give or take 1%. That line was one condition of the test and not the test. W1 may be asked again with the same rules when 50 weeks count, in the second half of 2027. Even then it would only notice a difference of about 2.6% a week.
+- **W1 stays open, and it does not look promising.** Only 27% of the 22,702 pairs could be used. 65% had fewer than 10 trades in one of the two options on a day we need, and 7% had an ex-dividend day. Within the bot's own 72 stocks, where trading is busier and 101 weeks count, the cheaper half earned 0.04% a week more than the dearer half, give or take 1%. That line was one condition of the test and not the test. W1 may be asked again with the same rules when 50 weeks count, in the second half of 2027. Even then it would only notice a difference of about 2.6% a week.
 - **W2 leans the expected way and is too weak to use.** It was below zero in 13 of 21 months. It will not be asked of this data again.
-- **Owning options costs money.** All pairs together lost 2.3% of their price a week (t = -2.3), before any spread, and pairs on SPY lost 1.9% (t = -1.9). Part of the first number is an error we knew about: pairs that stop trading after a big move are left out, and those are often winners. With a model price for them the loss is 1.9% (t = -3.5). This was reported for information and was not a test. It fits what others find: on average, option buyers pay for insurance.
+- **Owning options probably cost money in these years.** All pairs together lost 2.3% of their price a week (t = -2.3), before any spread, and pairs on SPY lost 1.9% (t = -1.9). Part of the first number is an error we knew about: pairs that stop trading after a big move are left out, and those are often winners. With a model price for them the loss is 1.9% (t = -3.5). This was reported for information and was not a test. It fits what others find: on average, option buyers pay for insurance.
 
 Two people wrote the program separately and agreed on every observation of W1 in fake markets. Two more tried to fool it.
 
@@ -281,16 +281,16 @@ Some large investors must buy or sell on fixed dates, whatever the price. Three 
 | **X2** | **Long Treasury bonds in the last five sessions of the month** | **+0.19** | **4.6** | **+0.20** | **1.7** | **+0.26** | **3.3** | **PASS** |
 | X3 | SPY into the morning of the monthly option expiry, out that day | +0.17 | 2.4 | -0.05 | -0.3 | -0.03 | -0.3 | FAIL |
 
-The X2 row is a 10-year Treasury note worked out from yields since 1990. The fund one can buy, TLT, had to hold as well: +0.27 to 2022 (t = 3.0) and +0.26 since (t = 1.2), after costs. All X2 numbers are what the last five sessions earn beyond holding the same bond all month.
+The X2 row is a 10-year Treasury note worked out from yields since 1990. The fund one can buy, TLT, had to hold as well: +0.27 to 2022 (t = 3.0) and +0.26 since (t = 1.2), after costs. All X2 numbers are what the last five sessions earn after taking out how the bond moved that month. They are not a lead over holding the bond all month: to 2022, TLT earned 0.31% above cash in the five sessions and 0.33% in the whole month. So the five days earned about as much as the month.
 
-**X2 is the cleanest pass so far.** Bond indexes change at month end, and funds that follow them have to buy longer bonds. It held in the years after the paper's data. It works in years of rising and of falling yields, and it does not hang on one year, one dividend or a few months. Of 10,000 sets of random dates, none did as well for the note and 7 did for TLT.
+**X2 is the cleanest pass so far.** Bond indexes change at month end, and funds that follow them have to buy longer bonds. It held in the years after the paper's data. It works in years of rising and of falling yields, and to 2022 it does not hang on one year, one dividend or a few months. Of 10,000 sets of random dates, none did as well for the note and 7 did for TLT.
 
 **What speaks against it:**
 
 - **It is not our discovery.** The pattern was published, and blogs have run it on TLT. This is a known result, repeated on our data.
-- **The fund is less sure than the note.** TLT alone since 2019 has a t of 1.7.
-- **It needs the closing price of the last session.** Sold at that day's open instead, TLT would have missed its mark (t = 1.8). Afterwards it tends to fall.
-- **It is small.** About $250 to $380 a year on $10,000 that is in use five days a month, after costs and above Treasury bills. The worst month lost 5.1%. Paper trading would need about 8 to 18 years to prove it, so a paper test can only check fills and costs.
+- **The fund is less sure than the note.** TLT alone since 2019 has a t of 1.7. Without its four best months, its result for 2023-2026 is about zero.
+- **To 2022 it needed the closing price of the last session.** Sold at that day's open instead, TLT would have missed its mark (t = 1.8). Since 2023 the last session has lost money on average (-0.14%, t = -1.6). Afterwards TLT tends to fall.
+- **It is small.** About $250 to $380 a year on $10,000 that is in use five days a month, after costs and above Treasury bills. The worst month lost 5.1%. Paper trading would need about 8 to 18 years for an even chance of t = 2, which is only a hint, and 17 to 41 years for t = 3. So a paper test can only check fills and costs.
 
 **X1** worked until 2022 and has been about zero since. Without its best single month, 2023-2026 is below zero. It is written down for later and not followed. **X3** works in the years its authors used (t = 3.1) and not in the others.
 

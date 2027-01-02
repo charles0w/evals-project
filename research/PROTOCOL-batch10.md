@@ -60,6 +60,8 @@ Reported for information: the average result over all stocks (are options dear a
 
 The measurement and the pass marks above are unchanged. Three rules are added. Each can only make a yes harder. The notes after them say what was found before the run.
 
+*Correction, written after the run: rule 2 does not make a yes harder. It allows a second try after "no answer".*
+
 **Three added rules**
 
 1. **Least amount of data.** W1 needs 50 weeks and W2 needs 12 months. With fewer, the result is "no answer", whatever the t.
