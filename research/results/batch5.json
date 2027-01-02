@@ -1,0 +1,164 @@
+{
+ "note": "Output of ai-trading-bot's real-options job, run once on January 2, 2027. Totals only: Alpaca's prices may not be republished.",
+ "trades": {
+  "listed": 5134,
+  "used": 4383,
+  "used_bot72": 431,
+  "used_one_session_later": 4318,
+  "left_out": {
+   "no contract": 720,
+   "split": 20,
+   "no stock price": 11
+  },
+  "left_out_bot72": {
+   "split": 4,
+   "no contract": 1
+  },
+  "never_sold_so_exercised": {
+   "S0": 21,
+   "S1": 19
+  },
+  "stock_moved_differently_in_batch_4": 0
+ },
+ "question_1": {
+  "all": {
+   "mean_pct": 0.023,
+   "t": 0.579,
+   "quarters": 12,
+   "trades": 4383
+  },
+  "bot72": {
+   "mean_pct": 0.142,
+   "t": 1.002,
+   "quarters": 11,
+   "trades": 423
+  },
+  "one_session_later": {
+   "mean_pct": 0.0048,
+   "t": 0.1056,
+   "quarters": 12,
+   "trades": 4318
+  },
+  "at_least_10_trades": {
+   "mean_pct": 0.0988,
+   "t": 1.4428,
+   "quarters": 12,
+   "trades": 1233
+  },
+  "exit_at_vwap": {
+   "mean_pct": 0.0431,
+   "t": 1.0132,
+   "quarters": 12,
+   "trades": 4383
+  },
+  "mean_pct_without_each_quarter": {
+   "2024Q1": 0.022,
+   "2024Q2": 0.0253,
+   "2024Q3": 0.0248,
+   "2024Q4": 0.0446,
+   "2025Q1": 0.0324,
+   "2025Q2": 0.0111,
+   "2025Q3": 0.0278,
+   "2025Q4": 0.0371,
+   "2026Q1": 0.0186,
+   "2026Q2": -0.004,
+   "2026Q3": 0.0198,
+   "2026Q4": 0.0168
+  },
+  "on_premium": {
+   "mean_pct": 1.0719,
+   "t": 0.8277,
+   "quarters": 12,
+   "trades": 4383
+  },
+  "batch_4_on_these_trades": {
+   "mean_pct": 0.1636,
+   "t": 2.8903,
+   "quarters": 12,
+   "trades": 4383
+  },
+  "both_sold_one_session_after_the_signal": {
+   "mean_pct": 0.0371,
+   "t": 1.0003,
+   "quarters": 12,
+   "trades": 4383
+  },
+  "conditions": {
+   "t is at least 3.1": false,
+   "positive on the bot's 72 names": true,
+   "positive without any one quarter": false,
+   "positive when bought one session later": true,
+   "positive on options with at least 10 trades a day": true,
+   "positive when sold at the session's average price": true
+  },
+  "answer": "leave the bot alone"
+ },
+ "question_2": {
+  "all": {
+   "S0": {
+    "of_stock": {
+     "mean_pct": -0.0153,
+     "t": -0.1595,
+     "quarters": 12,
+     "trades": 4383
+    },
+    "of_premium": {
+     "mean_pct": 0.7143,
+     "t": 0.2451,
+     "quarters": 12,
+     "trades": 4383
+    }
+   },
+   "S1": {
+    "of_stock": {
+     "mean_pct": 0.0077,
+     "t": 0.0851,
+     "quarters": 12,
+     "trades": 4383
+    },
+    "of_premium": {
+     "mean_pct": 1.7862,
+     "t": 0.551,
+     "quarters": 12,
+     "trades": 4383
+    }
+   }
+  },
+  "bot72": {
+   "S0": {
+    "of_stock": {
+     "mean_pct": 0.0692,
+     "t": 0.5448,
+     "quarters": 11,
+     "trades": 423
+    },
+    "of_premium": {
+     "mean_pct": 1.1495,
+     "t": 0.3042,
+     "quarters": 11,
+     "trades": 423
+    }
+   },
+   "S1": {
+    "of_stock": {
+     "mean_pct": 0.2112,
+     "t": 1.4128,
+     "quarters": 11,
+     "trades": 423
+    },
+    "of_premium": {
+     "mean_pct": 5.2604,
+     "t": 1.1601,
+     "quarters": 11,
+     "trades": 423
+    }
+   }
+  },
+  "no_contract_pct": 14.079,
+  "real_entry_price_over_batch_4_price": {
+   "25%": 0.7838,
+   "50%": 1.003,
+   "75%": 1.2549
+  }
+ }
+}

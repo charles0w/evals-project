@@ -36,17 +36,17 @@ Not urgent: label the 40 rationales in `harness/label_sheet.html`, and edit `wri
 
 | | Question | Answer |
 |---|---|---|
-| Batch 4, 5 | Should the bot sell its options differently? | No. Real option prices still to be tried (PR #4) |
+| Batch 4, 5 | Should the bot sell its options differently? | No. Real option prices said the same on January 2 ([batch 5](research/README.md#batch-5-the-same-question-on-real-option-prices)) |
 | Batch 6 | Insider trades, company filings, earnings calls, accounts, and a model with everything in it | Nothing passed. Five weak leads |
 | Batch 7 | The same ideas in the next 2,000 stocks | Buybacks hold. The five leads do not come back |
 | Batch 8 | Six popular rules: trend, momentum, risk parity, dips, overnight | One passed: the two-day dip |
 | Batch 9 | Do dips bounce in single stocks? | Until 2022, and too little to pay for trading |
 
-Every batch had its rules committed before its results. Every new test was computed twice by people who did not see each other's numbers, and what looked good was attacked before I wrote it down. Most of the old tests that ran again in batch 6 ran once. Batch 5 has not run yet: it is the job in PR #4.
+Every batch had its rules committed before its results. Every new test was computed twice by people who did not see each other's numbers, and what looked good was attacked before I wrote it down. Most of the old tests that ran again in batch 6 ran once. Batch 5 ran on January 2, after you merged PR #4.
 
 **I also had to correct myself.** A quarter of the earnings dates I used before 2023 were wrong, mostly a week late (I had said 9%). The earnings tests, the check of the bot's model and the exit study ran again on the right dates. Six of the 27 first signals did not. The wrong dates had hidden some effects and invented no winner.
 
-**From earlier in the night:** last season's calls were 1.12% behind the same bet on SPY, over 33 reports, give or take at least 1.46%. Expect the paper account to lose 2% to 5% of the money paid per trade, on average. It tests the machinery. It cannot prove the model.
+**From earlier in the night:** last season's calls were 1.12% behind the same bet on SPY, over 33 reports, give or take at least 1.46%. On modelled prices the paper account should lose 2% to 5% of the money paid per trade. On real option prices since 2024 the same trades roughly broke even. Either way it tests the machinery. It cannot prove the model.
 
 ## Changed in ai-trading-bot (PR #3, merged at 4:09 am when you asked)
 
