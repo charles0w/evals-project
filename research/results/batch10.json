@@ -1,0 +1,196 @@
+{
+ "note": "Output of ai-trading-bot's cheap-options job, run once on January 2, 2027 (run 53258474842). Totals only: Alpaca's prices may not be republished. null = too few weeks for a number.",
+ "observations": {
+  "listed": 22702,
+  "used": 6233,
+  "left_out": {
+   "no strike with enough trades": 9381,
+   "too few trades later": 5445,
+   "ex-dividend day": 1601,
+   "no stock price": 21,
+   "split": 19,
+   "forward price too far off": 2
+  },
+  "used_one_session_later": 6082,
+  "left_out_one_session_later": {
+   "no strike with enough trades": 9378,
+   "too few trades later": 5600,
+   "ex-dividend day": 1596,
+   "split": 22,
+   "no stock price": 22,
+   "forward price too far off": 2
+  },
+  "used_over_weekends": 6580,
+  "left_out_over_weekends": {
+   "no strike with enough trades": 9299,
+   "too few trades later": 4815,
+   "market closed on Thursday": 1098,
+   "ex-dividend day": 872,
+   "no stock price": 21,
+   "split": 15,
+   "forward price too far off": 2
+  },
+  "used_bot72": 3380,
+  "left_out_bot72": {
+   "too few trades later": 1198,
+   "no strike with enough trades": 423,
+   "ex-dividend day": 379,
+   "split": 8,
+   "forward price too far off": 1
+  },
+  "weeks_listed": 144,
+  "median_in_a_used_week": 67.0,
+  "stock_moved_differently_in_our_panel": 0
+ },
+ "W1": {
+  "all": {
+   "mean_pct": -0.1698,
+   "t": -0.2247,
+   "number": 41
+  },
+  "first_half": {
+   "mean_pct": -0.6573,
+   "t": -0.7047,
+   "number": 20
+  },
+  "second_half": {
+   "mean_pct": 0.2945,
+   "t": 0.2471,
+   "number": 21
+  },
+  "without_the_3_best_weeks": {
+   "mean_pct": -0.9803,
+   "t": -1.5994,
+   "number": 38
+  },
+  "without_the_crash_weeks": {
+   "mean_pct": -0.0135,
+   "t": -0.0178,
+   "number": 40
+  },
+  "one_session_later": {
+   "mean_pct": 0.2921,
+   "t": 0.4201,
+   "number": 39
+  },
+  "bot72_halves": {
+   "mean_pct": 0.0363,
+   "t": 0.0763,
+   "number": 101
+  },
+  "conditions": {
+   "t is at least 3.0": false,
+   "above zero in the first half of the weeks": false,
+   "above zero in the second half of the weeks": true,
+   "t is at least 2 without the three best weeks": false,
+   "above zero without the two crashes": false,
+   "above zero when bought and sold one session later": true,
+   "above zero within the bot's 72 stocks": true
+  },
+  "enough_weeks": false,
+  "passes": false
+ },
+ "W1_checks": {
+  "with a model price when the exit was quiet": {
+   "mean_pct": -0.1604,
+   "t": -0.4181,
+   "number": 80,
+   "holds": false
+  },
+  "with the implied volatility of another strike": {
+   "mean_pct": null,
+   "t": null,
+   "number": 0,
+   "holds": false
+  },
+  "with the cheapness of the week before": {
+   "mean_pct": 2.4132,
+   "t": 1.2523,
+   "number": 10,
+   "holds": false
+  },
+  "all_hold": false
+ },
+ "W2": {
+  "all": {
+   "mean_pct": -1.7316,
+   "t": -1.8406,
+   "number": 21
+  },
+  "expiry_weekends": {
+   "mean_pct": -2.0648,
+   "t": -2.3402,
+   "number": 21
+  },
+  "other_weekends": {
+   "mean_pct": -0.3332,
+   "t": -0.7786,
+   "number": 21
+  },
+  "enough_months": true,
+  "passes": false
+ },
+ "for_information": {
+  "average_result": {
+   "mean_pct": -2.2729,
+   "t": -2.3482,
+   "number": 41
+  },
+  "average_result_SPY": {
+   "mean_pct": -1.8541,
+   "t": -1.9327,
+   "number": 133
+  },
+  "W1_per_year": {
+   "2024": {
+    "mean_pct": 0.3798,
+    "t": 0.3784,
+    "number": 14
+   },
+   "2025": {
+    "mean_pct": -0.2484,
+    "t": -0.1923,
+    "number": 17
+   },
+   "2026": {
+    "mean_pct": -0.8056,
+    "t": -0.4483,
+    "number": 10
+   }
+  },
+  "W1_with_implied_volatility_of_the_session_before": {
+   "mean_pct": 0.7004,
+   "t": 0.6958,
+   "number": 22
+  },
+  "implied_minus_realised_volatility": {
+   "mean_pct": -0.6435,
+   "t": -0.9373,
+   "number": 41
+  },
+  "implied_minus_realised_volatility_SPY": {
+   "mean_pct": 0.1248,
+   "t": 0.341,
+   "number": 133
+  },
+  "W1_could_see_pct": 2.9014,
+  "W2_could_see_pct": 3.4244,
+  "W1_with_cheapness_against_the_stocks_own_past": {
+   "mean_pct": -0.7139,
+   "t": -0.8302,
+   "number": 29
+  },
+  "W2_months_below_zero": 13,
+  "W2_when_E_and_X_must_be_busy_too": {
+   "mean_pct": -1.2915,
+   "t": -1.092,
+   "number": 7
+  },
+  "average_result_with_a_model_price_when_the_exit_was_quiet": {
+   "mean_pct": -1.9103,
+   "t": -3.5463,
+   "number": 80
+  },
+  "observations_with_a_model_price_when_the_exit_was_quiet": 8802
+ }
+}

@@ -1,6 +1,6 @@
 # Signal research
 
-Nine batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
+Ten batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
 
 ## In short
 
@@ -23,7 +23,7 @@ Nine batches of tests, December 2026 and January 2027. The question: is there a 
 | [7](#batch-7-the-same-ideas-in-the-next-2000-stocks) | The same ideas in the next 2,000 stocks | **buybacks hold**, the leads do not |
 | [8](#batch-8-when-to-hold-the-market-instead-of-which-stock) | Six popular rules for when to hold the market | **one passed**, the two-day dip |
 | [9](#batch-9-do-dips-bounce-in-single-stocks-too) | Do dips bounce in single stocks too? | until 2022, and too little to pay for trading |
-| [10](PROTOCOL-batch10.md) | Should the bot buy only cheap options? | not run yet, the rules are fixed |
+| [10](#batch-10-should-the-bot-buy-only-cheap-options) | Should the bot buy only cheap options, and not before the monthly expiry? | no answer (too little trading in these options), and no |
 
 ## Batches 1 to 3
 
@@ -252,13 +252,30 @@ One thing fits the explanation that people who must sell fast push the price too
 
 Two people computed it separately. All verdicts agree, and no result differs by more than 0.07.
 
+## Batch 10: should the bot buy only cheap options?
+
+An option is cheap here when the market expects less movement than the stock has really shown over the past year. The bot pays the spread anyway, so picking the cheaper options would cost nothing extra. We bought a call and a put of each stock on real prices since February 2024 and hedged the stock's moves, so only the price of the option counts. [Rules](PROTOCOL-batch10.md), fixed before one price was seen, with three stricter ones added while building. It ran once, on January 2, 2027. [Totals](results/batch10.json).
+
+| | Question | Result | t | Needed | |
+|---|---|---|---|---|---|
+| W1 | Do cheap options earn more than dear ones? | -0.17% of their price a week | -0.2 | 3.0, in 50 weeks or more | **no answer**, only 41 weeks |
+| W2 | Do options lose more over the weekend of the monthly expiry? | -1.73% of their price | -1.8 | -2.8 | **FAIL** |
+
+**Nothing changes in the bot.**
+
+- **W1 stays open, and it does not look promising.** Only 27% of the 22,702 pairs had at least 10 trades a day in both options on all the days we need. Within the bot's own 72 stocks, where trading is busier and 101 weeks count, the cheaper half earned 0.04% a week more than the dearer half, give or take 1%. That line was one condition of the test and not the test. W1 may be asked again with the same rules when 50 weeks count, in the second half of 2027. Even then it would only notice a difference of about 2.6% a week.
+- **W2 leans the expected way and is too weak to use.** It was below zero in 13 of 21 months. It will not be asked of this data again.
+- **Owning options costs money.** All pairs together lost 2.3% of their price a week (t = -2.3), before any spread, and pairs on SPY lost 1.9% (t = -1.9). Part of the first number is an error we knew about: pairs that stop trading after a big move are left out, and those are often winners. With a model price for them the loss is 1.9% (t = -3.5). This was reported for information and was not a test. It fits what others find: on average, option buyers pay for insurance.
+
+Two people wrote the program separately and agreed on every observation of W1 in fake markets. Two more tried to fool it.
+
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan.
 2. **Keep it running on paper** as an honest record. It is not a reason to expect a profit.
 3. **Follow the two survivors on paper.** Both are proposals in the bot's repo that change nothing until they are merged: a log of new buyback announcements (about nine in ten of them) with a comparison group, and the SPY dip rule with about $10,000 a trade.
 4. **Do not retrain the bot's model on more signals.** Batches 6 and 7 tried that with 14 signals. Before costs it worked until 2022, and not after. In smaller stocks costs were larger than the gain even then.
-5. **Leave the exit as it is.** Real option prices have settled that question (batch 5).
+5. **Leave the exit and the choice of options as they are.** Real option prices settled the first question (batch 5). On the second they showed nothing to act on (batch 10).
 6. **If you want to do better than SPY with a small account, this data says: hold SPY.** Almost everything here that beat similar stocks since 2023 still earned less than SPY.
 
 ### Worth watching, not trading
