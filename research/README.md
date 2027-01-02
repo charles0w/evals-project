@@ -1,15 +1,16 @@
 # Signal research
 
-Ten batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
+Eleven batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
 
 ## In short
 
-**Nothing here is good enough for real money.** About 100 tests, and two survived well enough to follow on paper:
+**Nothing here is good enough for real money.** About 100 tests, and three survived well enough to follow on paper:
 
 | | To 2022 | 2023-2026 | What speaks against it |
 |---|---|---|---|
 | **Companies that announce a share buyback**, next 60 sessions, stocks ranked 1,001 to 3,000 | +0.80% a month against similar stocks (t = 4.2) | +0.53% (t = 1.9) | About half of it goes: 2008-2012 was unusually good on few stocks, and companies that no longer trade are missing. Since 2023 a small account that bought them would most likely have trailed SPY |
 | **Buying SPY after a two-day dip** in a rising market | +0.31% a month (t = 3.4) | +0.20% (t = 1.2) | Most of it was earned before the rule was published in 2008. Nine trades a year |
+| **Long Treasury bonds (TLT) in the last five sessions of each month** | +0.27% a month beyond holding it all month (t = 3.0) | +0.26% (t = 1.2) | Already published, so this is a known result repeated. TLT alone since 2019 is not proof (t = 1.7). About $250 to $380 a year on $10,000 |
 
 - **The bot's own model has no skill we could find outside the years it was trained on.** On companies it had never seen, its favorites lost to its least favorites in 2008-2022 (t = -1.7) and won in 2023-2026 (t = 2.4), which is when it was trained.
 - **The bot's core idea does not pay for its costs.** In large companies we could not find it. In smaller ones there is a hint until 2022 (t = 2.1). Since 2023 it cannot be told from zero, and in smaller companies costs are larger than what is left.
@@ -24,6 +25,7 @@ Ten batches of tests, December 2026 and January 2027. The question: is there a t
 | [8](#batch-8-when-to-hold-the-market-instead-of-which-stock) | Six popular rules for when to hold the market | **one passed**, the two-day dip |
 | [9](#batch-9-do-dips-bounce-in-single-stocks-too) | Do dips bounce in single stocks too? | until 2022, and too little to pay for trading |
 | [10](#batch-10-should-the-bot-buy-only-cheap-options) | Should the bot buy only cheap options, and not before the monthly expiry? | no answer (too little trading in these options), and no |
+| [11](#batch-11-three-dates-on-which-large-funds-have-to-trade) | Three dates on which large funds have to trade | **one passed**, bonds at month end |
 
 ## Batches 1 to 3
 
@@ -269,11 +271,36 @@ An option is cheap here when the market expects less movement than the stock has
 
 Two people wrote the program separately and agreed on every observation of W1 in fake markets. Two more tried to fool it.
 
+## Batch 11: three dates on which large funds have to trade
+
+Some large investors must buy or sell on fixed dates, whatever the price. Three rules try to be on the other side. Three scouts proposed ten ideas, and a skeptic kept these. [Rules](PROTOCOL-batch11.md), fixed before any of these results was computed. [Numbers](results/batch11.json). In % a month (X3: per expiry):
+
+| | Rule | To 2022 | t | 2023-2026 | t | Years its source did not use | t | |
+|---|---|---|---|---|---|---|---|---|
+| X1 | Month end: hold whichever of SPY and TLT has lagged | +0.25 | 2.7 | +0.01 | 0.1 | -0.05 | -0.4 | LEAD, barely |
+| **X2** | **Long Treasury bonds in the last five sessions of the month** | **+0.19** | **4.6** | **+0.20** | **1.7** | **+0.26** | **3.3** | **PASS** |
+| X3 | SPY into the morning of the monthly option expiry, out that day | +0.17 | 2.4 | -0.05 | -0.3 | -0.03 | -0.3 | FAIL |
+
+The X2 row is a 10-year Treasury note worked out from yields since 1990. The fund one can buy, TLT, had to hold as well: +0.27 to 2022 (t = 3.0) and +0.26 since (t = 1.2), after costs. All X2 numbers are what the last five sessions earn beyond holding the same bond all month.
+
+**X2 is the cleanest pass so far.** Bond indexes change at month end, and funds that follow them have to buy longer bonds. It held in the years after the paper's data. It works in years of rising and of falling yields, and it does not hang on one year, one dividend or a few months. Of 10,000 sets of random dates, none did as well for the note and 7 did for TLT.
+
+**What speaks against it:**
+
+- **It is not our discovery.** The pattern was published, and blogs have run it on TLT. This is a known result, repeated on our data.
+- **The fund is less sure than the note.** TLT alone since 2019 has a t of 1.7.
+- **It needs the closing price of the last session.** Sold at that day's open instead, TLT would have missed its mark (t = 1.8). Afterwards it tends to fall.
+- **It is small.** About $250 to $380 a year on $10,000 that is in use five days a month, after costs and above Treasury bills. The worst month lost 5.1%. Paper trading would need about 8 to 18 years to prove it, so a paper test can only check fills and costs.
+
+**X1** worked until 2022 and has been about zero since. Without its best single month, 2023-2026 is below zero. It is written down for later and not followed. **X3** works in the years its authors used (t = 3.1) and not in the others.
+
+Two people wrote the programs separately and agree on every month. The checks after the result were chosen afterwards and are marked so in the numbers.
+
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan.
 2. **Keep it running on paper** as an honest record. It is not a reason to expect a profit.
-3. **Follow the two survivors on paper.** Both are proposals in the bot's repo that change nothing until they are merged: a log of new buyback announcements (about nine in ten of them) with a comparison group, and the SPY dip rule with about $10,000 a trade.
+3. **Follow the three survivors on paper.** They are proposals in the bot's repo that change nothing until they are merged: a log of new buyback announcements (about nine in ten of them) with a comparison group, and two rules with about $10,000 a trade: SPY dips and bonds at month end.
 4. **Do not retrain the bot's model on more signals.** Batches 6 and 7 tried that with 14 signals. Before costs it worked until 2022, and not after. In smaller stocks costs were larger than the gain even then.
 5. **Leave the exit and the choice of options as they are.** Real option prices settled the first question (batch 5). On the second they showed nothing to act on (batch 10).
 6. **If you want to do better than SPY with a small account, this data says: hold SPY.** Almost everything here that beat similar stocks since 2023 still earned less than SPY.
@@ -315,8 +342,8 @@ cd .. && python ledger_audit.py <ai-trading-bot> ; python model_audit.py <ai-tra
 
 | File | What |
 |---|---|
-| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md), [10](PROTOCOL-batch10.md) | rules, each committed before its results |
-| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py`, `batch10_weeks.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
+| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md), [10](PROTOCOL-batch10.md), [11](PROTOCOL-batch11.md) | rules, each committed before its results |
+| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py`, `batch10_weeks.py`, `batch11.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
 | [`test_queue.json`](test_queue.json) | exact definition and expected sign of the first 18 |
 | [`EVIDENCE.md`](EVIDENCE.md) | every research claim with its source and the skeptic's verdict |
 | [`results/`](results/) | full output, including other horizons and the bot's 72 names |
