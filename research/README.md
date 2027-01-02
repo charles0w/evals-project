@@ -1,15 +1,16 @@
 # Signal research
 
-Nine batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
+Eleven batches of tests, December 2026 and January 2027. The question: is there a trading signal that would make [ai-trading-bot](https://github.com/charles0w/ai-trading-bot) better? Every batch has its rules written down and committed before its results.
 
 ## In short
 
-**Nothing here is good enough for real money.** About 100 tests, and two survived well enough to follow on paper:
+**Nothing here is good enough for real money.** About 100 tests, and three survived well enough to follow on paper:
 
 | | To 2022 | 2023-2026 | What speaks against it |
 |---|---|---|---|
 | **Companies that announce a share buyback**, next 60 sessions, stocks ranked 1,001 to 3,000 | +0.80% a month against similar stocks (t = 4.2) | +0.53% (t = 1.9) | About half of it goes: 2008-2012 was unusually good on few stocks, and companies that no longer trade are missing. Since 2023 a small account that bought them would most likely have trailed SPY |
 | **Buying SPY after a two-day dip** in a rising market | +0.31% a month (t = 3.4) | +0.20% (t = 1.2) | Most of it was earned before the rule was published in 2008. Nine trades a year |
+| **Long Treasury bonds (TLT) in the last five sessions of each month** | +0.27% a month after taking out the bond's own move that month (t = 3.0) | +0.26% (t = 1.2) | Already published, so this is a known result repeated. TLT alone since 2019 is not proof (t = 1.7). About $250 to $380 a year on $10,000 |
 
 - **The bot's own model has no skill we could find outside the years it was trained on.** On companies it had never seen, its favorites lost to its least favorites in 2008-2022 (t = -1.7) and won in 2023-2026 (t = 2.4), which is when it was trained.
 - **The bot's core idea does not pay for its costs.** In large companies we could not find it. In smaller ones there is a hint until 2022 (t = 2.1). Since 2023 it cannot be told from zero, and in smaller companies costs are larger than what is left.
@@ -18,11 +19,13 @@ Nine batches of tests, December 2026 and January 2027. The question: is there a 
 | Batch | Question | Answer |
 |---|---|---|
 | 1-3 | 27 signals, most of them around earnings, in the 1,000 most traded stocks | none passed |
-| [4](#batch-4-should-the-bot-sell-differently), 5 | Should the bot sell its options differently? | no. Real option prices still to be tried |
+| [4](#batch-4-should-the-bot-sell-differently), 5 | Should the bot sell its options differently? | no, also not on [real option prices](#batch-5-the-same-question-on-real-option-prices) |
 | [6](#batch-6-new-data-the-right-dates-one-combined-model) | New data, the right earnings dates, one combined model | none passed, five weak leads |
 | [7](#batch-7-the-same-ideas-in-the-next-2000-stocks) | The same ideas in the next 2,000 stocks | **buybacks hold**, the leads do not |
 | [8](#batch-8-when-to-hold-the-market-instead-of-which-stock) | Six popular rules for when to hold the market | **one passed**, the two-day dip |
 | [9](#batch-9-do-dips-bounce-in-single-stocks-too) | Do dips bounce in single stocks too? | until 2022, and too little to pay for trading |
+| [10](#batch-10-should-the-bot-buy-only-cheap-options) | Should the bot buy only cheap options, and not before the monthly expiry? | no answer (too little trading in these options), and no |
+| [11](#batch-11-three-dates-on-which-large-funds-have-to-trade) | Three dates on which large funds have to trade | **one passed**, bonds at month end |
 
 ## Batches 1 to 3
 
@@ -121,15 +124,32 @@ The bot's model predicts five sessions ahead, but its paper trades can run for 2
 
 **The 4.6 is less than it looks.** The referee kept every real price move but let a coin decide its direction, which removes all skill. Selling after five sessions still "won", by +0.13 in 2008-2022 and +0.09 in 2023-2026, and it reached t = 2.6 in 40 of 100 such worlds. So most of its lead comes from how the option prices were modelled, and our own pass mark was too easy for it. One quarter, 2020 Q2, supplies two thirds of its 2008-2022 lead. Only real option prices can settle it.
 
-**Correction.** The rules page says there is no free option history. There is: [Alpaca](https://docs.alpaca.markets/docs/historical-option-data), the bot's own broker, has it from February 2024. I found that after the results were in, so it is the next test and not part of this one.
+**Correction.** The rules page says there is no free option history. There is: [Alpaca](https://docs.alpaca.markets/docs/historical-option-data), the bot's own broker, has it from February 2024. I found that after the results were in, so it became the next test, batch 5.
 
-**What to expect from the paper account.** On modelled prices, today's trade wins about 38% of the time and loses 2% to 5% of the money paid, on average. The model's picks did slightly worse than buying the same option on every company that reported, in all seven trade shapes and both periods. None of those gaps is clear of luck (t between -1.8 and -0.3).
+**What to expect from the paper account.** On modelled prices, today's trade wins about 38% of the time and loses 2% to 5% of the money paid, on average. (Batch 5: on real prices from 2024 on it roughly breaks even.) The model's picks did slightly worse than buying the same option on every company that reported, in all seven trade shapes and both periods. None of those gaps is clear of luck (t between -1.8 and -0.3).
 
 **How many paper trades would prove the model works?** More than we will ever have. The counts run from 15,000 to 360,000 trades, and the bot's 72 names give about 165 a year. They also swing widely with small changes in definition, so do not rank the shapes by them. The paper account shows that the machinery works. It cannot show that the model does.
 
 **Run again on the right earnings dates** (see batch 6: a quarter of the dates before 2023 were wrong): the same answer. Selling after 5 sessions gets t 1.4 in 2008-2022, and nothing else gets above zero. [Numbers](results/batch4_right_dates.json).
 
 Two people built this without seeing each other's numbers. Model score, entry price, expiry and volatility matched on all 37,083 trades they both had. Two small differences in reading the rules explain every gap between them.
+
+## Batch 5: the same question on real option prices
+
+Batch 4 used modelled option prices, and its referee suspected that the prices made the result. Alpaca has real ones since February 2024. [Rules](PROTOCOL-batch5.md), fixed before one real price was seen. The program is a job in the bot's repo, and it ran once, on January 2, 2027. [Totals](results/batch5.json).
+
+**Answer: leave the bot's exit alone.** On 4,383 of the model's calls, selling after 5 sessions earned 0.02% of the stock price per trade more than today's rule (t = 0.6). It needed t = 3.1.
+
+| The same trades | Sell after 5 sessions minus today's rule | t |
+|---|---|---|
+| on batch 4's modelled prices | +0.16% | 2.9 |
+| **on real prices** | **+0.02%** | **0.6** |
+
+**So the lead came from the model and not from the market.** The modelled prices were right on average (the real price was 1.00 times the modelled one in the middle case), and off by more than a fifth in about half of the trades. Right on average was not enough: the errors helped one exit. That is worth remembering for every backtest of options that has no real prices in it.
+
+**What today's trade earns.** About nothing: +0.7% of the money paid per trade, after an assumed spread of 4.5%. Give or take 6%, so it may as well be a loss. On the bot's own 72 stocks it is +1.1%, give or take 8%. That is better than the loss of 2% to 5% that batch 4 expected. But these are the years the model was trained on, so new years will more likely be worse than better.
+
+Three limits. Real quotes were not available, so the spread is assumed. 720 trades (14%) had no option near the stock price that traded that day, nearly all in smaller stocks. And as agreed beforehand, this exit will not be tested on this data again.
 
 ## Batch 6: new data, the right dates, one combined model
 
@@ -234,13 +254,55 @@ One thing fits the explanation that people who must sell fast push the price too
 
 Two people computed it separately. All verdicts agree, and no result differs by more than 0.07.
 
+## Batch 10: should the bot buy only cheap options?
+
+An option is cheap here when the market expects less movement than the stock has really shown over the past year. The bot pays the spread anyway, so picking the cheaper options would cost nothing extra. We bought a call and a put of each stock on real prices since February 2024 and hedged the stock's moves, so only the price of the option counts. [Rules](PROTOCOL-batch10.md), fixed before one price was seen. Three more were added while building, also before any price was seen: two make a yes harder, and one lets a question be asked again if there was too little data. It ran once, on January 2, 2027. [Totals](results/batch10.json).
+
+| | Question | Result | t | Needed | |
+|---|---|---|---|---|---|
+| W1 | Do cheap options earn more than dear ones? | -0.17% of their price a week | -0.2 | 3.0, in 50 weeks or more | **no answer**, only 41 weeks |
+| W2 | Do options lose more over the weekend of the monthly expiry? | -1.73% of their price | -1.8 | -2.8 | **FAIL** |
+
+**Nothing changes in the bot.**
+
+- **W1 stays open, and it does not look promising.** Only 27% of the 22,702 pairs could be used. 65% had fewer than 10 trades in one of the two options on a day we need, and 7% had an ex-dividend day. Within the bot's own 72 stocks, where trading is busier and 101 weeks count, the cheaper half earned 0.04% a week more than the dearer half, give or take 1%. That line was one condition of the test and not the test. W1 may be asked again with the same rules when 50 weeks count, in the second half of 2027. Even then it would only notice a difference of about 2.6% a week.
+- **W2 leans the expected way and is too weak to use.** It was below zero in 13 of 21 months. It will not be asked of this data again.
+- **Owning options probably cost money in these years.** All pairs together lost 2.3% of their price a week (t = -2.3), before any spread, and pairs on SPY lost 1.9% (t = -1.9). Part of the first number is an error we knew about: pairs that stop trading after a big move are left out, and those are often winners. With a model price for them the loss is 1.9% (t = -3.5). This was reported for information and was not a test. It fits what others find: on average, option buyers pay for insurance.
+
+Two people wrote the program separately and agreed on every observation of W1 in fake markets. Two more tried to fool it.
+
+## Batch 11: three dates on which large funds have to trade
+
+Some large investors must buy or sell on fixed dates, whatever the price. Three rules try to be on the other side. Three scouts proposed ten ideas, and a skeptic kept these. [Rules](PROTOCOL-batch11.md), fixed before any of these results was computed. [Numbers](results/batch11.json). In % a month (X3: per expiry):
+
+| | Rule | To 2022 | t | 2023-2026 | t | Years its source did not use | t | |
+|---|---|---|---|---|---|---|---|---|
+| X1 | Month end: hold whichever of SPY and TLT has lagged | +0.25 | 2.7 | +0.01 | 0.1 | -0.05 | -0.4 | LEAD, barely |
+| **X2** | **Long Treasury bonds in the last five sessions of the month** | **+0.19** | **4.6** | **+0.20** | **1.7** | **+0.26** | **3.3** | **PASS** |
+| X3 | SPY into the morning of the monthly option expiry, out that day | +0.17 | 2.4 | -0.05 | -0.3 | -0.03 | -0.3 | FAIL |
+
+The X2 row is a 10-year Treasury note worked out from yields since 1990. The fund one can buy, TLT, had to hold as well: +0.27 to 2022 (t = 3.0) and +0.26 since (t = 1.2), after costs. All X2 numbers are what the last five sessions earn after taking out how the bond moved that month. They are not a lead over holding the bond all month: to 2022, TLT earned 0.31% above cash in the five sessions and 0.33% in the whole month. So the five days earned about as much as the month.
+
+**X2 is the cleanest pass so far.** Bond indexes change at month end, and funds that follow them have to buy longer bonds. It held in the years after the paper's data. It works in years of rising and of falling yields, and to 2022 it does not hang on one year, one dividend or a few months. Of 10,000 sets of random dates, none did as well for the note and 7 did for TLT.
+
+**What speaks against it:**
+
+- **It is not our discovery.** The pattern was published, and blogs have run it on TLT. This is a known result, repeated on our data.
+- **The fund is less sure than the note.** TLT alone since 2019 has a t of 1.7. Without its four best months, its result for 2023-2026 is about zero.
+- **To 2022 it needed the closing price of the last session.** Sold at that day's open instead, TLT would have missed its mark (t = 1.8). Since 2023 the last session has lost money on average (-0.14%, t = -1.6). Afterwards TLT tends to fall.
+- **It is small.** About $250 to $380 a year on $10,000 that is in use five days a month, after costs and above Treasury bills. The worst month lost 5.1%. Paper trading would need about 8 to 18 years for an even chance of t = 2, which is only a hint, and 17 to 41 years for t = 3. So a paper test can only check fills and costs.
+
+**X1** worked until 2022 and has been about zero since. Without its best single month, 2023-2026 is below zero. It is written down for later and not followed. **X3** works in the years its authors used (t = 3.1) and not in the others.
+
+Two people wrote the programs separately and agree on every month. The checks after the result were chosen afterwards and are marked so in the numbers.
+
 ## What to do with the bot
 
 1. **Do not fund it.** On this evidence it fails the go-live gate in its own plan.
 2. **Keep it running on paper** as an honest record. It is not a reason to expect a profit.
-3. **Follow the two survivors on paper.** Both are proposals in the bot's repo that change nothing until they are merged: a log of new buyback announcements (about nine in ten of them) with a comparison group, and the SPY dip rule with about $10,000 a trade.
+3. **Follow the three survivors on paper.** They are proposals in the bot's repo that change nothing until they are merged: a log of new buyback announcements (about nine in ten of them) with a comparison group, and two rules with about $10,000 a trade: SPY dips and bonds at month end.
 4. **Do not retrain the bot's model on more signals.** Batches 6 and 7 tried that with 14 signals. Before costs it worked until 2022, and not after. In smaller stocks costs were larger than the gain even then.
-5. **Settle the exit question with real option prices**, once. The job for it is ready.
+5. **Leave the exit and the choice of options as they are.** Real option prices settled the first question (batch 5). On the second they showed nothing to act on (batch 10).
 6. **If you want to do better than SPY with a small account, this data says: hold SPY.** Almost everything here that beat similar stocks since 2023 still earned less than SPY.
 
 ### Worth watching, not trading
@@ -280,8 +342,8 @@ cd .. && python ledger_audit.py <ai-trading-bot> ; python model_audit.py <ai-tra
 
 | File | What |
 |---|---|
-| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md) | rules, each committed before its results |
-| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
+| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md), [10](PROTOCOL-batch10.md), [11](PROTOCOL-batch11.md) | rules, each committed before its results |
+| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py`, `batch10_weeks.py`, `batch11.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
 | [`test_queue.json`](test_queue.json) | exact definition and expected sign of the first 18 |
 | [`EVIDENCE.md`](EVIDENCE.md) | every research claim with its source and the skeptic's verdict |
 | [`results/`](results/) | full output, including other horizons and the bot's 72 names |
