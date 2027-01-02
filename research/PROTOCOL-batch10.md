@@ -55,3 +55,26 @@ Reported for information: the average result over all stocks (are options dear a
 - Two people write the program separately from this page. On a fake Alpaca they must agree on every observation.
 - In a fake market with fair options, noisy prices and days without trades, W1 and W2 must average about zero, with t beyond 3.0 in about 1 of 300 runs. In a fake market where dear options are overpriced by a known amount, the program must find that amount.
 - The program only reads, cannot place orders, and shows totals, never prices. It runs once, started by the owner.
+
+## Added on January 2, 2027, after building and before any of these prices was downloaded
+
+The measurement and the pass marks above are unchanged. Three rules are added. Each can only make a yes harder. The notes after them say what was found before the run.
+
+**Three added rules**
+
+1. **Least amount of data.** W1 needs 50 weeks and W2 needs 12 months. With fewer, the result is "no answer", whatever the t.
+2. **After "no answer"** the question may be asked again, with the same rules, once there are more months of prices. A "does not pass" stays final for this data.
+3. **A W1 that passes changes the bot only if three checks hold too.** Each check must be at least half of W1, over at least 30 weeks: W1 with a model price when the exit was quiet, W1 with the implied volatility of another strike, and W1 with the cheapness of the week before. If one fails, the bot buys as before. It may only write down how cheap each option is, with bid and ask.
+
+**Notes**
+
+- **The check.** Two programs, written separately, agree on every W1 observation. They read W2 differently in two places. What counts: a pair needs 10 trades on the days W2 uses (S, Thursday, Monday), and a weekend without a Thursday session (7 of them) is left out and counted. W2 with 10 trades on E and X as well is shown next to it.
+- **Expected report date:** 52 weeks after last year's report for the same quarter. A stock without one is left out (178 rows), and so is one whose report is late. A report that came out before the market opened on S counts as known.
+- **Volatility:** when two sources give different days for one report, both are taken out.
+- **How much can count.** Most companies report in the same weeks. So at most 106 of the 144 weeks can count, and 21 of the 33 months (never January, April, July or October, and not June 2025).
+- **Thin trading is the biggest unknown.** In a fake market W1 keeps 79 weeks when a third of the rows is complete, 29 when a quarter is, 2 when a fifth is. That is why rule 1 exists. The run also shows how large a difference its weeks and months could find.
+- **Fair fake markets.** W1 averages between -0.04% and about +0.2% a week, the latter when volatility moves, because pairs that stop trading are left out. W2 passes by luck in 1 to 2 of 100, not 1 in 200, because it has so few months. The average result of all options came out up to 1.4% a week too low, so a small minus there does not show that options are dear.
+- **Wrong prices can look like W1.** An option price that stays 4% wrong for about 5 days, or events that only the market knew about, can lift W1 to its pass mark with every condition met. That is why rule 3 exists. In fake markets it cut the false passes from 33, 56, 95 and 12 of 100 to 0, 4, 4 and 0, and it kept all 100 of the large real effects and 49 of 54 smaller ones. It is weak against one case: when all options of a stock stay wrong for days, 34 of 53 false passes remain. Only quotes can settle that. For information the run also shows W1 against the stock's own past.
+- **W2** is also shown as the number of months below zero. In 12 of the 21 months a holiday changes the length of a weekend it is compared with.
+- **Small gaps.** Renamed stocks keep their old ticker in old options, so about 113 rows (0.5%) will probably find no strike. In about 15 rows a second source puts a report between S and X. They stay in.
+- The program is `research/cheap_options.py` in [ai-trading-bot](https://github.com/charles0w/ai-trading-bot), and [`batch10_weeks.py`](batch10_weeks.py) makes its list: 22,702 rows, and 144 of SPY.

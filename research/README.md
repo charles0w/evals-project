@@ -23,6 +23,7 @@ Nine batches of tests, December 2026 and January 2027. The question: is there a 
 | [7](#batch-7-the-same-ideas-in-the-next-2000-stocks) | The same ideas in the next 2,000 stocks | **buybacks hold**, the leads do not |
 | [8](#batch-8-when-to-hold-the-market-instead-of-which-stock) | Six popular rules for when to hold the market | **one passed**, the two-day dip |
 | [9](#batch-9-do-dips-bounce-in-single-stocks-too) | Do dips bounce in single stocks too? | until 2022, and too little to pay for trading |
+| [10](PROTOCOL-batch10.md) | Should the bot buy only cheap options? | not run yet, the rules are fixed |
 
 ## Batches 1 to 3
 
@@ -297,8 +298,8 @@ cd .. && python ledger_audit.py <ai-trading-bot> ; python model_audit.py <ai-tra
 
 | File | What |
 |---|---|
-| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md) | rules, each committed before its results |
-| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
+| [`PROTOCOL.md`](PROTOCOL.md), batches [2](PROTOCOL-batch2.md), [3](PROTOCOL-batch3.md), [4](PROTOCOL-batch4.md), [5](PROTOCOL-batch5.md), [6](PROTOCOL-batch6.md), [7](PROTOCOL-batch7.md), [8](PROTOCOL-batch8.md), [9](PROTOCOL-batch9.md), [10](PROTOCOL-batch10.md) | rules, each committed before its results |
+| `batch6_*.py`, `batch7.py`, `batch8.py`, `batch9.py`, `batch10_weeks.py` | one script per batch. How to run it is at its top. They need the tables from [`features/`](features/) |
 | [`test_queue.json`](test_queue.json) | exact definition and expected sign of the first 18 |
 | [`EVIDENCE.md`](EVIDENCE.md) | every research claim with its source and the skeptic's verdict |
 | [`results/`](results/) | full output, including other horizons and the bot's 72 names |
