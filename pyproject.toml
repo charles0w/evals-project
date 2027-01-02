@@ -23,7 +23,7 @@ dependencies = []
 # fails to import there, so this extra starts at 3.10.
 deepeval = ["deepeval; python_version >= '3.10'"]
 # For running research/ from a clone.
-research = ["numpy", "pandas", "duckdb", "pyarrow", "scikit-learn"]
+research = ["numpy", "pandas", "duckdb", "pyarrow", "scikit-learn", "scipy"]
 
 [project.urls]
 Repository = "https://github.com/charles0w/evals-project"

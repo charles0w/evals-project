@@ -1,0 +1,154 @@
+{
+ "note": "What two attackers found after the referee. Verdict of attacker 1 (data) and attacker 2 (trading).",
+ "data": {
+  "summary": "**Two of the five leads do not hold up when I attack the data: S5 and B1. B3, B5 and B8 survive, but weaker. Nothing turns into a pass.** I found no look-ahead, no wrong price and no wrong company that creates any of these results.\n\n\"Survives\" means I could not show that the number is an error or a trick of the data. It does not mean the signal works.\n\n- **S5 (good news on crowded reporting days) falls.** Its t is 2.04 and the line is 2.0. Repairing either of two known data faults puts it below: 1.96 without the false zero EPS values, 1.97 without doubtful prices. Our table also counts only today's companies as reporters. Counting every US company that reported that day gives 1.63, and all three repairs together give 1.48.\n- **B1 (share issuers) falls as evidence, although it stays a LEAD by the letter.**\n  - All of it comes from 2021-22: -2.67% a month in those 24 months, and -0.03% (t -0.15) in the 127 months before.\n  - The B1 table only starts in 2010. A second source of share counts covers the whole PRIMARY period from 2006 and gives t -1.75, which would be a FAIL.\n- **B3 (average of four account ranks) survives, but leans on the same two years.** Outside 2021-22, CONFIRM included, it earns +0.24% a month, t 1.24.\n- **B5 (positive, specific calls) is the strongest.** Shifts, rebuilds, price checks and missing companies all leave t between 2.1 and 2.7. A coarser industry grouping gives 1.97.\n- **B8 is momentum and sits on the line.** It is not an error, but t is 1.93 bought two sessions later.\n\n**Part A:** S2 and C1, plus S1 as an extra, are not data errors either. The referee's FAIL stands for all three. No claim was marked \"forward\", so I did not attack buybacks.\n\n**The main new evidence is the missing companies.** Almost no stock in the panel ever disappears: of 1,997 members, 1,982 still trade in 2026. I rebuilt 531 large companies that were later bought or failed, using quarter-end prices from fund reports (13F) and their own SEC filings. Putting them back flips no sign. In PRIMARY it weakens B1, B3 and B8 by 0.15 to 0.4 in t and strengthens B5 slightly.\n\n**Limits**\n- Real prices for the missing companies exist only per quarter and only from mid-2013. For earlier years I copied later cases into random months.\n- I spread their quarterly returns over the months, which makes monthly t slightly too large. That is why I also give quarterly numbers.\n- For Part A events of missing companies I had no prices, so those numbers are assumptions.\n- The checks on \"best stocks\", \"best years\" and \"loss makers\" were chosen after seeing the results. They are not tests.\n\nThe working scripts are not in this repo.",
+  "attacks": [
+   "**Later purchase, 1 and 5 sessions (PRIMARY t, base in brackets).** B1 (-2.34): -2.35, -2.28. B3 (2.60): 2.53, 2.36. B5 (2.56): 2.49, 2.13. B8 (2.23): 2.06, 1.71, and 1.93 two sessions later. S5 (2.04): 1.79, 0.63. S2 (-3.30): -2.31, +0.65. C1 (1.71): 1.98, 1.88. S1 (1.68): 1.70, 0.69. Look-ahead would show as a collapse after one session, and there is none.",
+   "**Everything after the signal date removed, biggest winners rebuilt from raw records.** Accounts for B1 and B3: 18 of 18 the same. Calls for B5: 20 of 20. Prices for B8: 20 of 20. Events for S5 and S2: 30 of 30. My first price check was off by one day, which was my own mistake; I corrected it.",
+   "**Wrong prices.** I compared the panel with 1.03 million insider sales: 99.3% lie inside the day's price range, with 3% slack. Against 53,726 quarter-end prices from fund reports, 398 are off by more than 3%, in 27 stocks. Without all doubtful stock-months t is B1 -2.33, B3 2.67, B5 2.67, B8 2.21, S5 1.97, S2 -3.31, C1 1.68, S1 1.69.",
+   "**Ten best months and largest single contributions.** I read the 12 largest contributions of each level lead by eye. Apart from AZN in February 2009 (known false doubling, 0.89 points for B8), I found no wrong one. Among the 150 largest per lead, only one daily move above 40% was undone the next day: PBF on March 13, 2020, in the middle of the crash. Setting the referee's list of wrong prices to zero gives B8 2.21 and leaves the other three unchanged.",
+   "**Wrong company.** In 1,175 stock-months the accounts came from another SEC filer than the one whose insiders trade at that stock's prices. Without them B1 is -2.32, B3 2.55, B5 2.63. One share class per company: B1 -2.34, B3 2.60, B5 2.49, B8 2.18.",
+   "**Missing companies put back with real data.** 531 companies, about 330 a month in 2014 and 70 in 2022, replacing the smallest stocks. PRIMARY t in the same simplified engine: B1 -2.31 to -2.13, B3 2.56 to 2.18, B5 2.46 to 2.62, B8 2.08 to 1.93. On quarterly sums: B1 -1.90 to -1.66, B3 2.29 to 1.87, B5 2.23 to 2.47, B8 2.02 to 1.83. Adding ten points to every takeover changes t by at most 0.04.",
+   "**Missing companies before mid-2013.** No prices exist, so I copied later cases into random earlier months, 200 times. Mean t: B1 -2.11, B3 2.36, B5 2.50, B8 2.09. Share of draws beyond 2: B1 77%, B3 100%, B5 100%, B8 74%.",
+   "**The missing companies alone, quarterly, 2013 to 2022.** B1 -0.75% a month, t -1.55. B3 +1.10%, t 1.94. Both vanish without 2021-22 (B1 +0.24%, B3 -0.12%). B5 +1.02%, t 2.12, with only 8 stocks on each side. B8 +0.28%, t 0.40.",
+   "**Is the fund-report price good enough?** On panel members, 98.3% of quarterly returns agree with the true return within 3 points. For the missing companies, 98.9% of 1,436 prices lie within 10% of what insiders received in the last days of the quarter.",
+   "**Missing companies in Part A.** Extra events with no effect at all, 60 draws: S5 mean t 1.92, S2 -3.09, S1 1.47, C1 1.61. This is an assumption, because daily prices are missing.",
+   "**One episode, 2021-22.** Before 2021: B1 -0.03% (t -0.15), B3 +0.13% (t 0.77), B5 +0.23% (t 1.95), B8 +0.64% (t 1.82). In 2021-22: B1 -2.67% and B3 +2.48% a month. Taking out the two best years always hurts, so I shuffled the months 1,000 times: B1's drop was never matched, B3's in 0.4% of shuffles. B5 (51%) and B8 (54%) look normal.",
+   "**Other versions of the numbers.** B1 with a second source of share counts (today's version): t -1.92 in the same window, -0.02 for 2006-01 to 2010-05, and -1.75 for 2006 to 2022. The two sources agree within 2 points for 83% of values. On the 2010-2022 events, first-reported EPS gives S5 1.46 (today's EPS 1.26), S2 -3.07 (-3.07) and S1 1.12 (1.06).",
+   "**Zero EPS values.** 242 events carry an EPS of exactly 0. For 35 of them I found the first filing, and 24 were not zero. Treating zeros as missing gives S5 1.96 (CONFIRM +0.37%, t 0.27), S2 -3.28, S1 1.69.",
+   "**How many really report that day (S5).** Our table has 6 reporters on a typical day, all US filers together 48. With the full count S5 is +1.04%, t 1.63. With the zero EPS values and doubtful prices out as well: +0.96%, t 1.48.",
+   "**Today's sector labels.** With the industry code from the filing of the time: B1 -2.28, B3 2.67, B5 1.97. Today's codes in the same system also give B5 1.97, so this is a different grouping, not look-ahead. Without any sectors: B1 -2.00, B3 2.35, B5 2.02.",
+   "**Coverage over time.** B1 has 309 values a month in 2010 and about 800 from 2012. Starting in 2012 gives B1 -1.90, B3 2.25, B5 2.76. B5 in the thin years 2007 to 2011: t 0.31. Stocks with at least two years of prices: B1 -2.53, B3 2.80, so new listings do not create the result.",
+   "**Few stocks.** Without the 10 stocks that helped most (chosen in hindsight): B1 -1.93, B3 2.11, B5 1.96, B8 1.86, S5 1.22, S2 -2.99, C1 1.36, S1 1.25. Without the 10 best and the 10 worst: B1 -2.57, B3 2.77, B5 2.53, B8 2.15, S5 2.08. No single stock gives more than 3.3 points over the whole period.",
+   "**One sector.** Leaving out any one sector keeps B1, B3, B5 and B8 beyond 2.0, except B8 without Consumer Cyclical (1.86). S5 falls to 1.12 without Technology and 1.59 without Energy. S2 stays at -3.02 or stronger.",
+   "**Where among the 1,000 stocks.** B1 and B3 come from the 500 most traded (-2.78 and 2.56; the other 500 give -0.94 and 1.40). B5 is the reverse: 0.92 in the 500 most traded, 3.53 in the rest. Among the 495 stocks that were members all the time, B5 earns nothing (t 0.08).",
+   "**Fairness check, chosen afterwards.** Leaving out loss makers makes B1 and B3 steadier: PRIMARY t -3.19 and 2.77. Outside 2021-22, CONFIRM included, t is then -1.68 and 2.18. This speaks for B3 more than for B1, but it was found after looking, so it proves nothing."
+  ],
+  "verdicts": [
+   {
+    "id": "B1",
+    "survives": false,
+    "reason": "The number itself is correct: no look-ahead, no wrong prices, and the missing companies do not flip it. By the letter of the rules it stays a LEAD. But it is one episode, not a steady effect. The years 2021-22 earned everything, and the 127 months before earned nothing. Shuffled months never gave such a drop. The test also starts in 2010 only because the accounts do. The second source covers 2006 to 2022 and gives t -1.75, which would be a FAIL. That source holds today's version of the share counts, so it is not perfect. In B1's favour: the sign is right in CONFIRM, and the signal is steadier among profitable companies.",
+    "numbers": "Base -0.471%, t -2.34. To 2020: -0.03%, t -0.15 (127 months). 2021-22: -2.67%, t -3.43. All months except 2021-22, CONFIRM included: -0.13%, t -0.62 (174 months). Second source 2006-2020: +0.02%, t 0.12 (180 months). Missing companies put back: monthly t -2.13 (from -2.31), quarterly -1.66 (from -1.90). 5 sessions later -2.28. Doubtful prices out -2.33. Loss makers out -3.19."
+   },
+   {
+    "id": "B3",
+    "survives": true,
+    "reason": "It gets weaker, but it is not refuted. No look-ahead, wrong price or wrong company, and with the missing companies put back the monthly t stays above 2. It leans on 2021-22 almost as much as B1 does. Unlike B1, something is left outside those years, and it holds better among profitable companies. Count B1 and B3 as one idea; if one of them goes forward, B3 is the better candidate.",
+    "numbers": "Base +0.541%, t 2.60. To 2020: +0.13%, t 0.77. 2021-22: +2.48%, t 3.12. All months except 2021-22, CONFIRM included: +0.24%, t 1.24 (165 months). Missing companies put back: monthly t 2.18 (from 2.56), quarterly 1.87 (from 2.29). With the early years filled in: mean t 2.36. 5 sessions later 2.36. Industry codes of the time 2.67. Loss makers out 2.77."
+   },
+   {
+    "id": "B5",
+    "survives": true,
+    "reason": "This is the strongest lead under my attacks. All 20 rebuilt calls match, prices and companies are right, and the missing companies make it slightly stronger. It does not depend on one year. Three weak points: with a coarser industry grouping t is 1.97; nothing is left among stocks that were members all the time; and the gain sits in the less traded half of the universe, where trading costs more.",
+    "numbers": "Base +0.271%, t 2.56. 1 and 5 sessions later 2.49 and 2.13. Doubtful prices out 2.67. Missing companies put back: monthly t 2.62 (from 2.46), quarterly 2.47 (from 2.23). Missing companies alone: +1.02%, t 2.12 (29 quarters, 8 stocks a side). To 2020: t 1.95. 500 most traded 0.92, the other 500 3.53. 495 permanent members 0.08. 2007-2011 0.31, 2012-2022 2.76. 10 best stocks out 1.96, 10 best and 10 worst out 2.53."
+   },
+   {
+    "id": "B8",
+    "survives": true,
+    "reason": "It is not a data error. All 20 rebuilt values match, and the false AZN doubling changes almost nothing. But it sits on the line: two sessions of delay or the missing companies are enough to push t just below 2. It is ordinary momentum, as the referee says. Among the missing companies alone it earned next to nothing.",
+    "numbers": "Base +0.726%, t 2.23. Wrong prices set to zero 2.21. 1, 2 and 5 sessions later 2.06, 1.93, 1.71. Missing companies put back: monthly t 1.93 (from 2.08), quarterly 1.83 (from 2.02). With the early years filled in: mean t 2.09, 74% of draws beyond 2. Missing companies alone: +0.28%, t 0.40. To 2020: t 1.82. 10 best stocks out 1.86. Without Consumer Cyclical 1.86."
+   },
+   {
+    "id": "A-S5",
+    "survives": false,
+    "reason": "The lead hangs on 0.04 of t and on data faults. Removing the false zero EPS values, or the doubtful prices, each puts it below 2.0. The crowd measure also counts only companies that still exist today. With every US company that reported that day it is clearly below the line. The registered run of the unchanged old script does give 2.04, so the referee calculated correctly; the input is what does not hold. It also fades within five sessions and depends on Technology.",
+    "numbers": "Base +1.173%, t 2.04. Zero EPS out 1.96. Doubtful prices out 1.97. All US reporters counted +1.04%, t 1.63. All three together +0.96%, t 1.48, CONFIRM +0.62%, t 0.44. 1 and 5 sessions later 1.79 and 0.63. Without Technology 1.12. 10 best stocks out 1.22. Missing companies without effect (assumption) 1.92."
+   },
+   {
+    "id": "A-S2",
+    "survives": true,
+    "reason": "The strong PRIMARY number is not a data error: it survives first-reported EPS, doubtful prices, missing companies without effect, every single sector and every single year. The referee's FAIL stands all the same, because the sign turns in CONFIRM. The effect is also short: bought five sessions later it is gone.",
+    "numbers": "Base -0.712%, t -3.30; CONFIRM +0.190%, t 0.57. 1 session later -2.31, 5 sessions later +0.13%, t 0.65. First-reported EPS -3.07, the same as today's EPS on those events. Zero EPS out -3.28. Doubtful prices out -3.31. Missing companies without effect (assumption) -3.09. Weakest without one year -2.83, without one sector -3.02. First half -3.26, second half -1.68."
+   },
+   {
+    "id": "A-C1",
+    "survives": true,
+    "reason": "Third strongest of Part A, and a FAIL because t is below 2. No data fault creates the number, and it does not fade when bought later. No clean-up of the data lifts it over the line either. Cutting returns at 5% and 95% would give 2.22, but that is a changed rule and does not count.",
+    "numbers": "Base +0.613%, t 1.71; CONFIRM +1.240%, t 1.90. 1 and 5 sessions later 1.98 and 1.88. Doubtful prices out 1.68. Best quarter out 1.47, best four out 0.74. 10 best stocks out 1.36. Missing companies without effect (assumption) 1.61. First half 2.13, second half 0.80."
+   },
+   {
+    "id": "A-S1",
+    "survives": true,
+    "reason": "An extra, because it is almost level with C1. It is a FAIL with t below 2, and nothing in the data changes that in either direction. Most of it comes from the years before 2016.",
+    "numbers": "Base +0.368%, t 1.68; CONFIRM +0.372%, t 0.89. 1 and 5 sessions later 1.70 and 0.69. Zero EPS out 1.69. First-reported EPS 1.12 on the 2010-2022 events, against 1.06 with today's EPS. Doubtful prices out 1.69. Missing companies without effect (assumption) 1.47. First half 2.73, second half 0.53."
+   }
+  ]
+ },
+ "trading": {
+  "summary": "**None of the five leads is an error, but none would have paid a small account that can only buy.** All eight numbers I attacked came back exactly in my own code. What fails is the trade.\n\n- **Buying the long side alone did not beat SPY.** After costs of 0.10% a trade, the four level leads beat SPY by 0.00% to 0.04% a month in PRIMARY (t 0.01 to 0.27). In CONFIRM the figures are +0.07%, -0.15%, -0.22% and -0.45%. Companies that failed are missing from the data, which probably flatters these numbers.\n- **B1 and B3 (share issuers, account ranks) hold up best.** They survive entry at the close, weighting by market value, and the 500 and 200 largest stocks. Someone who can short about 150 stocks would have gained a little. But both have the wrong sign on the bot's own 72 stocks.\n- **B5 (positive, specific calls) exists only in the smaller half.** Its t is 3.53 below rank 500, 0.92 in the 500 largest and -0.25 in the 200 largest. At 0.10% a trade its t drops to 1.57.\n- **B8 is momentum** (correlation 0.94). Its worst 12 months lost 45%.\n- **S5 (good news on crowded days) is the weakest lead.** The referee subtracted costs from a number in the wrong unit. In money it nets about 0.10% a trade in PRIMARY (t 0.60) and zero in CONFIRM.\n- **Buyback announcements are the only idea whose long side beat SPY in PRIMARY** (+0.36% a month, t 2.18). In CONFIRM that is +0.14%, t 0.30. It was not registered to pass and still does not.\n\n**Luck.** The best result tonight is t 3.30 (S2). By pure luck, the best of tonight's 57 tests reaches that in 4% to 9% of runs, and the best of all 88 tests in 6% to 15%. So the top result is not surprising enough. The number of hits is: 14 of 57 tests have t of 2 or more, against about 2 by luck. Many of those 14 are the same few known effects.\n\n**\"Survives\" below means the number and its label hold.** It does not mean an account would have earned it.\n\n**Corrections for the referee's text:**\n1. S5's net figures (0.973 and 0.470) should go.\n2. B5 is not \"almost all on the short side\". Against a universe that is bought and held, the long side earns 0.14% (t 2.11) and the short side 0.12% (t 1.89).\n3. Luck gives 0.25 to 0.45 leads, not \"half a lead to one\".\n\nThe working scripts are not in this repo. with the scripts beside it.",
+  "attacks": [
+   "How to read this list: each pair is PRIMARY | CONFIRM, in % a month unless stated. Signs are turned so that plus means the expected direction earned money. Targets: the five leads (B1, B3, B5, B8, S5), the three strongest of Part A (S2, S5 and C1, the batch 3 composite), and buybacks because they came closest to the line. There was no PASS and no claim marked forward.",
+   "Long side against the universe, bought and held. B1 +0.24 t 2.64 | +0.27 t 1.57. B3 +0.30 t 3.21 | +0.01 t 0.03. B5 +0.14 t 2.11 | +0.17 t 1.22. B8 +0.18 t 0.97 | +0.51 t 0.86. The page's own benchmark is reset every day and makes long sides look 0.04 to 0.10 worse in PRIMARY and about 0.12 worse in CONFIRM.",
+   "Long side against SPY, SPY's slope taken out. B1 +0.03 t 0.20 | +0.09 t 0.19. B3 +0.06 t 0.52 | -0.12 t -0.24. B5 +0.08 t 0.57 | -0.17 t -0.47. B8 +0.10 t 0.54 | -0.39 t -0.82. Buybacks +0.36 t 2.18 | +0.14 t 0.30. S2 +0.96 t 2.17 | -0.68 t -1.03. S5 +0.41 t 1.49 | -0.15 t -0.32. C1 +0.50 t 2.25 | +0.03 t 0.06.",
+   "Long side in % a year after 0.10% a trade, against SPY. B1 13.9 vs 12.8 | 18.0 vs 19.5. B3 12.6 vs 11.5 | 14.1 vs 19.5. B5 9.2 vs 8.4 | 15.7 vs 19.5. B8 9.0 vs 8.9 | 19.5 vs 19.5. Buybacks 14.2 vs 9.5 | 19.1 vs 19.9.",
+   "Both sides without the slope correction, which is what the account really sees: t 1.39 (B1), 1.52 (B3), 1.45 (B5) and 0.83 (B8) in PRIMARY. Part of each registered t comes from these books falling when the market rises. You only collect it if you also hold the market.",
+   "A fair test for someone who can short: SPY plus a half-size long-short book, after 0.10% a trade and 0.5% a year to borrow. Return per unit of risk: B1 0.86 to 0.97 | 1.55 to 1.84. B3 0.79 to 0.93 | 1.55 to 1.84. B5 0.56 to 0.59 | 1.55 to 1.58. B8 0.61 to 0.69 | 1.55 to 1.29. So B1 and B3 would have helped.",
+   "Costs of 0.05%, 0.10% and 0.20% a trade, t of both sides in PRIMARY. B1 2.20, 2.06, 1.79. B3 2.45, 2.31, 2.01. B5 2.07, 1.57, 0.58. B8 2.06, 1.88, 1.54. Buybacks with daily resetting 2.60, 2.00, 0.82; with one buy and one sale per event 2.88, 2.56, 1.94. Books with one buy and one sale per event: S5 1.67, 1.16, 0.12; S2 1.48, 0.41, -1.73; C1 0.76, -0.01, -1.54. The four B leads stay above zero in CONFIRM at all three costs.",
+   "Entry at the close instead of the open, t. B1 2.50 | 0.74. B3 2.60 | 0.95. B5 2.19 | 1.16. B8 1.99 | 1.23. Buybacks 2.50 | 1.07. S5 1.71 | 0.28. S2 2.42 | -1.48. C1 1.78 | 1.43. No sign changes in PRIMARY.",
+   "Positions and orders, long side only. B1 157 stocks and about 370 orders a year. B3 145 and 410. B5 160 and 890. B8 100 and 620. Buybacks about 53 stocks and 500 orders. An account that holds 20 random names of the long side and pays 0.10% a trade beats SPY in this share of 300 draws: B1 83% | 36%, B3 59% | 3%, B5 48% | 14%, B8 39% | 49%.",
+   "Worst 12 months in PRIMARY, both sides: B1 -25.5%, B3 -22.4%, B5 -13.8%, B8 -45.5% (deepest fall -52.7%). Worst 12 months of the long side minus SPY: -14.8, -14.0, -11.7 and -28.6 points. Buybacks: -5.1% against the universe and -16.0 points against SPY.",
+   "Correlation of both sides with SPY, size, momentum, volatility. B1 -0.34, -0.34, -0.12, -0.68. B3 -0.35, -0.28, -0.07, -0.70. B5 -0.33, 0.12, 0.56, -0.47. B8 -0.27, 0.43, 0.94, -0.37. Buybacks -0.08, -0.16, -0.09, -0.23. B1 and B3 lean heavily towards calm stocks, but t is still 2.57 and 2.59 after removing the control books.",
+   "Weighted by market value, universe out, t. B1 2.46 | 0.43. B3 2.54 | 0.76. B5 2.14 | 0.95. B8 2.15 | 0.44. Buybacks 3.08 | 1.11. S5 1.16 | 1.28. S2 3.17 | 0.93. C1 2.83 | 1.20. B1's long side then beats SPY by +0.15 t 1.54 | +0.53 t 1.72, but one stock makes up about 29% of it.",
+   "Only the 500 largest, t. B1 2.78 | 0.81. B3 2.56 | 0.58. B5 0.92 | 0.99. B8 is the same test. Buybacks 1.86 | 0.89. S5 2.44 | 0.39. S2 3.10 | -0.34. C1 2.18 | 1.90. Only the 200 largest: B1 3.23 | 0.94. B3 2.78 | 0.39. B5 -0.25 | 0.08. B8 2.51 | 0.91. Buybacks 2.54 | 1.05. S5 1.52 | 0.21. S2 3.01 | 0.13. C1 2.10 | 2.00. Ranks are kept from the full universe.",
+   "Only the bot's 72 stocks, t, about 12 on each side. B1 -0.76 | -0.99. B3 -1.03 | -0.82. B5 0.24 | -0.26. B8 1.16 | 1.28. Buybacks 3.16 | 0.87 with 5 stocks held. S5 0.66 | 0.04. S2 2.19 | -0.89. C1 0.58 | -0.23. The list was picked with hindsight: simply holding all 72 beats SPY by 0.36 to 0.41 a month in PRIMARY (t 4.2 to 5.1). Do not read a long-only result on these stocks as skill.",
+   "Three-year blocks from 2009-11 to 2024-26, t. B1 3.46 (19 months), 1.68, 0.84, -2.13, 2.52, 0.99. B3 from 2012: 1.36, 1.50, -2.51, 2.97, 0.86. B5 0.75, 2.00, 1.67, 0.33, 0.83, 1.48, never negative. B8 -0.06, 1.80, 1.34, 1.01, 1.37, 0.85. Buybacks 2.49, 3.56, 1.19, -0.42, 2.05, 0.96. S5 0.87, 1.75, 0.59, -0.29, 2.22, 0.31. S2 1.69, 3.46, 2.09, 0.01, 0.63, 0.17.",
+   "S5 in money. The judged 1.17% is a slope on the product of two ranks, which only runs from -0.25 to 0.25. The top fifth minus the bottom fifth of that product earns 0.305% a trade (t 1.74) | 0.200% (t 0.58). After a 0.20% round trip that is +0.105% (t 0.60) | +0.0002%, or -0.010% in CONFIRM without cutting outliers. Held as a daily book with one buy and one sale per event at 0.05%: +0.17 a month | -0.045. One reading looks better: good minus bad news on crowded days, +0.50% a trade | +0.78% after costs.",
+   "Luck, first way: 2,000 runs in which every stock carries the whole history of a random other stock, for all 57 tests at once. One test reaches t 2 in 2.8% of cases. Best of the 37 registered: median 2.17, 95% line 3.11. Best of 57: median 2.35, 95% line 3.27, at least 3.30 in 4.4%. Best of 88, counting the 31 earlier tests: median 2.53, 95% line 3.37, at least 3.30 in 6.2%.",
+   "Luck, second way: the real return series with their own average removed, redrawn 2,000 times in one-year blocks, which keeps crashes and overlap. Best of 57: median 2.23, 95% line 3.57, at least 3.30 in 8.8%. Best of 88: 95% line 3.97, at least 3.30 in 15%. Buybacks' 3.19 or better turns up in 6% to 11% of runs for 57 tests and 10% to 19% for 88. So the 3.3 line is not too strict.",
+   "Luck, counting hits. Luck gives 0.25 to 0.45 leads among the 37. Five or more came up in none of 2,000 runs the first way and 2.0% the second; three or more in 0.25% and 5.6%. Tests with t of 2 or more: 14 of 57, against 1.6 to 2.0 by luck (none of 2,000 runs, and 0.75%). The leads as a group are therefore more than noise. But the 14 average only t 0.25 in CONFIRM, and luck matches that about one time in five.",
+   "Checks on my own work. With nothing shuffled, the simulation returns the registered t in both periods for 52 of the 57 tests. The other five are E01, which uses a slightly different table (1.16 instead of 1.08), D3, which uses team 1's saved scores, and C2, C3 and E05, which use stand-in tables for the luck count only. B1's January 2021 rebuilt from the raw price file gives 2.44% and 0.55% for the two sides, the same as my cache. Shuffled signals average t of about 0. I found and fixed one bug of my own, a wrongly sorted month index, before using any number.",
+   "Limits. Survivors only, so every comparison with SPY is probably flattered. Real borrowing fees are unknown; B1 stops paying at about 5% a year, B5 at about 2%. My first luck run used 3.6 GB for about a minute, above the 3 GB limit; I stopped it and restarted with shared memory (1.4 GB)."
+  ],
+  "verdicts": [
+   {
+    "id": "B1",
+    "survives": true,
+    "reason": "The number is right and stays a LEAD. It gets stronger in large stocks and holds at the close, by market value and at 0.10% a trade. But the long side alone equals SPY, the sign is wrong on the bot's 72 stocks, and 2018-2020 lost money. It is only useful to someone who can short about 160 stocks.",
+    "numbers": "Both sides +0.471 t 2.34 | +0.502 t 0.83. Long side vs SPY +0.028 t 0.20 | +0.091 t 0.19; after 0.10% costs +0.002 | +0.066. t at 0.05/0.10/0.20%: 2.20/2.06/1.79. Close 2.50. Market value 2.46. Top 500: 2.78. Top 200: 3.23. Bot's 72: -0.76 | -0.99. Worst 12 months -25.5%. Luck alone gives this t in 1.6% to 5.6% of runs."
+   },
+   {
+    "id": "B3",
+    "survives": true,
+    "reason": "The number is right and stays a LEAD. It is the sturdiest against costs (t 2.01 at 0.20%), but it is largely the same bet as B1. The long side fell well behind SPY after 2022, and the sign is wrong on the bot's 72 stocks.",
+    "numbers": "Both sides +0.541 t 2.60 | +0.516 t 0.94. Long side vs SPY +0.064 t 0.52 | -0.124 t -0.24. Long side 14.1% a year vs SPY 19.5% in CONFIRM. t at 0.05/0.10/0.20%: 2.45/2.31/2.01. Close 2.60. Market value 2.54. Top 500: 2.56. Top 200: 2.78. Bot's 72: -1.03 | -0.82. 2018-2020: t -2.51. Worst 12 months -22.4%. Luck 0.6% to 2.1%."
+   },
+   {
+    "id": "B5",
+    "survives": true,
+    "reason": "The number is right and stays a LEAD by the letter, and no three-year block is negative. In practice it is not tradable for a small account: it exists only below rank 500, and costs of 0.10% push t to 1.57. In its favour: against a bought-and-held universe the gain is split evenly between the long and the short side.",
+    "numbers": "Both sides +0.271 t 2.56 | +0.279 t 1.05. Long side vs SPY +0.075 t 0.57 | -0.170 t -0.47. t at 0.05/0.10/0.20%: 2.07/1.57/0.58. Close 2.19. Market value 2.14. Top 500: 0.92 | 0.99. Top 200: -0.25 | 0.08. Rank 501 and below: 3.53 | 0.42. About 890 orders a year for the long side. Worst 12 months -13.8%. Luck 0.05% to 0.5%."
+   },
+   {
+    "id": "B8",
+    "survives": true,
+    "reason": "The number is right and stays a LEAD, but it is momentum under another name. It adds nothing after the control books, the long side never beat SPY clearly, and the risk is large.",
+    "numbers": "Both sides +0.726 t 2.23 | +0.905 t 1.03. Plain return t 0.83. Correlation with momentum 0.94; t 1.12 after the control books. Long side vs SPY +0.098 t 0.54 | -0.393 t -0.82. t at 0.05/0.10/0.20%: 2.06/1.88/1.54. Close 1.99. Market value 2.15. Top 200: 2.51. Bot's 72: 1.16 | 1.28. Worst 12 months -45.5%, deepest fall -52.7%. Luck 1.3% to 2.2%."
+   },
+   {
+    "id": "A-S5",
+    "survives": true,
+    "reason": "Barely, and the closest call of all. The t is right, and I cannot prove the label wrong. But the referee's net figures use the wrong unit: in money the gain after costs is small in PRIMARY and zero in CONFIRM. It falls below t 2 at the close, by market value, and in the top 200. Most of it comes from 2021-2023. I would put it last in any forward test.",
+    "numbers": "Slope 1.173 t 2.04 | 0.670 t 0.49. Top minus bottom fifth +0.305% t 1.74 | +0.200% t 0.58; after 0.20% costs +0.105% t 0.60 | +0.0002% (-0.010% without cutting outliers). Daily book after 0.05% +0.17 | -0.045 a month. Close 1.71. Market value 1.16. Top 500: 2.44. Top 200: 1.52. Without the beta correction 1.53. 2021-2023: t 2.22, no other block above 1.75. Luck 2.0% to 4.8%."
+   },
+   {
+    "id": "A-S2",
+    "survives": false,
+    "reason": "The FAIL stands. PRIMARY is real in the sense that it reproduces and holds in every size group, but after 2022 it reversed. A trader who bought the past losers after their reports would have lost against SPY. Costs remove most of it even before 2022.",
+    "numbers": "Slope in the expected direction 0.712 t 3.30 | -0.190 t -0.57. Close 2.42 | -1.48. Market value 3.17 | 0.93. Book after 0.05% with one buy and one sale per event +0.40 t 1.48 | -0.27 t -0.60 a month. Long side minus SPY on the days held, after 0.10%: +0.69 t 2.27 | -1.01 t -1.88. 2018-2020: t 0.01. Best of 57 reaches 3.30 by luck in 4% to 9% of runs, best of 88 in 6% to 15%."
+   },
+   {
+    "id": "A-C1",
+    "survives": false,
+    "reason": "The FAIL stands. The batch 3 composite is stronger in the largest stocks, but as a daily book it earns nothing after costs in CONFIRM, and the control books explain it.",
+    "numbers": "Slope 0.613 t 1.71 | 1.240 t 1.90. Top minus bottom fifth after 0.20% costs +0.34% t 1.21 | +0.58% t 1.12 a trade. Daily book after 0.05% with one buy and one sale per event +0.10 t 0.76 | -0.08 t -0.26 a month. After the control books t 0.26 | -0.53. Market value 2.83 | 1.20. Top 500: 2.18 | 1.90. Long side vs SPY +0.495 t 2.25 | +0.030 t 0.06. Luck 5% to 9%."
+   },
+   {
+    "id": "buyback_announced",
+    "survives": true,
+    "reason": "The number is right, and so is the label: information only, below 3.3, no forward test. It is the one idea a buy-only account could have used before 2023, with about 53 stocks. After 2022 it only matched SPY. Part of the gain sits on the first day, and daily resetting eats a lot of it.",
+    "numbers": "+0.355 t 3.19 | +0.330 t 1.21. Long side vs SPY +0.356 t 2.18 | +0.144 t 0.30; after 0.10% costs with one buy and one sale +0.286 t 1.75 | +0.074 t 0.15. 14.2% a year vs SPY 9.5% | 19.1% vs 19.9%. Close 2.50 | 1.07. Market value 3.08. Top 500: 1.86. Top 200: 2.54. 2018-2020: t -0.42. A best result of 3.19 or more by luck: 6% to 11% for 57 tests, 10% to 19% for 88."
+   }
+  ]
+ }
+}
