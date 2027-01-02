@@ -24,6 +24,7 @@ Every week has an **entry** session E: the first session on or after Wednesday. 
 - **Expiry:** the monthly one closest to 35 days after E (Thursday when the Friday is a holiday), as in batch 5.
 - **Left out beforehand:** a stock whose next earnings report was expected, as known on S, between S and five days after the expiry; a split between S and X; an ex-dividend day after E and up to X.
 - **Strike:** the one closest to the stock's price on S, among strikes at most 3% away at which call and put both traded at least 10 times on S. A tie goes to the lower strike.
+  Only strikes on a fixed grid are asked for, because Alpaca allows 200 calls a minute: multiples of 0.5 for a stock price below $25, of 1 below $100, of 2.5 below $200, of 5 from there on.
 - Call and put must also trade at least 10 times each on E and on X. If not, the observation is left out and counted.
 - **Implied volatility** on S: the volatility at which the Black-Scholes value of call plus put equals their price. The forward price comes from call minus put at the same strike, and must be within 3% of the stock price. Interest: the 3-month Treasury yield of S.
 - **Result:** own the call and the put from E to X, and sell or buy shares once a day against the change of the stock: on every session from E to the one before X, minus delta shares at that session's stock price, where delta is the Black-Scholes delta of the pair at that price, with the implied volatility of S and the days that are left. The profit of options and shares together, divided by the price of the pair on E. No costs.
